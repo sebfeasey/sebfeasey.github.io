@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-en="About — Seb Feasey" data-fr="À propos — Seb Feasey" data-sv="Om mig — Seb Feasey">About — Seb Feasey</title>
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<script data-goatcounter="https://sebfeasey.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+const sectionColours = [
+
+    {
+        background: "#FF340C",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#F03172",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#0F4A42",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#273287",
+        text: "#F9F3DB"
+    }
+
+];
+let palette;
+try {
+    const saved = JSON.parse(sessionStorage.getItem("seb-bio-colours") ||
+        localStorage.getItem("seb-last-section-colours") || "null");
+    if (Array.isArray(saved) && saved.length === sectionColours.length &&
+            new Set(saved).size === saved.length &&
+            saved.every(code => sectionColours.some(c => c.background === code))) {
+        palette = saved;
+    }
+} catch (error) {}
+document.documentElement.style.setProperty("--bio-colour",
+    palette ? palette[2] : sectionColours[2].background);
+
+document.addEventListener("click", event => {
+    if (!palette || !event.target.closest("a[data-return]")) return;
+    try {
+        sessionStorage.setItem("seb-return-colours",JSON.stringify(palette));
+    } catch (error) {}
+});
+</script>
+<style>
+@font-face {
+    font-family: "Switzer";
+    src: url("Switzer-Black.woff2") format("woff2");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+/* =========================================================
+   VARIABLES
+   ========================================================= */
+
+:root {
+    --cream: #F9F3DB;
+    --navy: #181A4D;
+    --ui-colour: #F9F3DB;
+}
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
+
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--ui-colour)
+        rgba(24,26,77,.16);
+}
+
+body {
+    margin: 0;
+
+    background: #181A4D;
+    color: #F9F3DB;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow-x: hidden;
+
+    -webkit-overflow-scrolling: touch;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+
+/* =========================================================
+   SELECTABLE TEXT
+   ========================================================= */
+
+.about-content,
+.about-content p,
+.contact,
+.contact p,
+.contact a {
+    user-select: text;
+    -webkit-user-select: text;
+}
+
+::selection {
+    background: rgba(249,243,219,.92);
+    color: #181A4D;
+}
+
+::-moz-selection {
+    background: rgba(249,243,219,.92);
+    color: #181A4D;
+}
+
+
+/* =========================================================
+   TEXT WRAPPING
+   ========================================================= */
+
+.about-content p,
+.contact p,
+.projects-intro p {
+    text-wrap: pretty;
+}
+
+.section-title,
+.project-title,
+.project-modal-title,
+h1 {
+    text-wrap: balance;
+}
+.home-button {
+    position: fixed;
+
+    top: 1.5rem;
+    left: 1.5rem;
+
+    z-index: 3000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 58px;
+    height: 42px;
+
+    padding: 0 1rem;
+
+    color: var(--ui-colour);
+    border: 0;
+    background: transparent;
+
+    text-decoration: none;
+
+    font-family:
+        "Switzer",
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    font-weight: 900;
+
+    font-size: 1.05rem;
+
+    letter-spacing: -.055em;
+
+    transition:
+        color .4s ease,
+        transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+
+.home-button:hover {
+    transform:
+        scale(1.10)
+        rotate(-4deg);
+}
+
+
+/* =========================================================
+   LANGUAGE SWITCH
+   ========================================================= */
+
+.language-switch {
+    position: fixed;
+
+    top: 1.5rem;
+    right: 1.5rem;
+
+    z-index: 3000;
+
+    display: flex;
+    align-items: center;
+
+    height: 42px;
+
+    padding: 0 .85rem;
+
+    color: var(--ui-colour);
+    border: 0;
+    background: transparent;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+
+    font-size: .76rem;
+
+    letter-spacing: .1em;
+
+    transition: color .4s ease;
+}
+
+.language-switch button {
+    border: 0;
+
+    background: transparent;
+
+    color: inherit;
+
+    cursor: pointer;
+
+    opacity: .72;
+
+    padding: .35rem;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+
+    font-size: .76rem;
+
+    letter-spacing: .1em;
+
+    transition:
+        opacity .25s ease,
+        transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+
+.language-switch button:hover {
+    opacity: 1;
+
+    transform: scale(1.13);
+}
+
+.language-switch button.active {
+    opacity: 1;
+
+    text-decoration: underline;
+}
+
+/* The full biography */
+html { scroll-snap-type: none; }
+body {
+    background: var(--bio-colour, #0F4A42);
+    color: var(--cream);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+}
+.home-button:focus-visible, .language-switch button:focus-visible, .bio-links a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: .3rem;
+}
+.bio {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.15fr);
+    gap: clamp(2.5rem, 7vw, 8rem);
+    width: min(83%, 88rem);
+    margin: auto;
+    align-items: start;
+    padding: clamp(7rem, 13vh, 12rem) 0 4.5rem;
+}
+.signature {
+    position: sticky;
+    top: 7rem;
+    justify-self: start;
+    max-width: 100%;
+}
+#greeting {
+    margin: 0;
+    font: 900 clamp(4rem, 8.6vw, 9.8rem)/.87 "Switzer", Arial, Helvetica, sans-serif;
+    letter-spacing: -.057em;
+    -webkit-user-select: text;
+    user-select: text;
+    text-wrap: initial;
+}
+#greeting span { display:block; white-space: nowrap; }
+html:not(:lang(en)) #greeting {font-size:clamp(3.2rem,7.15vw,8rem)}
+.bio-links .arrow span {display:inline-block;transform:rotate(-40deg)}
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0 0 auto;
+    height: 5.9rem;
+    pointer-events: none;
+    z-index: 20;
+    background: linear-gradient(var(--bio-colour) 0%, var(--bio-colour) 57%,transparent);
+}
+.signature canvas {
+    width: 87%;
+    height: auto;
+    display: block;
+    margin: .45em 0 0 -.3rem;
+    pointer-events: none;
+}
+.about-content { min-width: 0; max-width: 64ch; }
+.about-content p {
+    margin: 0 0 1.15em;
+    font-size: clamp(1.02rem,1.31vw,1.24rem);
+    line-height: 1.58;
+    overflow-wrap: break-word;
+}
+.about-content p:last-child { margin-bottom: 0; }
+.bio-links {
+    width: min(83%, 88rem);
+    margin: 0 auto;
+    padding: 1.1rem 0 max(env(safe-area-inset-bottom), 1.65rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: .88rem;
+}
+.bio-links a {
+    display: inline-flex;
+    gap: .75rem;
+    align-items: center;
+    min-height: 44px;
+    color: inherit;
+    text-underline-offset: .27em;
+    text-decoration: none;
+}
+.bio-links a:hover .link-text { text-decoration: underline; }
+.bio-links .arrow {font: 1.5rem/1 Arial, sans-serif}
+.bio-links .copyright { opacity: .68; font-size: .83rem; }
+.bio-links a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: .3rem;
+}
+@media (max-width: 850px) {
+    .home-button { top:.8rem; left:.8rem; height:38px; min-width:52px; }
+    .language-switch { top:.8rem; right:.8rem; height:38px; }
+    .language-switch, .language-switch button { font-size:.68rem; }
+    .bio {
+        width: 84%;
+        grid-template-columns: minmax(0,1fr);
+        gap: 1.6rem;
+        padding: 6.5rem 0 2rem;
+    }
+    .signature { position: static; }
+    #greeting { font-size: clamp(2.9rem, 14vw, 5.2rem); }
+    html:lang(en) #greeting span {display: inline}
+    html:not(:lang(en)) #greeting { font-size: min(15vw, 4.65rem); }
+    html:not(:lang(en)) .signature canvas {width:83%}
+    body::before {height:4.7rem}
+    .signature canvas { width: 65%; margin-top: .2rem; }
+    .about-content p { font-size: 1.03rem; line-height: 1.62; }
+    .bio-links { width: 84%; }
+}
+@media (max-width: 610px) {
+    .bio-links { flex-wrap:wrap; gap:.3rem; }
+    .bio-links .copyright { order:3; flex-basis:100%; text-align:center; }
+}
+@media (max-width: 360px) {
+    .bio-links { font-size: .79rem; column-gap: .7rem; }
+    .bio-links a { gap:.32rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+    @keyframes arrive {
+        from {opacity:0; transform:translateY(17px);}
+        to {opacity:1; transform:translateY(0);}
+    }
+    #greeting, .about-content { animation: arrive .68s cubic-bezier(.16,1,.3,1) backwards; }
+    .about-content { animation-delay: .1s; }
+    .bio-links .arrow {transition: transform .42s cubic-bezier(.34,1.56,.64,1);}
+    .bio-links a:first-child:hover .arrow {transform:translateX(-.32rem);}
+    .bio-links a:last-child:hover .arrow {transform:translate(.22rem,-.22rem);}
+}
+@media (prefers-reduced-motion: reduce) {
+    .home-button,.language-switch,.language-switch button {transition:none;}
+}
+
+</style>
+</head>
+<body>
+
+<a href="index.html#home" data-return class="home-button" aria-label="Home"
+   data-home-label>
+sf.
+</a>
+
+
+<div class="language-switch" role="group" aria-label="Language">
+
+<button onclick="setLanguage('en')"
+        id="btn-en"
+        class="active">
+EN
+</button>
+
+/
+
+<button onclick="setLanguage('fr')"
+        id="btn-fr">
+FR
+</button>
+
+/
+
+<button onclick="setLanguage('sv')"
+        id="btn-sv">
+SV
+</button>
+
+</div>
+
+<main class="bio" aria-labelledby="greeting">
+    <div class="signature">
+<h1 id="greeting" class="no-orphan"
+   data-en="Hi, I’m Seb!"
+   data-fr="Salut, moi c’est Seb!"
+   data-sv="Hej, jag heter Seb!">
+
+Hi, I’m Seb!
+
+</h1>
+        <canvas id="underline" width="460" height="88" aria-hidden="true"></canvas>
+    </div>
+
+    <article class="about-content">
+<p class="no-orphan"
+   data-en="I’m currently completing my Bachelor’s Degree in Graphic Design (DNMADe Graphisme, Spécialité édition) at the Lycée de la Communication in Metz, France."
+   data-fr="Je complète actuellement mon Bachelor en design graphique (DNMADe Graphisme, spécialité édition) au Lycée de la Communication à Metz, en France."
+   data-sv="Jag håller just nu på att avsluta min kandidatexamen i grafisk design (DNMADe Graphisme, spécialité édition) vid Lycée de la Communication i Metz, Frankrike.">
+
+I’m currently completing my Bachelor’s Degree in Graphic Design (DNMADe Graphisme, Spécialité édition) at the Lycée de la Communication in Metz, France.
+
+</p>
+
+<p class="no-orphan"
+   data-en="Having known from as soon as middle school that I wanted to build a career in this domain, I’ve been able to develop my style and find the things I really like over the years. Still loooooooooads more of evolution for me to go through of course, I’m looking forward to it!"
+   data-fr="Sachant dès le collège que je voulais construire ma carrière dans ce domaine, j’ai pu développer mon style et découvrir au fil des années ce qui me plaît vraiment. Il me reste bien sûr encore énoooooormément de choses à explorer et d’évolution à venir, j’ai hâte!"
+   data-sv="Redan i högstadiet visste jag att jag ville bygga en karriär inom det här området, och genom åren har jag kunnat utveckla min stil och upptäcka vad jag verkligen gillar. Jag har såååååååå mycket mer kvar att utveckla såklart, och jag ser verkligen fram emot det!">
+
+Having known from as soon as middle school that I wanted to build a career in this domain, I’ve been able to develop my style and find the things I really like over the years. Still loooooooooads more of evolution for me to go through of course, I’m looking forward to it!
+
+</p>
+
+<p class="no-orphan"
+   data-en="With a love for bright bold colours and funky typography, I enjoy creating whether it's a publication, poster or visual identity and I feel comfortable working with pretty much any type of style or vibe that gets chucked at me."
+   data-fr="Avec un goût particulier pour les couleurs vives et audacieuses et les typographies funky, j’adore créer, qu’il s’agisse d’une publication, d’une affiche ou d’une identité visuelle, et je me sens à l’aise avec à peu près n’importe quel style ou univers qu’on me lance."
+   data-sv="Jag älskar starka, djärva färger och funky typografi, och tycker om att skapa oavsett om det handlar om en publikation, affisch eller visuell identitet. Jag känner mig bekväm med i stort sett vilken stil eller vibe som helst som kastas åt mitt håll.">
+
+With a love for bright bold colours and funky typography, I enjoy creating whether it's a publication, poster or visual identity and I feel comfortable working with pretty much any type of style or vibe that gets chucked at me.
+
+</p>
+
+<p class="no-orphan"
+   data-en="This website is still a work in progress at the moment, but this space will be dedicated to sharing my projects, experiments and creative journey as I continue to learn and grow as a designer."
+   data-fr="Ce site est encore en cours de construction pour le moment, mais cet espace sera dédié à mes projets, mes expérimentations et mon parcours créatif au fur et à mesure que je continue à apprendre et à évoluer en tant que designer."
+   data-sv="Den här webbplatsen är fortfarande under utveckling, men det här utrymmet kommer att vara tillägnat mina projekt, experiment och min kreativa resa medan jag fortsätter att lära mig och utvecklas som designer.">
+
+This website is still a work in progress at the moment, but this space will be dedicated to sharing my projects, experiments and creative journey as I continue to learn and grow as a designer.
+
+</p>
+    </article>
+</main>
+
+<footer class="bio-links">
+    <a href="index.html#about" data-return>
+        <span class="arrow" aria-hidden="true">←</span>
+        <span class="link-text" data-en="Back to site" data-fr="Retour au site"
+              data-sv="Tillbaka till sidan">Back to site</span>
+    </a>
+    <span class="copyright">© 2026 Seb Feasey</span>
+    <a href="index.html#contact" data-return>
+        <span class="link-text" data-en="Get in touch" data-fr="Me contacter"
+              data-sv="Kontakta mig">Get in touch</span>
+        <span class="arrow" aria-hidden="true"><span>→</span></span>
+    </a>
+</footer>
+
+<script>
+let currentLanguage = "en";
+function preventOrphans() {
+
+    document
+    .querySelectorAll(
+        ".no-orphan"
+    )
+    .forEach(element => {
+
+        const text =
+        element.textContent
+        .replace(/\u00A0/g," ")
+        .trim();
+
+        const lastSpace =
+        text.lastIndexOf(" ");
+
+        if (lastSpace > 0) {
+
+            element.textContent =
+            text.slice(
+                0,
+                lastSpace
+            ) +
+            "\u00A0" +
+            text.slice(
+                lastSpace + 1
+            );
+
+        }
+
+    });
+
+
+    document
+    .querySelectorAll(
+        ".project-intro-copy"
+    )
+    .forEach(element => {
+
+        const text =
+        element.textContent
+        .replace(/\u00A0/g," ")
+        .trim();
+
+        const words =
+        text.split(/\s+/);
+
+        if (words.length >= 3) {
+
+            const ending =
+            words
+            .splice(-3)
+            .join("\u00A0");
+
+            element.textContent =
+            words.join(" ") +
+            "\u00A0" +
+            ending;
+
+        }
+
+    });
+
+}
+
+document.addEventListener(
+"copy",
+event => {
+
+    const selection =
+    window.getSelection();
+
+    if (
+        !selection ||
+        selection.isCollapsed
+    ) {
+        return;
+    }
+
+    const plainText =
+    selection.toString();
+
+    if (!plainText) {
+        return;
+    }
+
+    event.preventDefault();
+
+    event.clipboardData.setData(
+        "text/plain",
+        plainText
+    );
+
+});
+
+function setLanguage(language) {
+    if (!["en", "fr", "sv"].includes(language)) return;
+    currentLanguage = language;
+    document.documentElement.lang = language;
+    try { sessionStorage.setItem("seb-language", language); } catch (e) {}
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+        const value = el.getAttribute("data-" + language);
+        if (value) el.textContent = value;
+    });
+    document.querySelectorAll(".language-switch button").forEach(button => {
+        const active = button.id === "btn-" + language;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelector("[data-home-label]").setAttribute("aria-label", {
+        en: "Home", fr: "Accueil", sv: "Hem"
+    }[language]);
+    document.querySelector(".language-switch").setAttribute("aria-label", {
+        en: "Language", fr: "Langue", sv: "Språk"
+    }[language]);
+    preventOrphans();
+    const greeting = document.getElementById("greeting");
+    const text = greeting.textContent.trim().replace(/\u00a0/g, " ");
+    const cut = language === "en" ? text.lastIndexOf(" ") :
+        text.indexOf(" ",text.indexOf(" ")+1);
+    const first = document.createElement("span");
+    const second = document.createElement("span");
+    first.textContent = text.slice(0,cut);
+    second.textContent = text.slice(cut+1);
+    greeting.replaceChildren(first," ",second);
+}
+
+function restoreLanguage() {
+    let choice = currentLanguage;
+    try { choice = sessionStorage.getItem("seb-language") || choice; } catch (e) {}
+    setLanguage(choice);
+}
+restoreLanguage();
+window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreLanguage();
+});
+
+function signName(canvas) {
+    const width = 460, height = 88;
+    const ink = getComputedStyle(canvas).color;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return () => {};
+    const dpr = Math.min(2, window.devicePixelRatio || 1, 2300 / Math.max(width,height));
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = ink;
+    canvas.hidden = false;
+
+    const brush = 9;
+    const paths = [];
+
+    function stroke(points, start, duration, weight) {
+        const samples = [];
+        for (let i = 0; i < points.length - 1; i++) {
+            const a = points[Math.max(0,i-1)], b = points[i];
+            const c = points[i+1], d = points[Math.min(i+2,points.length-1)];
+            const n = Math.ceil(Math.hypot(c[0]-b[0], c[1]-b[1]) / .68);
+            for (let j = 0; j < n; j++) {
+                const t = j / n;
+                const point = b.map((v,k) => v + .5*t*((c[k]-a[k]) +
+                    t*((2*a[k]-5*v+4*c[k]-d[k]) + t*(3*v-3*c[k]+d[k]-a[k]))));
+                samples.push(point);
+            }
+        }
+        paths.push({samples, start, duration, weight, cursor:0});
+    }
+
+
+    stroke([[11,51],[36,43],[85,32],[172,21],[280,13],[320,14],
+            [276,24],[109,61],[81,72],[123,68],[254,46],[380,31],[441,33]],
+            180,560,1.12);
+    let frame;
+    function draw(ms) {
+        for (const path of paths) {
+            const {samples, start, duration, weight} = path;
+            const count = Math.floor(samples.length * Math.min(1,(ms-start)/duration));
+            while (path.cursor < count) {
+                const i = path.cursor++, p = i/samples.length;
+                const [cx, cy] = samples[i];
+                const [px, py] = samples[Math.max(0,i-1)];
+                const angle = Math.atan2(cy-py,cx-px);
+                const dx = Math.cos(angle), dy = Math.sin(angle);
+                const radius = brush*weight*(.45+.12*Math.sin(i*.039)+.14*Math.random()) *
+                    (.40+.60*Math.min(1,p*12,(1-p)*9));
+                for (let k=0; k<Math.ceil(brush*2); k++) {
+                    const a = (Math.random()-.5)*2;
+                    const offset = (a + Math.sin(i*.095)*.10)*radius;
+                    const dot = .32 + Math.random() * 1.03;
+                    ctx.globalAlpha = (.18 + .73*Math.random()) * (1-.68*Math.abs(a));
+                    ctx.fillRect(cx-dy*offset,cy+dx*offset,dot,dot);
+                }
+            }
+        }
+
+        if (ms < 760) frame = requestAnimationFrame(t => draw(t - begin));
+    }
+    const begin = performance.now();
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) draw(800);
+    else frame = requestAnimationFrame(t => draw(t - begin));
+}
+signName(document.getElementById("underline"));
+
+</script>
+</body>
+</html>
