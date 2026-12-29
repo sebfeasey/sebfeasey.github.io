@@ -430,6 +430,80 @@ html:not(:lang(en)) .signature canvas {width: 89%;}
     .home-button,.language-switch,.language-switch button {transition:none;}
 }
 
+
+/* Studies and placements, ordered by start date */
+.path {margin-top:clamp(2.4rem,4vw,4rem);}
+.path h2, .timeline h3 {
+    font-family:"Switzer",Arial,Helvetica,sans-serif;
+    font-weight:900;
+    text-wrap:balance;
+    margin:0;
+}
+.path h2 {
+    font-size:clamp(2.25rem,3.8vw,4rem);
+    line-height:1;
+    letter-spacing:-.05em;
+    margin-bottom:clamp(1.6rem,2.4vw,2.5rem);
+}
+.timeline {
+    list-style:none;
+    padding:0;
+    margin:0;
+    --indent:clamp(1.45rem,2.25vw,2.2rem);
+}
+.timeline li {
+    position:relative;
+    padding:0 0 clamp(1.6rem,2.5vw,2.35rem) var(--indent);
+}
+.timeline li:last-child {padding-bottom:0;}
+.timeline li::before {
+    content:"";
+    position:absolute;
+    left:.45rem;
+    top:.65rem;
+    width:1px;
+    height:100%;
+    background:currentColor;
+    opacity:.33;
+}
+.timeline li:last-child::before {display:none;}
+.timeline li::after {
+    content:"";
+    position:absolute;
+    top:.3rem;
+    left:.1rem;
+    width:.7rem;
+    height:.7rem;
+    border-radius:50%;
+    background:currentColor;
+}
+.entry-meta {
+    display:flex;
+    align-items:baseline;
+    flex-wrap:wrap;
+    gap:.15em .85em;
+    font-size:clamp(.86rem,1.05vw,1rem);
+    line-height:1.5;
+}
+.entry-type {font-weight:700;}
+.entry-date {font-variant-numeric:tabular-nums;}
+.timeline h3 {
+    margin:.17em 0 .18em;
+    font-size:clamp(1.45rem,2.15vw,2.1rem);
+    line-height:1.08;
+    letter-spacing:-.035em;
+}
+.entry-detail {
+    font-size:clamp(1rem,1.18vw,1.14rem);
+    line-height:1.45;
+    text-wrap:pretty;
+    overflow-wrap:break-word;
+}
+@media (max-width:480px) {
+    .entry-meta {display:grid; gap:0;}
+    .timeline h3 {margin-top:.28em;}
+}
+
 </style>
 </head>
 <body>
@@ -893,29 +967,14 @@ LbMAKuhBn90pcArJtTQ+jbtUv0QVVx8uR55CAi9C5ZtnqbaY5/Ba8isvLOGFHgH2VTi1DilKFSyai2as
     <article class="about-content">
 
 <p class="no-orphan"
-   data-en="I’m a French-British designer with a love for bright, bold colours and funky typography. I’m currently studying for a bachelor’s degree in graphic design (DNMADe Graphisme) at the Lycée de la Communication in Metz, France, specialising in editorial design."
-   data-fr="Je suis franco-britannique et j’ai un faible pour les couleurs vives et les typos funky. Je suis actuellement en DNMADe Graphisme, spécialité édition, au Lycée de la Communication à Metz."
-   data-sv="Jag är fransk-brittisk och pluggar grafisk design på Lycée de la Communication i Metz i Frankrike. Jag läser DNMADe Graphisme med inriktning på redaktionell design. Jag har en svaghet för starka färger och lekfull typografi!">I’m a French-British designer with a love for bright, bold colours and funky typography. I’m currently studying for a bachelor’s degree in graphic design (DNMADe Graphisme) at the Lycée de la Communication in Metz, France, specialising in editorial design.</p>
+            data-en="I’m a French-British graphic design student in Metz, France. I’ve got a soft spot for editorial design, bright, bold colours and funky typography. English is my first language and I’m fluent in French too."
+            data-fr="Je suis franco-britannique et j’étudie le graphisme à Metz. J’ai un faible pour le design éditorial, les couleurs qui claquent et les typos funky. L’anglais est ma langue maternelle et je parle aussi couramment français."
+            data-sv="Jag är fransk-brittisk och pluggar grafisk design i Metz i Frankrike. Jag är särskilt förtjust i redaktionell design, starka färger och lekfull typografi. Engelska är mitt modersmål och jag talar också flytande franska.">I’m a French-British graphic design student in Metz, France. I’ve got a soft spot for editorial design, bright, bold colours and funky typography. English is my first language and I’m fluent in French too.</p>
 
 <p class="no-orphan"
-   data-en="I knew back in middle school that I wanted to be a designer. In March 2022, I spent a week at Sarah Vernon Design, a freelance graphic design studio, exploring photography and art direction."
-   data-fr="Dès le collège, je savais que je voulais faire du graphisme mon métier. En mars 2022, j’ai passé une semaine en stage chez Sarah Vernon Design, un studio de graphisme indépendant où j’ai pu découvrir la photographie et la direction artistique."
-   data-sv="Redan i högstadiet visste jag att jag ville bli grafisk designer. I mars 2022 praktiserade jag en vecka på den fristående designstudion Sarah Vernon Design, där jag fick prova på fotografi och art direction.">I knew back in middle school that I wanted to be a designer. In March 2022, I spent a week at Sarah Vernon Design, a freelance graphic design studio, exploring photography and art direction.</p>
-
-<p class="no-orphan"
-   data-en="In 2025, I passed my STD2A baccalauréat in design and applied arts with honours at the Lycée Charles Coulomb in Angoulême. I started my degree that September."
-   data-fr="J’ai ensuite étudié le design et les arts appliqués au lycée Charles Coulomb à Angoulême, où j’ai obtenu mon bac STD2A avec mention en 2025. En septembre de la même année, j’ai commencé mon DNMADe à Metz."
-   data-sv="Sedan läste jag design och tillämpad konst på Lycée Charles Coulomb i Angoulême. Där tog jag min franska gymnasieexamen (STD2A) med utmärkelse 2025. I september samma år började jag mina studier i Metz.">In 2025, I passed my STD2A baccalauréat in design and applied arts with honours at the Lycée Charles Coulomb in Angoulême. I started my degree that September.</p>
-
-<p class="no-orphan"
-   data-en="English is my first language and I’m fluent in French too. In spring 2026, I spent two weeks on placement at Etcetera, an English-language magazine published in France every two months."
-   data-fr="L’anglais est ma langue maternelle et je parle aussi couramment français. Au printemps 2026, j’ai fait un stage de deux semaines chez Etcetera, un magazine anglophone qui paraît tous les deux mois en France."
-   data-sv="Engelska är mitt modersmål och jag talar också flytande franska. Våren 2026 gjorde jag två veckors praktik på Etcetera, en engelskspråkig tidskrift som kommer ut varannan månad i Frankrike.">English is my first language and I’m fluent in French too. In spring 2026, I spent two weeks on placement at Etcetera, an English-language magazine published in France every two months.</p>
-
-<p class="no-orphan"
-   data-en="Over the years, I’ve developed my own style and figured out what I really like. Whether it’s a publication, a poster or a visual identity, I’m comfortable working with pretty much any style or vibe that gets chucked at me."
-   data-fr="Au fil des années, j’ai pu développer mon style et découvrir ce qui me plaît vraiment. Qu’il s’agisse d’une publication, d’une affiche ou d’une identité visuelle, j’adore créer et je me sens à l’aise dans à peu près tous les univers qu’on me propose."
-   data-sv="Genom åren har jag utvecklat min egen stil och upptäckt vad jag verkligen gillar. Oavsett om jag jobbar med en publikation, en affisch eller en visuell identitet testar jag gärna nästan vilken stil som helst.">Over the years, I’ve developed my own style and figured out what I really like. Whether it’s a publication, a poster or a visual identity, I’m comfortable working with pretty much any style or vibe that gets chucked at me.</p>
+            data-en="I knew back in middle school that I wanted to be a designer. Since then, I’ve had a lot of fun figuring out what feels like me. Whether it’s a publication, a poster or a visual identity, I’m happy working with pretty much any style or vibe that gets chucked at me."
+            data-fr="Dès le collège, je savais que je voulais faire du graphisme mon métier. Depuis, je me suis bien amusé à tester plein de choses pour trouver ce qui me ressemble. Une publication, une affiche, une identité visuelle… J’adore créer et je me sens à l’aise dans à peu près tous les univers qu’on me propose."
+            data-sv="Redan på högstadiet visste jag att jag ville bli grafisk designer. Sedan dess har jag haft väldigt kul med att testa mig fram och hitta min egen stil. Oavsett om jag jobbar med en publikation, en affisch eller en visuell identitet testar jag gärna nästan vilken stil som helst.">I knew back in middle school that I wanted to be a designer. Since then, I’ve had a lot of fun figuring out what feels like me. Whether it’s a publication, a poster or a visual identity, I’m happy working with pretty much any style or vibe that gets chucked at me.</p>
 
 <p class="no-orphan"
    data-en="After my degree, I’d love to do a master’s and eventually work in creative direction. I’ve still got loooooooooads to learn, of course, and I’m looking forward to it!"
@@ -926,6 +985,83 @@ LbMAKuhBn90pcArJtTQ+jbtUv0QVVx8uR55CAi9C5ZtnqbaY5/Ba8isvLOGFHgH2VTi1DilKFSyai2as
    data-en="This website is still a work in progress. It’s where I’ll be sharing my projects and experiments as I keep learning and growing as a designer."
    data-fr="Ce site est encore en construction. J’y partagerai mes projets, mes expérimentations et mon parcours créatif au fur et à mesure que j’apprendrai et évoluerai en tant que designer."
    data-sv="Den här webbplatsen är fortfarande under utveckling. Här kommer jag att dela med mig av mina projekt och experiment medan jag fortsätter att lära mig och växa som designer.">This website is still a work in progress. It’s where I’ll be sharing my projects and experiments as I keep learning and growing as a designer.</p>
+
+        <section class="path" aria-labelledby="path-title">
+            <h2 id="path-title"
+            data-en="My path so far"
+            data-fr="Mon parcours"
+            data-sv="Min väg hittills">My path so far</h2>
+            <ol class="timeline" role="list">
+                <li>
+                    <div class="entry-meta">
+                        <span class="entry-type"
+            data-en="Placement"
+            data-fr="Stage"
+            data-sv="Praktik">Placement</span>
+                        <span class="entry-date"
+            data-en="7–11 March 2022"
+            data-fr="7 au 11 mars 2022"
+            data-sv="7–11 mars 2022">7–11 March 2022</span>
+                    </div>
+                    <h3>Sarah Vernon Design</h3>
+                    <div class="entry-detail"
+            data-en="Photography and art direction at an independent graphic design studio."
+            data-fr="Photographie et direction artistique dans un studio de graphisme indépendant."
+            data-sv="Fotografi och art direction på en fristående designstudio.">Photography and art direction at an independent graphic design studio.</div>
+                </li>
+                <li>
+                    <div class="entry-meta">
+                        <span class="entry-type"
+            data-en="Education"
+            data-fr="Formation"
+            data-sv="Utbildning">Education</span>
+                        <span class="entry-date"
+            data-en="September 2022 – July 2025"
+            data-fr="Septembre 2022 – juillet 2025"
+            data-sv="September 2022 – juli 2025">September 2022 – July 2025</span>
+                    </div>
+                    <h3>Baccalauréat STD2A</h3>
+                    <div class="entry-detail"
+            data-en="Design and applied arts, with honours. Lycée Charles Coulomb, Angoulême."
+            data-fr="Sciences et technologies du design et des arts appliqués, avec mention. Lycée Charles Coulomb, Angoulême."
+            data-sv="Fransk gymnasieexamen i design och tillämpad konst, med utmärkelse. Lycée Charles Coulomb, Angoulême.">Design and applied arts, with honours. Lycée Charles Coulomb, Angoulême.</div>
+                </li>
+                <li>
+                    <div class="entry-meta">
+                        <span class="entry-type"
+            data-en="Education"
+            data-fr="Formation"
+            data-sv="Utbildning">Education</span>
+                        <span class="entry-date"
+            data-en="September 2025 – present"
+            data-fr="Depuis septembre 2025"
+            data-sv="September 2025 – pågående">September 2025 – present</span>
+                    </div>
+                    <h3>DNMADe Graphisme</h3>
+                    <div class="entry-detail"
+            data-en="Bachelor’s degree in graphic design, specialising in editorial design. Lycée de la Communication, Metz."
+            data-fr="Spécialité édition au Lycée de la Communication à Metz."
+            data-sv="Kandidatutbildning i grafisk design med inriktning på redaktionell design. Lycée de la Communication, Metz.">Bachelor’s degree in graphic design, specialising in editorial design. Lycée de la Communication, Metz.</div>
+                </li>
+                <li>
+                    <div class="entry-meta">
+                        <span class="entry-type"
+            data-en="Placement"
+            data-fr="Stage"
+            data-sv="Praktik">Placement</span>
+                        <span class="entry-date"
+            data-en="31 March – 12 April 2026"
+            data-fr="31 mars au 12 avril 2026"
+            data-sv="31 mars – 12 april 2026">31 March – 12 April 2026</span>
+                    </div>
+                    <h3>Etcetera</h3>
+                    <div class="entry-detail"
+            data-en="Two weeks at an English-language magazine published in France every two months."
+            data-fr="Deux semaines dans la rédaction d’un magazine anglophone qui paraît tous les deux mois en France."
+            data-sv="Två veckor på en engelskspråkig tidskrift som ges ut i Frankrike varannan månad.">Two weeks at an English-language magazine published in France every two months.</div>
+                </li>
+            </ol>
+        </section>
     </article>
 </main>
 
