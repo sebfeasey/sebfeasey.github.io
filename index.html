@@ -222,6 +222,8 @@ h1 {
     padding: 0 1rem;
 
     color: var(--ui-colour);
+    border: 0;
+    background: transparent;
 
     text-decoration: none;
 
@@ -237,22 +239,9 @@ h1 {
 
     letter-spacing: -.055em;
 
-    border:
-        1px solid
-        rgba(249,243,219,.18);
-
-    border-radius: 999px;
-
-    background:
-        rgba(255,255,255,.08);
-
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
     transition:
         color .4s ease,
-        transform .45s cubic-bezier(.34,1.56,.64,1),
-        background .3s ease;
+        transform .45s cubic-bezier(.34,1.56,.64,1);
 }
 
 .home-button:hover {
@@ -281,19 +270,9 @@ h1 {
 
     padding: 0 .85rem;
 
-    border:
-        1px solid
-        rgba(249,243,219,.18);
-
-    border-radius: 999px;
-
-    background:
-        rgba(255,255,255,.08);
-
-    backdrop-filter: blur(14px);
-    -webkit-backdrop-filter: blur(14px);
-
     color: var(--ui-colour);
+    border: 0;
+    background: transparent;
 
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 400;
@@ -302,9 +281,7 @@ h1 {
 
     letter-spacing: .1em;
 
-    transition:
-        color .4s ease,
-        background .3s ease;
+    transition: color .4s ease;
 }
 
 .language-switch button {
@@ -316,7 +293,7 @@ h1 {
 
     cursor: pointer;
 
-    opacity: .45;
+    opacity: .72;
 
     padding: .35rem;
 
@@ -1129,48 +1106,85 @@ nav a:hover {
    ========================================================= */
 
 .about-section {
-    height: 100vh;
     min-height: 100vh;
-
-    padding:
-        8rem
-        9%;
-
+    padding: 8rem 9%;
     display: flex;
-
     align-items: center;
 }
 
 .about-layout {
     width: 100%;
-
     display: grid;
-
-    grid-template-columns:
-        minmax(260px,.75fr)
-        minmax(400px,1.25fr);
-
-    gap: 8vw;
-
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 7vw;
     position: relative;
-
     z-index: 10;
-
     align-items: start;
 }
 
-.about-content {
-    max-width: 720px;
-
-    min-height: 410px;
-
-    font-size: 1.08rem;
-
-    line-height: 1.8;
-
-    padding-top: .3rem;
+.about-preview {
+    color: inherit;
+    text-decoration: none;
+    padding: 1.25rem 0;
 }
 
+.about-preview:focus-visible, .home-button:focus-visible,
+.language-switch button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 6px;
+}
+
+.about-preview .section-title {
+    line-height: .96;
+    overflow-wrap: normal;
+}
+
+.about-preview .about-content {
+    max-width: 32rem;
+    min-width: 0;
+    font-size: clamp(1.05rem, 1.48vw, 1.4rem);
+    line-height: 1.47;
+}
+
+.about-preview p { margin: 0; text-wrap: pretty; }
+.about-preview .teaser-hello {
+    margin-bottom: .85rem;
+    font-family: "Switzer", Arial, Helvetica, sans-serif;
+    font-weight: 900;
+    font-size: 1.55em;
+    letter-spacing: -.04em;
+    line-height: 1;
+}
+
+.read-more {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    padding-block: .6rem;
+    margin-top: 1.3rem;
+    font: .9rem Arial, Helvetica, sans-serif;
+}
+
+#preview-link {
+    text-decoration: underline;
+    text-underline-offset: .28em;
+}
+
+.read-arrow { font-size: 1.5rem; line-height: 1; }
+.read-arrow span {display: inline-block; transform:rotate(-40deg);}
+
+@media (prefers-reduced-motion: no-preference) {
+    .read-arrow {
+        transition: transform .42s cubic-bezier(.34,1.56,.64,1);
+    }
+    .about-preview:is(:hover, :focus-visible) .read-arrow {
+        transform: translate(.24rem,-.24rem) scale(1.18);
+    }
+}
+
+@media (max-width: 850px) {
+    .about-preview .section-title { font-size: min(15vw,4.8rem); }
+}
 
 /* =========================================================
    CONTACT
@@ -1274,17 +1288,15 @@ footer {
     justify-content: center;
     gap: .52rem;
     min-height: 42px;
-    padding: .5rem 1rem;
+    padding: .5rem 0;
     font: inherit;
     font-size: .8rem;
     color: inherit;
-    background: rgba(255,255,255,.08);
-    border: 1px solid rgba(249,243,219,.28);
-    border-radius: 999px;
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    border: 0;
+    background: transparent;
+
     cursor: pointer;
-    transition: background .25s ease, transform .38s cubic-bezier(.34,1.56,.64,1);
+    transition: color .25s ease;
 }
 
 .shuffle-arrow {
@@ -1293,8 +1305,10 @@ footer {
     transition: transform .62s cubic-bezier(.22,1,.36,1);
 }
 
-.shuffle-button:hover, .shuffle-button:focus-visible {
-    background: rgba(255,255,255,.16);
+.shuffle-button:hover span:last-child,
+.shuffle-button:focus-visible span:last-child {
+    text-decoration: underline;
+    text-underline-offset: .25em;
 }
 
 .shuffle-button:focus-visible {
@@ -2053,13 +2067,13 @@ body.modal-open {
 <body>
 
 
-<a href="#home"
-   class="home-button" aria-label="Home">
+<a href="#home" class="home-button" aria-label="Home"
+   data-home-label>
 sf.
 </a>
 
 
-<div class="language-switch">
+<div class="language-switch" role="group" aria-label="Language">
 
 <button onclick="setLanguage('en')"
         id="btn-en"
@@ -2342,13 +2356,10 @@ Typo
      ABOUT
      ========================================================= -->
 
-<section id="about"
-         class="about-section colour-section">
-
-<div class="about-layout">
-
-
-<h2 class="section-title reveal"
+<section id="about" class="about-section colour-section">
+    <a class="about-layout about-preview" href="about.html" draggable="false"
+       aria-labelledby="preview-title preview-link">
+        <h2 class="section-title reveal" id="preview-title"
     data-en="About"
     data-fr="À propos"
     data-sv="Om mig">
@@ -2357,64 +2368,19 @@ About
 
 </h2>
 
-
-<div class="about-content reveal">
-
-
-<p class="no-orphan"
-   data-en="Hi, I’m Seb!"
-   data-fr="Salut, moi c’est Seb!"
-   data-sv="Hej, jag heter Seb!">
-
-Hi, I’m Seb!
-
-</p>
-
-
-<p class="no-orphan"
-   data-en="I’m currently completing my Bachelor’s Degree in Graphic Design (DNMADe Graphisme, Spécialité édition) at the Lycée de la Communication in Metz, France."
-   data-fr="Je complète actuellement mon Bachelor en design graphique (DNMADe Graphisme, spécialité édition) au Lycée de la Communication à Metz, en France."
-   data-sv="Jag håller just nu på att avsluta min kandidatexamen i grafisk design (DNMADe Graphisme, spécialité édition) vid Lycée de la Communication i Metz, Frankrike.">
-
-I’m currently completing my Bachelor’s Degree in Graphic Design (DNMADe Graphisme, Spécialité édition) at the Lycée de la Communication in Metz, France.
-
-</p>
-
-
-<p class="no-orphan"
-   data-en="Having known from as soon as middle school that I wanted to build a career in this domain, I’ve been able to develop my style and find the things I really like over the years. Still loooooooooads more of evolution for me to go through of course, I’m looking forward to it!"
-   data-fr="Sachant dès le collège que je voulais construire ma carrière dans ce domaine, j’ai pu développer mon style et découvrir au fil des années ce qui me plaît vraiment. Il me reste bien sûr encore énoooooormément de choses à explorer et d’évolution à venir, j’ai hâte!"
-   data-sv="Redan i högstadiet visste jag att jag ville bygga en karriär inom det här området, och genom åren har jag kunnat utveckla min stil och upptäcka vad jag verkligen gillar. Jag har såååååååå mycket mer kvar att utveckla såklart, och jag ser verkligen fram emot det!">
-
-Having known from as soon as middle school that I wanted to build a career in this domain, I’ve been able to develop my style and find the things I really like over the years. Still loooooooooads more of evolution for me to go through of course, I’m looking forward to it!
-
-</p>
-
-
-<p class="no-orphan"
-   data-en="With a love for bright bold colours and funky typography, I enjoy creating whether it's a publication, poster or visual identity and I feel comfortable working with pretty much any type of style or vibe that gets chucked at me."
-   data-fr="Avec un goût particulier pour les couleurs vives et audacieuses et les typographies funky, j’adore créer, qu’il s’agisse d’une publication, d’une affiche ou d’une identité visuelle, et je me sens à l’aise avec à peu près n’importe quel style ou univers qu’on me lance."
-   data-sv="Jag älskar starka, djärva färger och funky typografi, och tycker om att skapa oavsett om det handlar om en publikation, affisch eller visuell identitet. Jag känner mig bekväm med i stort sett vilken stil eller vibe som helst som kastas åt mitt håll.">
-
-With a love for bright bold colours and funky typography, I enjoy creating whether it's a publication, poster or visual identity and I feel comfortable working with pretty much any type of style or vibe that gets chucked at me.
-
-</p>
-
-
-<p class="no-orphan"
-   data-en="This website is still a work in progress at the moment, but this space will be dedicated to sharing my projects, experiments and creative journey as I continue to learn and grow as a designer."
-   data-fr="Ce site est encore en cours de construction pour le moment, mais cet espace sera dédié à mes projets, mes expérimentations et mon parcours créatif au fur et à mesure que je continue à apprendre et à évoluer en tant que designer."
-   data-sv="Den här webbplatsen är fortfarande under utveckling, men det här utrymmet kommer att vara tillägnat mina projekt, experiment och min kreativa resa medan jag fortsätter att lära mig och utvecklas som designer.">
-
-This website is still a work in progress at the moment, but this space will be dedicated to sharing my projects, experiments and creative journey as I continue to learn and grow as a designer.
-
-</p>
-
-
-</div>
-
-</div>
-
+        <div class="about-content reveal">
+            <p class="teaser-hello" data-en="Hi, I’m Seb!" data-fr="Salut, moi c’est Seb !" data-sv="Hej, jag heter Seb!">Hi, I’m Seb!</p>
+            <p class="no-orphan"
+               data-en="I study graphic design in Metz, France. I’ve got a soft spot for bold colours, funky type and editorial design."
+               data-fr="J’étudie le design graphique à Metz. J’ai un faible pour les couleurs qui claquent, les typos funky et le design éditorial."
+               data-sv="Jag pluggar grafisk design i Metz i Frankrike. Jag är svag för starka färger, lekfull typografi och redaktionell design.">I study graphic design in Metz, France. I’ve got a soft spot for bold colours, funky type and editorial design.</p>
+            <span class="read-more">
+                <span id="preview-link" data-en="More about me" data-fr="En savoir plus sur moi"
+                      data-sv="Mer om mig">More about me</span>
+                <span aria-hidden="true" class="read-arrow"><span>→</span></span>
+            </span>
+        </div>
+    </a>
 </section>
 
 
@@ -2938,61 +2904,27 @@ let currentLanguage =
 
 
 function setLanguage(language) {
+    if (!["en", "fr", "sv"].includes(language)) return;
+    currentLanguage = language;
+    document.documentElement.lang = language;
+    try { sessionStorage.setItem("seb-language", language); } catch (e) {}
 
-    currentLanguage =
-    language;
-
-
-    document
-    .querySelectorAll(
-        "[data-en]"
-    )
-    .forEach(element => {
-
-        const translation =
-        element.getAttribute(
-            "data-" +
-            language
-        );
-
-        if (translation) {
-
-            element.textContent =
-            translation;
-
-        }
-
+    document.querySelectorAll("[data-en]").forEach(el => {
+        const value = el.getAttribute("data-" + language);
+        if (value) el.textContent = value;
     });
-
-
-    document
-    .getElementById("btn-en")
-    .classList.toggle(
-        "active",
-        language === "en"
-    );
-
-    document
-    .getElementById("btn-fr")
-    .classList.toggle(
-        "active",
-        language === "fr"
-    );
-
-    document
-    .getElementById("btn-sv")
-    .classList.toggle(
-        "active",
-        language === "sv"
-    );
-
-
-    document.documentElement.lang =
-    language;
-
-
+    document.querySelectorAll(".language-switch button").forEach(button => {
+        const active = button.id === "btn-" + language;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelector("[data-home-label]").setAttribute("aria-label", {
+        en: "Home", fr: "Accueil", sv: "Hem"
+    }[language]);
+    document.querySelector(".language-switch").setAttribute("aria-label", {
+        en: "Language", fr: "Langue", sv: "Språk"
+    }[language]);
     preventOrphans();
-
 
     if (
         projectModal.classList.contains(
@@ -3146,16 +3078,22 @@ try {
 }
 
 
-let shuffledColours =
-shuffle(
-    sectionColours
-);
+// Keep the section colours on a trip back from the full biography.
+let returnPalette;
+try {
+    const saved = JSON.parse(sessionStorage.getItem("seb-return-colours") || "null");
+    sessionStorage.removeItem("seb-return-colours");
+    if (location.hash && Array.isArray(saved) && saved.length === sectionColours.length &&
+        new Set(saved).size === saved.length &&
+        saved.every(code => sectionColours.some(c => c.background === code))) {
+        returnPalette = saved.map(code => sectionColours.find(c => c.background === code));
+    }
+} catch (error) {}
+
+let shuffledColours = returnPalette || shuffle(sectionColours);
 
 
-if (
-    previousSectionColours.length ===
-    sectionColours.length
-) {
+if (!returnPalette && previousSectionColours.length === sectionColours.length) {
 
     let attempts = 0;
 
@@ -4108,13 +4046,22 @@ event => {
 
 // A real refresh, back at the beginning, even after following #contact.
 const shuffleButton = document.getElementById("shuffle-button");
-const shuffleLanguageKey = "seb-shuffle-language";
 
-try {
-    const savedLanguage = sessionStorage.getItem(shuffleLanguageKey);
-    sessionStorage.removeItem(shuffleLanguageKey);
-    if (["en", "fr", "sv"].includes(savedLanguage)) setLanguage(savedLanguage);
-} catch (error) { /* Session storage may be disabled. */ }
+document.querySelector(".about-preview").addEventListener("click", () => {
+    try {
+        sessionStorage.setItem("seb-bio-colours",
+            JSON.stringify(shuffledColours.map(colour => colour.background)));
+    } catch (error) {}
+});
+function restoreLanguage() {
+    let choice = currentLanguage;
+    try { choice = sessionStorage.getItem("seb-language") || choice; } catch (e) {}
+    setLanguage(choice);
+}
+restoreLanguage();
+window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreLanguage();
+});
 
 playNameIntro().catch(() => {
     document.documentElement.classList.remove("entering","play-intro");
@@ -4122,10 +4069,6 @@ playNameIntro().catch(() => {
 });
 
 shuffleButton.addEventListener("click", () => {
-    try {
-        sessionStorage.setItem(shuffleLanguageKey, document.documentElement.lang);
-    } catch (error) { /* A refresh still works without storage. */ }
-
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
     window.scrollTo({top: 0, left: 0, behavior: "instant"});
