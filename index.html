@@ -2059,6 +2059,163 @@ body.modal-open {
 
 }
 
+/* Folding sections, below the full-height opening slide */
+.strips {
+    --rail:clamp(7rem,16.66667vh,12rem);
+    --open:66.66667vh;
+    --ease:cubic-bezier(.22,.74,.18,1);
+    --gutter:8%;
+    overflow-anchor:none;
+}
+@supports (height:1svh) {
+    .strips {--rail:clamp(7rem,16.66667svh,12rem);--open:66.66667svh;}
+}
+.strips .strip {
+    height:auto;
+    min-height:0;
+    display:block;
+    padding:0;
+    scroll-snap-align:none;
+    overflow:clip;
+}
+.strip-frame {
+    width:100%;
+    padding:clamp(3rem,6.6vh,5rem) var(--gutter);
+    min-height:var(--open);
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+.strips-ready .strip {
+    height:var(--rail);
+    transition:height .52s var(--ease);
+}
+.strips-ready .strip.is-open {height:var(--measured);}
+.strips-ready .strip-frame {
+    position:absolute;
+    inset:50% 0 auto;
+    transform:translateY(-50%);
+    pointer-events:none;
+}
+.strip .section-title {
+    position:relative;
+    width:fit-content;
+    max-width:100%;
+    margin:0;
+    line-height:1;
+    transition:transform .52s var(--ease);
+}
+.strips-ready .strip:not(.is-open) .section-title {
+    transform:translateY(var(--shift));
+}
+.strip-trigger {
+    display:block;
+    background:none;
+    color:inherit;
+    font:inherit;
+    line-height:inherit;
+    letter-spacing:inherit;
+    text-align:left;
+    margin:0;
+    padding:0;
+    border:0;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+.strip-trigger:focus-visible,
+.strip-detail :focus-visible {
+    outline:2px solid currentColor;
+    outline-offset:5px;
+}
+.strips-ready .strip:not(.is-open) {cursor:pointer;}
+.strips-ready .strip-trigger, .strips-ready .is-open .strip-detail {
+    pointer-events:auto;
+}
+.strip-detail {
+    transition:opacity .32s ease .14s, transform .46s var(--ease) .1s, visibility 0s;
+}
+.strips-ready .strip:not(.is-open) .strip-detail {
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transform:translateY(12px);
+    transition:opacity .16s ease, transform .3s ease, visibility 0s linear .16s;
+}
+.strip .projects-layout {
+    grid-template-columns:minmax(0, .85fr) minmax(0, 1.65fr);
+    gap:4vw;
+}
+.strip .projects-intro p {
+    margin:1.55rem 0 0;
+    min-height:0;
+    text-wrap:pretty;
+}
+.strip .projects-carousel-wrapper { margin:0; }
+.strip .projects-carousel {scroll-snap-type:x proximity;}
+.strip .project-card {flex-basis:min(370px,72%,45svh);}
+.strip .about-layout {align-items:center;}
+.strip .about-preview {display:block; text-decoration:none;}
+.strip .about-content {user-select:text; -webkit-user-select:text;}
+.strip .contact-frame {
+    justify-content:space-between;
+    padding-block:0;
+}
+.strip .contact-main {padding:4.7rem 0 1.5rem;}
+.strip .contact {margin-top:1.65rem;}
+.strip .contact a {max-width:100%; overflow-wrap:anywhere;white-space:normal;}
+.strip .contact p {line-height:1.55;}
+.strip footer {margin-top:0;}
+@media (max-width:850px) {
+    .strips {--gutter:7%;}
+    .strip.about-section .section-title {font-size:min(15vw,4.8rem);}
+    .strip .projects-layout, .strip .about-layout {
+        grid-template-columns:minmax(0,1fr);
+        gap:clamp(1.05rem,3svh,2rem);
+    }
+    .strip .projects-intro p {line-height:1.48; margin-top:1.1rem;max-width:32rem;}
+    .strip .projects-carousel-wrapper {padding:0;}
+    .strip .project-card {flex-basis:82%; max-width:22rem;}
+    .strip .about-preview {padding:0;}
+    .strip .about-content {font-size:1.02rem;}
+    .strip .read-more {margin-top:.75rem;}
+    .strip .contact {font-size:1rem;}
+    .strip .contact p {margin-bottom:1.1rem;}
+}
+@media (max-width:480px) {
+    .strip .contact a {display:block; width:fit-content;}
+    .strip .project-card-inner {padding:1rem .7rem;}
+    .strip .project-title {font-size:clamp(1.1rem,5.75vw,1.55rem);}
+    .strip .projects-carousel {padding-inline:2.55rem;}
+    .strip .carousel-arrow.left {left:0;}
+    .strip .carousel-arrow.right {right:0;}
+}
+@media (max-height:560px) and (min-width:701px) {
+    .strip .projects-layout,.strip .about-layout {
+        grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+        gap:4vw;
+    }
+    .strip .project-card {flex-basis:72%;}
+}
+@media (prefers-reduced-motion:reduce) {
+    .strips-ready .strip, .strip .section-title, .strip .strip-detail,
+    .strips-ready .strip:not(.is-open) .strip-detail {transition:none;}
+}
+.strips.placing .strip, .strips.placing .section-title {transition:none;}
+/* Fit long translations without shrinking the section headings. */
+.strip .project-card {container-type:inline-size;}
+@supports (font-size:1cqi) {
+    .strip .project-title {font-size:min(2.15rem, 14cqi);}
+    @media (max-width:850px) {
+        .strip .project-title {font-size:min(1.55rem, 14cqi);}
+    }
+    html:lang(sv) .strip .project-title {font-size:min(2.15rem,12cqi);}
+}
+.strip .strip-trigger {white-space:nowrap;}
+@media (max-height:680px) and (max-width:850px) {
+    .strip .projects-frame {padding-block:3.85rem 1.2rem;}
+}
+
 </style>
 
 </head>
@@ -2207,25 +2364,28 @@ contact
      PROJECTS
      ========================================================= -->
 
+<div class="strips">
 <section id="projects"
-         class="projects-section colour-section">
+         class="projects-section colour-section strip" aria-labelledby="projects-trigger">
+<div class="strip-frame projects-frame">
 
 <div class="projects-layout">
 
 
-<div class="projects-intro reveal">
+<div class="projects-intro">
 
-<h2 class="section-title"
-    data-en="Projects"
+<h2 class="section-title">
+    <button class="strip-trigger" type="button" id="projects-trigger"
+            aria-controls="projects-copy projects-list" aria-expanded="true"
+            data-en="Projects"
     data-fr="Projets"
     data-sv="Projekt">
 
-Projects
-
+Projects</button>
 </h2>
 
 
-<p class="project-intro-copy"
+<p class="project-intro-copy strip-detail" id="projects-copy"
 data-en="They're not here yet, still working on that! But come back soon to discover my work :)"
 data-fr="Ils ne sont pas encore là, j’y travaille toujours ! Mais revenez bientôt pour découvrir mon travail :)"
 data-sv="De är inte här än, jag jobbar fortfarande på det! Men kom tillbaka snart för att upptäcka mitt arbete :)">
@@ -2237,7 +2397,7 @@ They're not here yet, still working on that! But come back soon to discover my w
 </div>
 
 
-<div class="projects-carousel-wrapper reveal">
+<div class="projects-carousel-wrapper strip-detail" id="projects-list">
 
 
 <button class="carousel-arrow left"
@@ -2349,6 +2509,7 @@ Typo
 
 </div>
 
+</div>
 </section>
 
 
@@ -2356,19 +2517,20 @@ Typo
      ABOUT
      ========================================================= -->
 
-<section id="about" class="about-section colour-section">
-    <a class="about-layout about-preview" href="about.html" draggable="false"
-       aria-labelledby="preview-title preview-link">
-        <h2 class="section-title reveal" id="preview-title"
-    data-en="About"
+<section id="about" class="about-section colour-section strip" aria-labelledby="about-trigger">
+<div class="strip-frame about-frame">
+    <div class="about-layout">
+        <h2 class="section-title">
+    <button class="strip-trigger" type="button" id="about-trigger"
+            aria-controls="about-details" aria-expanded="true"
+            data-en="About"
     data-fr="À propos"
     data-sv="Om mig">
 
-About
-
+About</button>
 </h2>
 
-        <div class="about-content reveal">
+        <a class="about-content about-preview strip-detail" id="about-details" href="about.html" draggable="false" aria-labelledby="about-trigger preview-link">
             <p class="teaser-hello" data-en="Hi, I’m Seb!" data-fr="Salut, moi c’est Seb !" data-sv="Hej, jag heter Seb!">Hi, I’m Seb!</p>
             <p class="no-orphan"
                data-en="I study graphic design in Metz, France. I’ve got a soft spot for bold colours, funky type and editorial design."
@@ -2379,8 +2541,9 @@ About
                       data-sv="Mer om mig">More about me</span>
                 <span aria-hidden="true" class="read-arrow"><span>→</span></span>
             </span>
-        </div>
-    </a>
+        </a>
+    </div>
+</div>
 </section>
 
 
@@ -2389,24 +2552,26 @@ About
      ========================================================= -->
 
 <section id="contact"
-         class="contact-section colour-section">
+         class="contact-section colour-section strip" aria-labelledby="contact-trigger">
+<div class="strip-frame contact-frame">
 
 <div class="contact-main">
 
 <div class="contact-content">
 
 
-<h2 class="section-title reveal"
-    data-en="Contact"
+<h2 class="section-title">
+    <button class="strip-trigger" type="button" id="contact-trigger"
+            aria-controls="contact-details site-footer" aria-expanded="true"
+            data-en="Contact"
     data-fr="Contact"
     data-sv="Kontakt">
 
-Contact
-
+Contact</button>
 </h2>
 
 
-<div class="contact reveal">
+<div class="contact strip-detail" id="contact-details">
 
 <p>
 Email:
@@ -2437,7 +2602,7 @@ Instagram:
 </div>
 
 
-<footer>
+<footer class="strip-detail" id="site-footer">
 
 <button class="shuffle-button" id="shuffle-button" type="button">
     <span class="shuffle-arrow" aria-hidden="true">↻</span>
@@ -2457,8 +2622,9 @@ Credit
 
 </footer>
 
+</div>
 </section>
-
+</div>
 
 <!-- =========================================================
      CREDIT POPUP
@@ -4059,6 +4225,172 @@ function restoreLanguage() {
     setLanguage(choice);
 }
 restoreLanguage();
+
+/* Each strip is a disclosure. Its title is always visible, even without hover. */
+(() => {
+    const stack = document.querySelector(".strips");
+    const rows = [...stack.querySelectorAll(".strip")];
+    const motionOff = matchMedia("(prefers-reduced-motion: reduce)");
+    const mouse = matchMedia("(any-hover: hover) and (any-pointer: fine)");
+    const trigger = row => row.querySelector(".strip-trigger");
+    const fromHash = () => rows.find(row => "#" + row.id === location.hash);
+    let active = null, mode = "", hoverTimer, followFrame, leaveTimer;
+    let travel = false, travelEnd, pending;
+    // The full-size content stays laid out even when clipped. Measure again when
+    // the font, language, phone orientation or text size changes.
+    function measure(row) {
+        const panel = row.querySelector(".strip-frame");
+        const title = row.querySelector("h2");
+        const box = panel.getBoundingClientRect();
+        let top = 0;
+        for (let el=title; el && el!==panel; el=el.offsetParent) top += el.offsetTop;
+        const shift = (box.height - title.offsetHeight)/2 - top;
+        row.style.setProperty("--shift", shift.toFixed(2) + "px");
+        row.style.setProperty("--measured", Math.ceil(box.height) + "px");
+    }
+    const resize = new ResizeObserver(items => {
+        for (const {target} of items) measure(target.closest(".strip"));
+    });
+    rows.forEach(row => {
+        measure(row);
+        resize.observe(row.querySelector(".strip-frame"));
+        resize.observe(row.querySelector("h2"));
+        resize.observe(row.querySelector(".strip-detail"));
+        for (const detail of row.querySelectorAll(".strip-detail")) detail.inert = true;
+        trigger(row).setAttribute("aria-expanded", "false");
+    });
+    stack.classList.add("strips-ready","placing");
+    // Establish the initial collapsed layout without a closing animation.
+    stack.getBoundingClientRect();
+    stack.classList.remove("placing");
+
+    // If a strip opens near the fold, reveal only the part that would be cut
+    // off. A wheel, trackpad or finger always takes priority.
+    function stopFollowing() { cancelAnimationFrame(followFrame); }
+    for (const event of ["wheel","touchstart","pointerdown"]) {
+        window.addEventListener(event,stopFollowing,{passive:true});
+    }
+    function revealBottom(row, keepEnd) {
+        const start = performance.now();
+        function follow() {
+            if (active !== row) return;
+            const rect = row.getBoundingClientRect();
+            const bottom = (keepEnd ? stack.getBoundingClientRect() : rect).bottom - innerHeight;
+            const amount = Math.min(bottom, rect.top);
+            if (amount > .6) window.scrollBy({top:Math.ceil(amount),behavior:"instant"});
+            if (!motionOff.matches && performance.now()-start < 560)
+                followFrame = requestAnimationFrame(follow);
+        }
+        follow();
+    }
+    function open(row, reason) {
+        cancelHover();
+        clearTimeout(leaveTimer);
+        if (row === active) {
+            if (reason !== "hover") mode = reason;
+            return;
+        }
+        stopFollowing();
+        if (active && active.contains(document.activeElement) &&
+            !document.activeElement.matches(".strip-trigger")) {
+            trigger(active).focus({preventScroll:true});
+        }
+        const keepEnd = stack.getBoundingClientRect().bottom <= innerHeight+3;
+        active = row;
+        mode = reason;
+        for (const item of rows) {
+            const on = item === active;
+            item.classList.toggle("is-open",on);
+            trigger(item).setAttribute("aria-expanded",String(on));
+            for (const detail of item.querySelectorAll(".strip-detail")) detail.inert = !on;
+        }
+        if (row && reason !== "link") revealBottom(row,keepEnd);
+    }
+    const overlay = () => document.body.classList.contains("modal-open") ||
+        creditPopup.classList.contains("open");
+    function cancelHover() {
+        clearTimeout(hoverTimer);
+        pending = null;
+    }
+    function hover(row, event) {
+        if (event.pointerType !== "mouse" || !mouse.matches || event.buttons ||
+            travel || overlay() || row === active || pending === row || mode === "keyboard" && active?.matches(":focus-within")) return;
+        cancelHover();
+        pending = row;
+        hoverTimer = setTimeout(() => {
+            pending = null;
+            if (row.matches(":hover") && !overlay()) open(row,"hover");
+        }, 76);
+    }
+    for (const row of rows) {
+        row.addEventListener("pointerenter", event => {
+            clearTimeout(leaveTimer);
+            hover(row,event);
+        });
+        row.addEventListener("pointerleave",cancelHover);
+        row.addEventListener("pointermove",event => {
+            if (event.movementX || event.movementY) hover(row,event);
+        });
+        row.addEventListener("click", event => {
+            if (event.target.closest(".strip-detail")) return;
+            const keyboard = event.detail === 0;
+            // Clicking an already hovered heading mustn't shut it on the first click.
+            if (active === row && !keyboard && event.pointerType !== "touch" && mode === "hover") return;
+            open(active === row ? null : row, keyboard ? "keyboard" : "tap");
+        });
+        row.addEventListener("focusin",event => {
+            if (!row.classList.contains("is-open") || !event.target.matches(":focus-visible")) return;
+            mode = "keyboard";
+        });
+    }
+    stack.addEventListener("pointerleave",event => {
+        cancelHover();
+        if (event.relatedTarget?.closest?.(".language-switch, .home-button")) return;
+        if (event.pointerType !== "mouse" || travel || overlay() || mode === "keyboard" || mode === "tap") return;
+        leaveTimer = setTimeout(() => {
+            if (!stack.matches(":hover") && !overlay()) open(null,"");
+        },105);
+    });
+    document.addEventListener("keydown",event => {
+        if (event.key !== "Escape" || overlay() || !active) return;
+        if (active.contains(document.activeElement)) trigger(active).focus({preventScroll:true});
+        open(null,"");
+    },true);
+
+    // Direct links open the requested panel before scrolling, including returns
+    // from the separate About page. Don't activate strips passed on the way.
+    function navigate(row, instant=false) {
+        travel = true;
+        clearTimeout(travelEnd);
+        // A smooth scroll is clamped to the *current* page length by browsers.
+        // Set the destination height first when following a navigation link.
+        stack.classList.add("placing");
+        open(row,"link");
+        const bounds = stack.getBoundingClientRect();
+        const top = !row ? 0 : (bounds.height <= innerHeight+3
+            ? bounds.top : Math.max(bounds.top,row.getBoundingClientRect().top-54)) + scrollY;
+        stack.classList.remove("placing");
+        window.scrollTo({top,behavior:instant||motionOff.matches?"instant":"smooth"});
+        travelEnd = setTimeout(() => {travel=false;},instant || motionOff.matches ? 50 : 700);
+    }
+    document.querySelectorAll(".hero nav a, .home-button").forEach(link => {
+        link.addEventListener("click", event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+            event.preventDefault();
+            if (location.hash !== link.hash) history.pushState(null,"",link.hash);
+            const row = fromHash();
+            navigate(row);
+            if (row && event.detail===0) trigger(row).focus({preventScroll:true});
+        });
+    });
+    document.querySelector(".about-preview").addEventListener("click", event => {
+        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && location.hash!=="#about")
+            history.replaceState(history.state,"","#about");
+    });
+    window.addEventListener("hashchange",() => navigate(fromHash()));
+    if (fromHash()) navigate(fromHash(),true);
+})();
+
 window.addEventListener("pageshow", event => {
     if (event.persisted) restoreLanguage();
 });
