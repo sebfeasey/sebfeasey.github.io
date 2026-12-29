@@ -16,6 +16,10 @@
 
 <script>
 document.documentElement.classList.add("js");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    (!location.hash || location.hash === "#home")) {
+    document.documentElement.classList.add("entering");
+}
 </script>
 
 <style>
@@ -530,90 +534,99 @@ h1 {
    HERO ENTRY
    ========================================================= */
 
+/* Let the real title keep its final size and place in the layout. */
 .hero-name {
-    opacity: 0;
-
-    filter: blur(14px);
-
-    transform:
-        translateY(32px)
-        scale(.93);
-
-    animation:
-        heroNameEntrance
-        1.25s
-        cubic-bezier(.16,1,.3,1)
-        .08s
-        forwards;
+    position: relative;
 }
 
-.hero .subtitle {
-    opacity: 0;
-
-    filter: blur(8px);
-
-    transform:
-        translateY(20px);
-
-    animation:
-        heroSmallEntrance
-        1s
-        cubic-bezier(.16,1,.3,1)
-        .38s
-        forwards;
+#animated-name {
+    white-space: nowrap;
 }
 
-.hero nav {
-    opacity: 0;
-
-    filter: blur(6px);
-
-    transform:
-        translateY(16px);
-
-    animation:
-        heroSmallEntrance
-        1s
-        cubic-bezier(.16,1,.3,1)
-        .62s
-        forwards;
+.name-word {
+    display: inline-block;
+    transform-origin: center;
 }
 
-@keyframes heroNameEntrance {
+.intro-crayon {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 4;
+    pointer-events: none;
+}
 
+.entering .hero-name,
+.entering .hero .subtitle,
+.entering .hero nav {
+    opacity: 0;
+    animation: none;
+    pointer-events: none;
+}
+
+.entering .hero-name {
+    animation: introFallback .2s 1.1s forwards;
+}
+
+@keyframes introFallback {
+    to { opacity: 1; pointer-events: auto; }
+}
+
+.play-intro .hero-name {
+    pointer-events: none;
+}
+
+.play-intro .name-word {
+    will-change: transform, opacity;
+    animation: nameJump 2.18s both;
+}
+
+.play-intro .name-word:last-child {
+    animation-delay: .055s;
+}
+
+@keyframes nameJump {
     0% {
         opacity: 0;
-        filter: blur(14px);
-
-        transform:
-            translateY(32px)
-            scale(.93);
+        transform: translate(var(--jump-x), var(--start-y)) scale(var(--jump-scale)) rotate(3deg);
+        animation-timing-function: cubic-bezier(.15,.80,.23,1);
     }
-
-    67% {
-        opacity: 1;
-        filter: blur(1px);
-
-        transform:
-            translateY(-5px)
-            scale(1.025);
+    12% { opacity: 1; }
+    30% {
+        transform: translate(var(--jump-x), calc(var(--jump-y) - var(--bounce))) scale(var(--jump-scale)) rotate(-1.5deg);
+        animation-timing-function: cubic-bezier(.24,0,.25,1);
     }
-
+    42% {
+        transform: translate(var(--jump-x), calc(var(--jump-y) + 4px)) scale(var(--jump-scale)) rotate(.3deg);
+        animation-timing-function: ease-out;
+    }
+    54% {
+        transform: translate(var(--jump-x), var(--jump-y)) scale(var(--jump-scale));
+        animation-timing-function: cubic-bezier(.55,0,.45,1);
+    }
+    70% {
+        transform: translate(var(--mid-x), var(--mid-y)) scale(var(--mid-size));
+        animation-timing-function: cubic-bezier(.45,1,.34,1);
+    }
     84% {
-        transform:
-            translateY(2px)
-            scale(.992);
+        transform: translate(0, -4px) scale(.967);
+        animation-timing-function: ease-out;
     }
-
-    100% {
-        opacity: 1;
-        filter: blur(0);
-
-        transform:
-            translateY(0)
-            scale(1);
+    93% {
+        transform: translateY(2px) scale(1.015);
+        animation-timing-function: ease-in-out;
     }
+    100% { opacity: 1; transform: none; }
+}
 
+.play-intro .hero .subtitle,
+.play-intro .hero nav {
+    animation: heroSmallEntrance .8s cubic-bezier(.16,1,.3,1) 1.66s both;
+}
+
+.play-intro .hero nav {
+    animation-delay: 1.81s;
 }
 
 @keyframes heroSmallEntrance {
@@ -1248,8 +1261,87 @@ footer {
     color: inherit;
 
     font-size: .85rem;
+}
 
+.shuffle-button {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .52rem;
+    min-height: 42px;
+    padding: .5rem 1rem;
+    font: inherit;
+    font-size: .8rem;
+    color: inherit;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(249,243,219,.28);
+    border-radius: 999px;
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    cursor: pointer;
+    transition: background .25s ease, transform .38s cubic-bezier(.34,1.56,.64,1);
+}
+
+.shuffle-arrow {
+    display: inline-block;
+    font: 1.3rem/1 Arial, sans-serif;
+    transition: transform .62s cubic-bezier(.22,1,.36,1);
+}
+
+.shuffle-button:hover, .shuffle-button:focus-visible {
+    background: rgba(255,255,255,.16);
+}
+
+.shuffle-button:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+.footer-copyright {
     opacity: .65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .shuffle-button:hover .shuffle-arrow,
+    .shuffle-button:focus-visible .shuffle-arrow {
+        transform: rotate(280deg);
+    }
+    .shuffle-button:active .shuffle-arrow {
+        transform: rotate(360deg) scale(.9);
+    }
+}
+
+@media (max-width: 700px) {
+    .contact-section footer {
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        row-gap: 1.25rem;
+        padding-inline: 0;
+        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+    }
+
+    footer .footer-copyright { grid-column: 2; }
+    footer .credit-button {
+        position: static;
+        transform: none;
+        grid-column: 3;
+        justify-self: end;
+    }
+    footer .credit-button:hover { transform: scale(1.06); }
+    footer .shuffle-button {
+        position: static;
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: center;
+        transform: none;
+        min-height: 44px;
+    }
 }
 
 .footer-copyright {
@@ -1283,7 +1375,7 @@ footer {
 
     text-underline-offset: .18em;
 
-    opacity: .85;
+    opacity: .5525;
 
     transition:
         opacity .25s ease,
@@ -1291,7 +1383,7 @@ footer {
 }
 
 .credit-button:hover {
-    opacity: 1;
+    opacity: .65;
 
     transform:
         translateY(-50%)
@@ -1682,11 +1774,7 @@ body.modal-open {
 
     h1 {
         font-size:
-            clamp(
-                3.2rem,
-                15vw,
-                5rem
-            );
+            min(clamp(3.2rem, 15vw, 5rem), 18vw);
     }
 
     .name-letter:hover {
@@ -1911,7 +1999,13 @@ body.modal-open {
 
     .hero-name,
     .hero .subtitle,
-    .hero nav {
+    .hero nav,
+    .play-intro .hero .subtitle,
+    .play-intro .hero nav,
+    .play-intro .name-word,
+    .entering .hero-name,
+    .entering .hero .subtitle,
+    .entering .hero nav {
         opacity: 1;
 
         filter: none;
@@ -1920,6 +2014,9 @@ body.modal-open {
 
         animation: none;
     }
+
+    .intro-crayon { display: none; }
+    .shuffle-button, .shuffle-arrow { transition: none; }
 
     .name-letter,
     .project-card,
@@ -1957,8 +2054,8 @@ body.modal-open {
 
 
 <a href="#home"
-   class="home-button">
-SF.
+   class="home-button" aria-label="Home">
+sf.
 </a>
 
 
@@ -2037,6 +2134,8 @@ Continue here
 
 <section id="home"
          class="hero colour-section">
+
+<canvas class="intro-crayon" aria-hidden="true" hidden></canvas>
 
 <div class="hero-inner">
 
@@ -2374,6 +2473,12 @@ Instagram:
 
 <footer>
 
+<button class="shuffle-button" id="shuffle-button" type="button">
+    <span class="shuffle-arrow" aria-hidden="true">↻</span>
+    <span data-en="Shuffle colours" data-fr="Changer les couleurs"
+          data-sv="Byt färger">Shuffle colours</span>
+</button>
+
 <span class="footer-copyright">
 © 2026 Seb Feasey
 </span>
@@ -2456,10 +2561,13 @@ Editorial
 const animatedName =
 document.getElementById("animated-name");
 
-const nameText =
-"seb feasey";
+const nameText = animatedName.textContent.trim();
 
 animatedName.innerHTML = "";
+
+let word = document.createElement("span");
+word.className = "name-word";
+animatedName.appendChild(word);
 
 [...nameText].forEach(character => {
 
@@ -2475,6 +2583,9 @@ animatedName.innerHTML = "";
         "&nbsp;";
 
         animatedName.appendChild(space);
+        word = document.createElement("span");
+        word.className = "name-word";
+        animatedName.appendChild(word);
 
     } else {
 
@@ -2487,7 +2598,7 @@ animatedName.innerHTML = "";
         letter.textContent =
         character;
 
-        animatedName.appendChild(letter);
+        word.appendChild(letter);
 
     }
 
@@ -3112,16 +3223,14 @@ if (
 }
 
 
-localStorage.setItem(
-    "seb-last-section-colours",
-
-    JSON.stringify(
-        shuffledColours.map(
-            colour =>
-                colour.background
-        )
-    )
-);
+try {
+    localStorage.setItem(
+        "seb-last-section-colours",
+        JSON.stringify(shuffledColours.map(colour => colour.background))
+    );
+} catch (error) {
+    // The site can still load when storage is disabled.
+}
 
 
 sections.forEach(
@@ -3167,6 +3276,192 @@ updateUIColour(
         "#home"
     )
 );
+
+
+/* A dry crayon: follow a pencil path with small broken grains of wax. */
+function drawCrayon(canvas, width, height, ink, top, bottom, left, right) {
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return () => {};
+    const dpr = Math.min(2, window.devicePixelRatio || 1, 2300 / Math.max(width,height));
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.scale(dpr, dpr);
+    ctx.fillStyle = ink;
+    canvas.hidden = false;
+    const size = Math.min(width, height * 1.24);
+    const brush = Math.max(3, Math.min(10, size * .009));
+    const paths = [];
+
+    function stroke(points, start, duration, weight) {
+        const samples = [];
+        for (let i = 0; i < points.length - 1; i++) {
+            const a = points[Math.max(0,i-1)], b = points[i];
+            const c = points[i+1], d = points[Math.min(i+2,points.length-1)];
+            const n = Math.ceil(Math.hypot(c[0]-b[0], c[1]-b[1]) / .68);
+            for (let j = 0; j < n; j++) {
+                const t = j / n;
+                const point = b.map((v,k) => v + .5*t*((c[k]-a[k]) +
+                    t*((2*a[k]-5*v+4*c[k]-d[k]) + t*(3*v-3*c[k]+d[k]-a[k]))));
+                samples.push(point);
+            }
+        }
+        paths.push({samples, start, duration, weight, cursor:0});
+    }
+
+    // Three quick pencil flicks over the first letter.
+    const tip = Math.min(size * .087, (top - 55) * .44);
+    const x = left + (height > width*1.08 ? .15 : .05) * width;
+    const y = top - .015 * size;
+    if (tip > 12) {
+        stroke([[x,y],[x-.35*tip,y-.22*tip],[x-.87*tip,y-.44*tip]],325,100,.88);
+        stroke([[x+.15*tip,y-.24*tip],[x-.03*tip,y-.74*tip],[x-.21*tip,y-1.11*tip]],395,90,.98);
+        stroke([[x+.46*tip,y-.29*tip],[x+.56*tip,y-.71*tip],[x+.76*tip,y-1.18*tip]],455,95,.78);
+    }
+
+    // A looping scrawl coming back on itself, with uneven sharp turns.
+    const w = Math.min(width*.37, size*.47);
+    const h = Math.min(size*.102, Math.max(0,(height-bottom)*.55));
+    const ox = width*.14;
+    const oy = bottom + .025*size;
+    const map = points => points.map(([u,v]) => [ox+w*u,oy+h*v]);
+    stroke(map([[0,.64],[.08,.47],[.34,.16],[.58,.05],[.5,.19],
+        [.19,.76],[.14,.91],[.32,.81],[.81,.12],[.9,.05],
+        [.68,.45],[.49,.89],[.58,.87],[.88,.5],[1.11,.30],[1.18,.32]]),520,505,1.08);
+
+    // Lightning-shaped zigzag on the opposite side.
+    const z = Math.min(size*.15, (top-40)*.74);
+    const zx = right - z*1.14 - (height > width*1.08 ? width*.07 : 0);
+    const zy = top-.018*size;
+    if (z > 20) {
+        stroke([[0,-.18],[.14,-.38],[.52,-.89],[.55,-.84],[.36,-.18],
+                [.42,-.19],[.94,-.68],[.98,-.65],[.74,-.08],[.79,-.08],[1.1,-.28]]
+                .map(([u,v]) => [zx+u*z,zy+v*z]),825,355,.86);
+    }
+
+    let frame;
+    function draw(ms) {
+        for (const path of paths) {
+            const {samples, start, duration, weight} = path;
+            const count = Math.floor(samples.length * Math.min(1,(ms-start)/duration));
+            while (path.cursor < count) {
+                const i = path.cursor++, p = i/samples.length;
+                const [cx, cy] = samples[i];
+                const [px, py] = samples[Math.max(0,i-1)];
+                const angle = Math.atan2(cy-py,cx-px);
+                const dx = Math.cos(angle), dy = Math.sin(angle);
+                const radius = brush*weight*(.45+.12*Math.sin(i*.039)+.14*Math.random()) *
+                    (.40+.60*Math.min(1,p*12,(1-p)*9));
+                for (let k=0; k<Math.ceil(brush*2); k++) {
+                    const a = (Math.random()-.5)*2;
+                    const offset = (a + Math.sin(i*.095)*.10)*radius;
+                    const dot = .32 + Math.random() * 1.03;
+                    ctx.globalAlpha = (.18 + .73*Math.random()) * (1-.68*Math.abs(a));
+                    ctx.fillRect(cx-dy*offset,cy+dx*offset,dot,dot);
+                }
+            }
+        }
+        if (ms < 1510) frame = requestAnimationFrame(t => draw(t - begin));
+    }
+    const begin = performance.now();
+    frame = requestAnimationFrame(t => draw(t - begin));
+    canvas.animate([{opacity:1,offset:0},{opacity:1,offset:.81},{opacity:0}], {
+        duration:1490, fill:"forwards"
+    });
+    return () => {
+        cancelAnimationFrame(frame);
+        canvas.remove();
+    };
+}
+
+/* Measure Switzer before the jump, without changing the resting layout. */
+async function playNameIntro() {
+    const root = document.documentElement;
+    const home = document.getElementById("home");
+    const canvas = home.querySelector(".intro-crayon");
+    const motion = matchMedia("(prefers-reduced-motion: reduce)");
+    let done = false;
+    let stopDrawing, endTimer;
+    function finish() {
+        if (done) return;
+        done = true;
+        clearTimeout(endTimer);
+        if (stopDrawing) stopDrawing();
+        root.classList.remove("entering", "play-intro");
+        window.removeEventListener("scroll", skipOnScroll);
+        window.removeEventListener("resize", resize);
+        document.removeEventListener("keydown", finish);
+        document.removeEventListener("pointerdown", finish);
+        motion.removeEventListener("change", finish);
+    }
+    function skipOnScroll() {
+        if (Math.abs(window.scrollY) > 8) finish();
+    }
+    const initialWidth = window.innerWidth;
+    function resize() {
+        if (innerWidth !== initialWidth) finish();
+    }
+    if (!root.classList.contains("entering") || motion.matches || window.scrollY > 8) {
+        finish();
+        return;
+    }
+    window.addEventListener("scroll", skipOnScroll, {passive:true});
+    window.addEventListener("resize", resize);
+    document.addEventListener("keydown", finish);
+    document.addEventListener("pointerdown", finish, {passive:true});
+    motion.addEventListener("change", finish);
+    endTimer = setTimeout(finish, 3550);
+    if (document.fonts) {
+        await Promise.race([
+            document.fonts.load('900 80px "Switzer"').catch(() => {}),
+            new Promise(resolve => setTimeout(resolve, 750))
+        ]);
+    }
+    if (done) return;
+    const rect = home.getBoundingClientRect();
+    const W = rect.width, H = rect.height;
+    const words = [...animatedName.querySelectorAll(".name-word")];
+    const boxes = words.map(el => el.getBoundingClientRect());
+    const fs = parseFloat(getComputedStyle(animatedName).fontSize);
+    const span = boxes[1].right - boxes[0].left;
+    const stacked = H > W*1.08 && W < 970;
+    const scale = Math.min(W*.91/span, H*.39/fs);
+    const middle = H*.50;
+    const bounce = Math.min(H*.041, 36);
+    let top = H, bottom = 0, left = W, right = 0;
+    words.forEach((element,i) => {
+        const box = boxes[i];
+        const factor = stacked ? Math.min(W*(i ? .88 : .66)/box.width, H*.26/fs) : scale;
+        const cx = box.left + box.width/2 - rect.left;
+        const cy = box.top + box.height/2 - rect.top;
+        const destX = W/2 + (stacked ? 0 : (cx-(boxes[0].left+boxes[1].right)/2+rect.left)*factor);
+        const separation = Math.min(H*.098, W*.185);
+        const destY = middle + (stacked ? (i ? .90 : -1.10)*separation : 0);
+        const midX = stacked ? (i ? 1 : -1)*box.width*.041 : (destX-cx)*.41;
+        const midY = stacked ? (i ? 1 : -1)*fs*.63 : (destY-cy)*.41;
+        element.style.setProperty("--mid-x", midX+"px");
+        element.style.setProperty("--mid-y", midY+"px");
+        element.style.setProperty("--mid-size", stacked ? 1.075 : 1+(factor-1)*.41);
+        element.style.setProperty("--jump-x", (destX-cx)+"px");
+        element.style.setProperty("--jump-y", (destY-cy)+"px");
+        element.style.setProperty("--jump-scale", factor);
+        element.style.setProperty("--start-y", (H-cy + fs*factor*.59)+"px");
+        element.style.setProperty("--bounce", bounce+"px");
+        top = Math.min(top, destY - fs*factor*.50);
+        bottom = Math.max(bottom, destY + fs*factor*.60);
+        left = Math.min(left, destX - box.width*factor/2);
+        right = Math.max(right, destX + box.width*factor/2);
+    });
+
+    root.classList.replace("entering","play-intro");
+    const ink = getComputedStyle(home).color;
+    stopDrawing = drawCrayon(canvas, W, H, ink, top, bottom, left, right);
+    words[1].addEventListener("animationend", () => {
+        if (stopDrawing) stopDrawing();
+    }, {once:true});
+    home.querySelector("nav").addEventListener("animationend", finish, {once:true});
+}
+
+
 
 
 const sectionObserver =
@@ -3809,6 +4104,32 @@ event => {
 
     }
 
+});
+
+// A real refresh, back at the beginning, even after following #contact.
+const shuffleButton = document.getElementById("shuffle-button");
+const shuffleLanguageKey = "seb-shuffle-language";
+
+try {
+    const savedLanguage = sessionStorage.getItem(shuffleLanguageKey);
+    sessionStorage.removeItem(shuffleLanguageKey);
+    if (["en", "fr", "sv"].includes(savedLanguage)) setLanguage(savedLanguage);
+} catch (error) { /* Session storage may be disabled. */ }
+
+playNameIntro().catch(() => {
+    document.documentElement.classList.remove("entering","play-intro");
+    document.querySelector(".intro-crayon")?.remove();
+});
+
+shuffleButton.addEventListener("click", () => {
+    try {
+        sessionStorage.setItem(shuffleLanguageKey, document.documentElement.lang);
+    } catch (error) { /* A refresh still works without storage. */ }
+
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+    window.scrollTo({top: 0, left: 0, behavior: "instant"});
+    window.location.reload();
 });
 
 </script>
