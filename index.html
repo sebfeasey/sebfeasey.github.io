@@ -1159,16 +1159,11 @@ footer {
     font-size:1rem;
     text-wrap:pretty;
 }
-/* Full-size prints sit in a shallower grid row, so they can break the
-   edge of the open strip without changing the amount of page to scroll. */
-.strips-ready .projects-section.is-open {
-    overflow:visible;
-    z-index:2;
-}
-.strip .projects-frame {padding-block:1.5rem;}
+/* Keep the whole fan inside the strip on phones and touch screens.
+   A fine pointer gets a separate, top-aligned layout further down. */
+.strip .projects-frame {padding-block:1.75rem;}
 .project-prints {
     width:min(98%,calc(var(--open) * 1.41));
-    height:max(6rem,calc(var(--open) - 3rem));
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
     align-content:center;
@@ -1182,7 +1177,7 @@ footer {
     display:block;
     background:none;
     aspect-ratio:1651/2048;
-    width:min(165%,calc(var(--open) * .805));
+    width:min(165%,max(4.5rem,calc(var(--open) * .66)));
     padding:0;
     border:0;
     color:inherit;
@@ -1192,9 +1187,9 @@ footer {
     transform:translateY(var(--lift)) rotate(var(--angle));
     transition:transform .53s var(--ease);
 }
-.project-print:nth-child(1) {--angle:-6deg;--lift:8%;--delay:.09s;}
-.project-print:nth-child(2) {--angle:2.8deg;--lift:-8%;--delay:.15s;z-index:1;}
-.project-print:nth-child(3) {--angle:7deg;--lift:6%;--delay:.21s;}
+.project-print:nth-child(1) {--angle:-6deg;--lift:4%;--delay:.09s;}
+.project-print:nth-child(2) {--angle:2.8deg;--lift:-6%;--delay:.15s;z-index:1;}
+.project-print:nth-child(3) {--angle:7deg;--lift:3%;--delay:.21s;}
 .print-face {
     display:block;
     width:100%;
@@ -1282,25 +1277,13 @@ footer {
     .strip .contact {font-size:1rem;}
     .strip .contact a {display:block; width:fit-content;}
     .strip .project-prints {
-        width:min(87%,54svh,29rem);
-        position:relative;
-        top:clamp(.65rem,3.75vw,1.25rem);
+        width:min(88%,54svh,29rem);
         margin-inline:auto;
-        padding-top:2rem;
-        height:auto;
-        align-content:end;
     }
     .project-print {width:133%;}
-    .project-print:nth-child(1) {--lift:18%;}
-    .project-print:nth-child(2) {--lift:-2%;}
-    .project-print:nth-child(3) {--lift:13%;}
-    .strip .projects-intro {padding-bottom:.5rem;}
     .strip .projects-frame .projects-layout {
-        row-gap:1.5rem;
-        flex:1;
-        grid-template-rows:minmax(min-content,1fr) auto;
+        row-gap:clamp(2rem,7.3svh,4.35rem);
     }
-    .strip .projects-frame .projects-intro {align-self:center;}
 }
 @media (max-width:640px) {
     .strip .contact-content {
@@ -1377,8 +1360,8 @@ footer {
         flex:none;
     }
     .strip .projects-intro {padding:0;}
-    .strip .project-prints {height:max(5rem,calc(var(--open) - 2rem));align-content:center;padding:0;margin-inline:auto;top:auto;}
-    .project-print {width:min(150%,calc(var(--open)*.81));}
+    .strip .project-prints {margin-inline:auto;}
+    .project-print {width:min(150%,max(4.5rem,calc(var(--open)*.64)));}
 }
 @media (max-height:510px) {
     .hero {padding:3.1rem 4vw 1.45rem;}
@@ -1388,20 +1371,33 @@ footer {
 @media (max-width:850px) and (min-height:561px), (max-width:700px) {
     .strip .projects-frame {padding-block:clamp(2.2rem,7.3svh,4.25rem) 2rem;}
 }
+/* Keep a pressed card inside a shallow phone screen, too. */
+@media (min-width:701px) and (max-height:560px) and (pointer:coarse) and (prefers-reduced-motion:no-preference) {
+    .project-print:is(:focus-visible,:active) .print-face {transform:scale(1.025);}
+}
+/* The prints can cross the top edge only. The bottom stays inside
+   the colour, including during the opening transition. */
 @media (min-width:851px) {
     .strip .projects-frame {padding-inline-end:10.5%;}
-    .strip .project-prints {
-        position:relative;
-        top:1.5rem;
-        align-content:end;
-    }
-    .project-print:nth-child(1) {--lift:2.5%;}
-    .project-print:nth-child(3) {--lift:1%;}
 }
-@media (min-width:851px) and (max-aspect-ratio:6/5) {
-    .strip .project-prints {top:auto;align-content:center;}
-    .project-print:nth-child(1) {--lift:11%;}
-    .project-print:nth-child(3) {--lift:7%;}
+@media (min-width:851px) and (hover:hover) and (pointer:fine) {
+    .strips-ready .projects-section.is-open {
+        overflow:visible;
+        clip-path:inset(calc(-1 * var(--rail)) 0 0);
+        z-index:2;
+    }
+    .strip .projects-frame {
+        padding-block:0;
+        min-height:min(var(--open),42vw);
+    }
+    .strip .project-prints {
+        height:min(var(--open),42vw);
+        align-content:start;
+    }
+    .project-print {width:min(165%,calc(var(--open) * .735));}
+    .project-print:nth-child(1) {--lift:-1.6%;}
+    .project-print:nth-child(2) {--lift:-11%;}
+    .project-print:nth-child(3) {--lift:-.5%;}
 }
 /* A little stretch without moving the rail or remeasuring its baseline. */
 .strip-trigger {
@@ -1452,7 +1448,7 @@ footer {
 }
 /* Hand-drawn accents, in the same ink as the strip. */
 .seb-photo {width:100%;height:auto;display:block;}
-.rays, .contact-star {
+.rays {
     fill:none;
     stroke:currentColor;
     stroke-linejoin:round;
@@ -1467,7 +1463,6 @@ footer {
     overflow:visible;
     stroke-width:2.4;
 }
-.contact-star {display:block;width:100%;height:auto;stroke-width:6;}
 @media (prefers-reduced-motion:no-preference) {
     .about-section.is-open .rays path {
         animation:flash-out .5s .13s cubic-bezier(.21,1.55,.47,1) backwards;
@@ -1475,12 +1470,6 @@ footer {
     .rays path {transform-box:fill-box;transform-origin:100% 100%;}
     .rays path+path {transform-origin:0 0;}
     @keyframes flash-out {from {transform:scale(.05);opacity:0;}}
-    .contact-section.is-open .contact-star path:first-child {
-        animation:sketch .69s .1s ease-out backwards;
-    }
-    @keyframes sketch {from {stroke-dasharray:1;stroke-dashoffset:1;} to {stroke-dasharray:1;stroke-dashoffset:0;}}
-    .contact-star {transition:transform .52s cubic-bezier(.23,1.68,.37,1);}
-    .contact:has(a:is(:hover,:focus-visible)) .contact-star {transform:rotate(9deg) scale(1.055);}
 }
 
 .strip .contact-content {
@@ -1488,18 +1477,11 @@ footer {
     gap:4.6vw;
 }
 .strip .contact {
-    width:100%;
-    display:grid;
-    grid-template-columns:minmax(0,1fr) minmax(0,1.47fr);
-    gap:2.6vw;
-    justify-self:stretch;
-    align-items:center;
+    justify-self:end;
+    max-width:100%;
     text-align:left;
     font-size:clamp(1rem,1.35vw,1.55rem);
 }
-.contact-drawing {max-width:21rem;justify-self:center;width:100%;pointer-events:none;}
-
-.contact-links {min-width:0;}
 .strip .contact-label {display:block;font:normal .74em/1.3 Arial,Helvetica,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin:0 0 .45rem;}
 .strip .contact p+p {margin-top:clamp(1.6rem,3.1vw,3rem);}
 .strip .contact a {
@@ -1517,7 +1499,6 @@ footer {
 .strip .contact a:focus-visible {outline:2px solid currentColor;outline-offset:6px;}
 #contact .contact-content .section-title {margin:0;}
 @media (max-width:1050px) and (min-width:851px) {
-    .strip .contact {grid-template-columns:1fr max-content;}
     .strip .about-preview {gap:2.5vw;}
 }
 @media (max-width:850px) {
@@ -1534,16 +1515,12 @@ footer {
     .rays path+path {transform-origin:0 0;}
     .strip .projects-intro p {margin-top:.5rem;}
     .strip .contact-content {grid-template-columns:minmax(0,1fr);gap:clamp(1.9rem,6.6svh,4rem);}
-    .strip .contact {grid-template-columns:minmax(0,1fr) max-content;gap:4vw;
-        font-size:clamp(.97rem,3.95vw,1.28rem);width:min(100%,38rem);}
-    .strip .contact-drawing {max-width:13rem;}
+    .strip .contact {font-size:clamp(.97rem,3.95vw,1.28rem);}
     .strip .contact-label {font-size:.74em;letter-spacing:.09em;margin-bottom:.3rem;}
 }
 @media (max-width:490px) {
     .strip .contact-content {gap:1.4rem;}
-    .strip .contact {position:relative;grid-template-columns:minmax(0,1fr);gap:0;font-size:clamp(1rem,4.4vw,1.36rem);}
-    .contact-links {padding-top:2rem;justify-self:end;}
-    .strip .contact-drawing {position:absolute;width:clamp(5.2rem,30vw,9rem);top:-26%;right:0;transform:rotate(13deg);}
+    .strip .contact {font-size:clamp(1rem,4.4vw,1.36rem);}
     .strip .contact-label {margin:0 0 .35rem;}
     .strip .contact p+p {margin-top:1.6rem;}
     .strip .about-preview {column-gap:6.5vw;line-height:1.38;}
@@ -1552,15 +1529,13 @@ footer {
 }
 @media (max-width:359px) {
     .strip .about-preview {font-size:.93rem;grid-template-columns:32% 1fr;}
-    .strip .contact-drawing {width:24vw;top:-23%;}
     .strip .contact a {font-size:min(.98rem,4.85vw);}
 }
 @media (min-width:641px) and (max-height:560px) {
     .strip .about-layout,.strip .contact-content {grid-template-columns:minmax(0,.72fr) minmax(0,1.62fr);gap:4vw;}
     .strip .about-preview {font-size:.93rem; line-height:1.25;gap:2.15vw;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);}
     .strip .snapshot {width:min(100%,31svh);}
-    .strip .contact {grid-template-columns:minmax(0,1fr) max-content;font-size:clamp(.85rem,1.7vw,1rem);}
-    .strip .contact-drawing {width:min(100%,38svh);}
+    .strip .contact {font-size:clamp(.85rem,1.7vw,1rem);}
     .strip .contact p+p {margin-top:.85rem;}
 }
 @media (prefers-reduced-motion:reduce) {
@@ -1774,21 +1749,6 @@ graphic design & editorial design student
 </h2>
 
 <div class="contact strip-detail" id="contact-details">
-    <div class="contact-drawing" aria-hidden="true">
-        <svg class="contact-star" viewBox="0 0 300 260" aria-hidden="true" focusable="false">
-            <path pathLength="1" d="M104 85 C120 61 134 34 157 12 Q163 4 164 17
-                C166 38 163 50 167 78 Q212 80 275 58
-                C288 53 294 54 278 66 Q244 96 205 125
-                C213 141 227 155 246 189 Q252 198 242 195
-                Q190 179 143 163 Q113 193 57 246
-                C45 255 53 234 56 226 Q78 160 83 143
-                C67 128 41 112 20 94 Q12 86 23 87
-                C39 90 73 91 107 83 L117 68"/>
-            <path stroke-width="2.8" opacity=".82" d="M103 91 Q133 45 160 9
-                M167 81 Q215 80 273 60 M207 126 Q232 164 247 195
-                M144 163 Q100 211 54 246 M86 143 Q66 123 17 89 M30 90 Q63 96 105 85"/>
-        </svg>
-    </div>
     <div class="contact-links">
         <p><span class="contact-label" data-en="Email" data-fr="E-mail" data-sv="Mejl">Email</span>
            <a href="mailto:feaseysebastien@gmail.com">feaseysebastien@gmail.com</a>
