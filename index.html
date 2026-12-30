@@ -58,7 +58,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
 
 html {
     scroll-behavior: smooth;
-    scroll-snap-type: y proximity;
 
     scrollbar-width: thin;
     scrollbar-color:
@@ -167,8 +166,6 @@ h1 {
 
     overflow: hidden;
 
-    scroll-snap-align: start;
-    scroll-snap-stop: normal;
 }
 
 .colour-section:not(:first-of-type)::before {
@@ -481,13 +478,12 @@ h1 {
    ========================================================= */
 
 .hero {
-    height:75vh;
-    height:75svh;
-    min-height:17.5rem;
+    min-height:100vh;
+    min-height:100dvh;
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:3.75rem 3rem 3.25rem;
+    padding:3.75rem 4vw;
 }
 
 .hero-inner {
@@ -637,12 +633,8 @@ h1 {
         Helvetica,
         sans-serif;
 
-    font-size:
-        clamp(
-            4rem,
-            12vw,
-            8rem
-        );
+    font-size:16.5vw;
+    font-size:min(16.5vw,32svh);
 
     line-height: .82;
 
@@ -693,15 +685,13 @@ h1 {
    ========================================================= */
 
 .subtitle {
-    margin-top: 2.2rem;
-
-    margin-bottom: 0;
-
-    text-transform: uppercase;
-
-    letter-spacing: .3em;
-
-    font-size: .9rem;
+    margin:clamp(2rem,4.2vw,5.75rem) auto 0;
+    max-width:90vw;
+    font-size:clamp(1rem,min(1.63vw,3.8svh),2.65rem);
+    letter-spacing:.265em;
+    line-height:1.45;
+    text-transform:uppercase;
+    text-wrap:balance;
 }
 
 
@@ -1411,35 +1401,15 @@ body.modal-open {
         font-size: 1.45rem;
     }
 
-    .hero {padding:3.6rem 1.5rem 2.8rem;}
-
-    h1 {
-        font-size:
-            min(clamp(3.2rem, 15vw, 5rem), 18vw);
-    }
-
-    .name-letter:hover {
-        transform: none;
-    }
-
+    .hero {padding:3.4rem 3.5vw;}
+    h1 {font-size:17.5vw; font-size:min(17.5vw,32svh);}
+    .name-letter:hover {transform:none;}
     .subtitle {
-        margin-top: 1.8rem;
-
-        font-size: .68rem;
-
-        letter-spacing: .18em;
-
-        margin-bottom: 0;
-        padding:
-            0
-            1rem;
-
-        max-width: 92vw;
-
-        margin-left: auto;
-        margin-right: auto;
-
-        line-height: 1.55;
+        margin-top:clamp(1.65rem,6.9vw,2.85rem);
+        font-size:clamp(.776rem,3.35vw,1.14rem);
+        letter-spacing:.165em;
+        max-width:85vw;
+        line-height:1.55;
     }
 
     .section-title {
@@ -1518,7 +1488,6 @@ body.modal-open {
 
     html {
         scroll-behavior: auto;
-        scroll-snap-type: none;
     }
 
     .hero-name,
@@ -1586,7 +1555,6 @@ body.modal-open {
     min-height:0;
     display:block;
     padding:0;
-    scroll-snap-align:none;
     overflow:clip;
 }
 .strip-frame {
@@ -1661,7 +1629,7 @@ body.modal-open {
 .strip .projects-layout {
     display:grid;
     grid-template-columns:minmax(0,.82fr) minmax(0,1.68fr);
-    gap:4vw;
+    gap:9vw;
     align-items:center;
 }
 .strip .projects-intro p {
@@ -1671,14 +1639,22 @@ body.modal-open {
     font-size:1rem;
     text-wrap:pretty;
 }
-/* Three temporary colour prints, in the same proportions as the portrait. */
+/* Full-size prints sit in a shallower grid row, so they can break the
+   edge of the open strip without changing the amount of page to scroll. */
+.strips-ready .projects-section.is-open {
+    overflow:visible;
+    z-index:2;
+}
+.strip .projects-frame {padding-block:1.5rem;}
 .project-prints {
-    width:min(100%,99vh);
+    width:min(98%,calc(var(--open) * 1.41));
+    height:max(6rem,calc(var(--open) - 3rem));
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
+    align-content:center;
     align-items:center;
-    padding:5% 2%;
-    margin-inline:auto;
+    justify-items:center;
+    margin-inline:0 auto;
     isolation:isolate;
 }
 .project-print {
@@ -1686,7 +1662,7 @@ body.modal-open {
     display:block;
     background:none;
     aspect-ratio:1651/2048;
-    width:100%;
+    width:min(165%,calc(var(--open) * .805));
     padding:0;
     border:0;
     color:inherit;
@@ -1695,9 +1671,9 @@ body.modal-open {
     transform:translateY(var(--lift)) rotate(var(--angle));
     transition:transform .53s var(--ease);
 }
-.project-print:nth-child(1) {--angle:-6deg;--lift:4%;--delay:.09s;}
-.project-print:nth-child(2) {--angle:2.8deg;--lift:-4%;--delay:.15s;z-index:1;}
-.project-print:nth-child(3) {--angle:7deg;--lift:3%;--delay:.21s;}
+.project-print:nth-child(1) {--angle:-6deg;--lift:8%;--delay:.09s;}
+.project-print:nth-child(2) {--angle:2.8deg;--lift:-8%;--delay:.15s;z-index:1;}
+.project-print:nth-child(3) {--angle:7deg;--lift:6%;--delay:.21s;}
 .print-face {
     display:block;
     width:100%;
@@ -1785,7 +1761,27 @@ body.modal-open {
     .strip .read-more {margin-top:.75rem;}
     .strip .contact {font-size:1rem;}
     .strip .contact a {display:block; width:fit-content;}
-    .strip .project-prints {width:min(100%,72svh,34rem);}
+    .strip .project-prints {
+        width:min(87%,54svh,29rem);
+        position:relative;
+        top:clamp(.65rem,3.75vw,1.25rem);
+        margin-inline:auto;
+        padding-top:2rem;
+        height:auto;
+        align-content:end;
+    }
+    .project-print {width:133%;}
+    .project-print:nth-child(1) {--lift:18%;}
+    .project-print:nth-child(2) {--lift:-2%;}
+    .project-print:nth-child(3) {--lift:13%;}
+    .strip .projects-intro {padding-bottom:.5rem;}
+    .strip .projects-frame .projects-layout {
+        row-gap:1.5rem;
+        flex:1;
+        grid-template-rows:minmax(min-content,1fr) auto;
+    }
+    .strip .projects-frame .projects-intro {align-self:center;}
+
 }
 @media (max-width:640px) {
     .strip .contact-content {
@@ -1809,7 +1805,7 @@ body.modal-open {
         grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
         gap:4vw;
     }
-    .strip .project-prints {width:100%;}
+    .strip .project-prints {width:min(100%,calc(var(--open) * 1.41));}
 }
 @media (prefers-reduced-motion:reduce) {
     .strips-ready .strip, .strip .section-title, .strip .strip-detail,
@@ -1849,9 +1845,6 @@ body.modal-open {
     .strip .contact {font-size:clamp(1rem,4.2vw,1.15rem);}
     .strip .contact-label {font-size:.84rem;}
 }
-@media (max-width:850px) and (max-height:680px) {
-    .strip .projects-frame {padding-block:3.85rem 1.65rem;}
-}
 @media (max-height:530px) {
     .strip .strip-frame {padding-block:3.6rem 1.6rem;}
     .strip .projects-intro p {font-size:.92rem;margin-top:.85rem;line-height:1.45;}
@@ -1874,7 +1867,7 @@ body.modal-open {
     }
     .strip .strip-frame,.strip .projects-frame {padding-block:.8rem;}
     .strip .section-title {font-size:clamp(2rem,4.5vw,2.65rem);}
-    .strip .project-prints {width:min(100%,80svh);padding:3% 2%;}
+
     .strip .about-preview {padding:0;}
     .strip .about-content {font-size:.94rem;line-height:1.32;}
     .strip .read-more {margin-top:.45rem;padding-block:.2rem;}
@@ -1882,6 +1875,41 @@ body.modal-open {
     .strip .projects-intro p {line-height:1.32;margin-top:.7rem;}
 }
 
+@media (min-width:701px) and (max-height:560px) {
+    .strip .projects-frame {padding-block:1rem;}
+    .strip .projects-frame .projects-layout {
+        grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+        grid-template-rows:auto;
+        gap:5vw;
+        flex:none;
+    }
+    .strip .projects-intro {padding:0;}
+    .strip .project-prints {height:max(5rem,calc(var(--open) - 2rem));align-content:center;padding:0;margin-inline:auto;top:auto;}
+    .project-print {width:min(150%,calc(var(--open)*.81));}
+}
+@media (max-height:510px) {
+    .hero {padding:3.1rem 4vw 1.45rem;}
+    .hero h1 {font-size:min(16.5vw,29svh);}
+    .hero .subtitle {font-size:clamp(.7rem,2.95svh,1rem);margin-top:5.6svh;}
+}
+@media (max-width:850px) and (min-height:561px), (max-width:700px) {
+    .strip .projects-frame {padding-block:clamp(2.2rem,7.3svh,4.25rem) 2rem;}
+}
+@media (min-width:851px) {
+    .strip .projects-frame {padding-inline-end:10.5%;}
+    .strip .project-prints {
+        position:relative;
+        top:1.5rem;
+        align-content:end;
+    }
+    .project-print:nth-child(1) {--lift:2.5%;}
+    .project-print:nth-child(3) {--lift:1%;}
+}
+@media (min-width:851px) and (max-aspect-ratio:6/5) {
+    .strip .project-prints {top:auto;align-content:center;}
+    .project-print:nth-child(1) {--lift:11%;}
+    .project-print:nth-child(3) {--lift:7%;}
+}
 </style>
 
 </head>
@@ -3374,7 +3402,7 @@ restoreLanguage();
     const mouse = matchMedia("(any-hover: hover) and (any-pointer: fine)");
     const trigger = row => row.querySelector(".strip-trigger");
     const fromHash = () => rows.find(row => "#" + row.id === location.hash);
-    let active = null, mode = "", hoverTimer, followFrame, leaveTimer;
+    let active = null, mode = "", hoverTimer, leaveTimer;
     let travel = false, travelEnd, pending;
     // The full-size content stays laid out even when clipped. Measure again when
     // the font, language, phone orientation or text size changes.
@@ -3407,25 +3435,8 @@ restoreLanguage();
     stack.getBoundingClientRect();
     stack.classList.remove("placing");
 
-    // If a strip opens near the fold, reveal only the part that would be cut
-    // off. A wheel, trackpad or finger always takes priority.
-    function stopFollowing() { cancelAnimationFrame(followFrame); }
-    for (const event of ["wheel","touchstart","pointerdown"]) {
-        window.addEventListener(event,stopFollowing,{passive:true});
-    }
-    function revealBottom(row, keepEnd) {
-        const start = performance.now();
-        function follow() {
-            if (active !== row) return;
-            const rect = row.getBoundingClientRect();
-            const bottom = (keepEnd ? stack.getBoundingClientRect() : rect).bottom - innerHeight;
-            const amount = Math.min(bottom, rect.top);
-            if (amount > .6) window.scrollBy({top:Math.ceil(amount),behavior:"instant"});
-            if (!motionOff.matches && performance.now()-start < 560)
-                followFrame = requestAnimationFrame(follow);
-        }
-        follow();
-    }
+    // Never move the viewport to chase an expanding strip. Wheel, trackpad
+    // and touch scrolling belong to the visitor, including mid-transition.
     function open(row, reason) {
         cancelHover();
         clearTimeout(leaveTimer);
@@ -3433,12 +3444,10 @@ restoreLanguage();
             if (reason !== "hover") mode = reason;
             return;
         }
-        stopFollowing();
         if (active && active.contains(document.activeElement) &&
             !document.activeElement.matches(".strip-trigger")) {
             trigger(active).focus({preventScroll:true});
         }
-        const keepEnd = stack.getBoundingClientRect().bottom <= innerHeight+3;
         active = row;
         mode = reason;
         for (const item of rows) {
@@ -3447,7 +3456,6 @@ restoreLanguage();
             trigger(item).setAttribute("aria-expanded",String(on));
             for (const detail of item.querySelectorAll(".strip-detail")) detail.inert = !on;
         }
-        if (row && reason !== "link") revealBottom(row,keepEnd);
     }
     const overlay = () => document.body.classList.contains("modal-open") ||
         creditPopup.classList.contains("open");
@@ -3466,10 +3474,9 @@ restoreLanguage();
         }, 76);
     }
     for (const row of rows) {
-        row.addEventListener("pointerenter", event => {
-            clearTimeout(leaveTimer);
-            hover(row,event);
-        });
+        // Scrolling can bring a new row under a stationary mouse. Expand
+        // only after a real pointer movement, not a layout change.
+        row.addEventListener("pointerenter", () => clearTimeout(leaveTimer));
         row.addEventListener("pointerleave",cancelHover);
         row.addEventListener("pointermove",event => {
             if (event.movementX || event.movementY) hover(row,event);
@@ -3486,6 +3493,7 @@ restoreLanguage();
             mode = "keyboard";
         });
     }
+    window.addEventListener("scroll",cancelHover,{passive:true});
     // The footer is a permanent row, not part of the Contact trigger.
     // Moving among its links should not cause the controls to move.
     stack.addEventListener("pointerleave",event => {
