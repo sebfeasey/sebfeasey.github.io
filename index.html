@@ -6,6 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Seb Feasey</title>
+<link rel="canonical" href="https://sebfeasey.fr/">
 
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png">
@@ -16,6 +17,11 @@
 
 <script>
 document.documentElement.classList.add("js");
+// Tidy older bookmarks, including the former home link.
+if (location.pathname === "/index.html" || location.hash === "#home") {
+    const section = location.hash === "#home" ? "" : location.hash;
+    history.replaceState(history.state, "", "/" + location.search + section);
+}
 if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
     (!location.hash || location.hash === "#home")) {
     document.documentElement.classList.add("entering");
@@ -36,7 +42,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
     font-display: swap;
 }
 
-
 /* =========================================================
    VARIABLES
    ========================================================= */
@@ -46,7 +51,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
     --navy: #181A4D;
     --ui-colour: #F9F3DB;
 }
-
 
 /* =========================================================
    BASE
@@ -58,7 +62,6 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
 
 html {
     scroll-behavior: smooth;
-
     scrollbar-width: thin;
     scrollbar-color:
         var(--ui-colour)
@@ -67,20 +70,14 @@ html {
 
 body {
     margin: 0;
-
     background: #181A4D;
     color: #F9F3DB;
-
     font-family: Arial, Helvetica, sans-serif;
-
     overflow-x: hidden;
-
     -webkit-overflow-scrolling: touch;
-
     user-select: none;
     -webkit-user-select: none;
 }
-
 
 /* =========================================================
    SELECTABLE TEXT
@@ -105,7 +102,6 @@ body {
     color: #181A4D;
 }
 
-
 /* =========================================================
    TEXT WRAPPING
    ========================================================= */
@@ -121,7 +117,6 @@ h1 {
     text-wrap: balance;
 }
 
-
 /* =========================================================
    SCROLLBAR
    ========================================================= */
@@ -136,20 +131,15 @@ h1 {
 
 ::-webkit-scrollbar-thumb {
     background: var(--ui-colour);
-
     border-radius: 999px;
-
     border: 3px solid transparent;
-
     background-clip: padding-box;
 }
 
 ::-webkit-scrollbar-thumb:hover {
     border: 2px solid transparent;
-
     background-clip: padding-box;
 }
-
 
 /* =========================================================
    SECTIONS
@@ -157,42 +147,30 @@ h1 {
 
 .colour-section {
     position: relative;
-
     width: 100%;
-
     color: var(--section-text);
     background: var(--section-bg);
-
     overflow: hidden;
-
 }
 
 .colour-section:not(:first-of-type)::before {
     content: "";
-
     position: absolute;
-
     top: 0;
     left: 0;
-
     width: 100%;
     height: 14px;
-
     z-index: 5;
-
     pointer-events: none;
-
     background:
         linear-gradient(
             to bottom,
             rgba(249,243,219,.018),
             transparent
         );
-
     backdrop-filter: blur(1.5px);
     -webkit-backdrop-filter: blur(1.5px);
 }
-
 
 /* =========================================================
    SF BUTTON
@@ -200,51 +178,41 @@ h1 {
 
 .home-button {
     position: fixed;
-
     top: 1.5rem;
     left: 1.5rem;
-
     z-index: 3000;
-
     display: flex;
-
     align-items: center;
-    justify-content: center;
-
-    min-width: 58px;
+    justify-content: flex-start;
+    min-width: 72px;
     height: 42px;
-
     padding: 0 1rem;
-
     color: var(--ui-colour);
     border: 0;
     background: transparent;
-
     text-decoration: none;
-
     font-family:
         "Switzer",
         Arial,
         Helvetica,
         sans-serif;
-
     font-weight: 900;
-
     font-size: 1.05rem;
-
     letter-spacing: -.055em;
-
     transition:
         color .4s ease,
         transform .45s cubic-bezier(.34,1.56,.64,1);
 }
 
-.home-button:hover {
-    transform:
-        scale(1.10)
-        rotate(-4deg);
+/* Two labels, one link. Keep a steady click target as the name changes. */
+.home-button {line-height:1;}
+.home-button span { display:block; transition:transform .32s cubic-bezier(.27,1.42,.39,1), opacity .17s; }
+.home-button .home-word { position:absolute; opacity:0; transform:translateY(.42em) scale(.8); transform-origin:left; }
+.home-button:is(:hover,:focus-visible) .monogram { opacity:0; transform:translateY(-.46em) rotate(-8deg) scale(.65); }
+.home-button:is(:hover,:focus-visible) .home-word { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) {
+    .home-button span {transition:none;}
 }
-
 
 /* =========================================================
    LANGUAGE SWITCH
@@ -252,53 +220,34 @@ h1 {
 
 .language-switch {
     position: fixed;
-
     top: 1.5rem;
     right: 1.5rem;
-
     z-index: 3000;
-
     display: flex;
     align-items: center;
-
     height: 42px;
-
     padding: 0 .85rem;
-
     color: var(--ui-colour);
     border: 0;
     background: transparent;
-
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 400;
-
     font-size: .76rem;
-
     letter-spacing: .1em;
-
     transition: color .4s ease;
 }
 
 .language-switch button {
     border: 0;
-
     background: transparent;
-
     color: inherit;
-
     cursor: pointer;
-
     opacity: .72;
-
     padding: .35rem;
-
     font-family: Arial, Helvetica, sans-serif;
     font-weight: 400;
-
     font-size: .76rem;
-
     letter-spacing: .1em;
-
     transition:
         opacity .25s ease,
         transform .4s cubic-bezier(.34,1.56,.64,1);
@@ -306,16 +255,13 @@ h1 {
 
 .language-switch button:hover {
     opacity: 1;
-
     transform: scale(1.13);
 }
 
 .language-switch button.active {
     opacity: 1;
-
     text-decoration: underline;
 }
-
 
 /* =========================================================
    INSTAGRAM NOTICE
@@ -323,49 +269,33 @@ h1 {
 
 .instagram-browser-notice {
     position: fixed;
-
     left: 50%;
     bottom: 1.5rem;
-
     z-index: 10000;
-
     width:
         min(
             430px,
             calc(100vw - 2rem)
         );
-
     padding: 1.35rem;
-
     background:
         rgba(249,243,219,.94);
-
     color: #181A4D;
-
     border:
         1px solid
         rgba(24,26,77,.12);
-
     border-radius: 20px;
-
     box-shadow:
         0 18px 55px rgba(0,0,0,.18);
-
     backdrop-filter: blur(24px);
     -webkit-backdrop-filter: blur(24px);
-
     opacity: 0;
-
     visibility: hidden;
-
     pointer-events: none;
-
     filter: blur(12px);
-
     transform:
         translate(-50%,30px)
         scale(.96);
-
     transition:
         opacity .45s ease,
         filter .5s ease,
@@ -375,13 +305,9 @@ h1 {
 
 .instagram-browser-notice.open {
     opacity: 1;
-
     visibility: visible;
-
     pointer-events: auto;
-
     filter: blur(0);
-
     transform:
         translate(-50%,0)
         scale(1);
@@ -389,42 +315,31 @@ h1 {
 
 .instagram-browser-label {
     margin: 0 0 .5rem;
-
     font-size: .7rem;
-
     letter-spacing: .14em;
-
     text-transform: uppercase;
-
     opacity: .55;
 }
 
 .instagram-browser-title {
     margin: 0 0 .65rem;
-
     font-family:
         Georgia,
         "Times New Roman",
         serif;
-
     font-size: 1.65rem;
-
     line-height: 1;
 }
 
 .instagram-browser-text {
     margin: 0 0 1.1rem;
-
     font-size: .9rem;
-
     line-height: 1.55;
 }
 
 .instagram-browser-actions {
     display: flex;
-
     gap: .6rem;
-
     flex-wrap: wrap;
 }
 
@@ -432,19 +347,13 @@ h1 {
     border:
         1px solid
         #181A4D;
-
     border-radius: 999px;
-
     padding:
         .7rem
         1rem;
-
     font-family: inherit;
-
     font-size: .8rem;
-
     cursor: pointer;
-
     transition:
         transform .4s cubic-bezier(.34,1.56,.64,1),
         background .25s ease,
@@ -453,13 +362,11 @@ h1 {
 
 .instagram-open-button {
     background: #181A4D;
-
     color: #F9F3DB;
 }
 
 .instagram-dismiss-button {
     background: transparent;
-
     color: #181A4D;
 }
 
@@ -470,7 +377,6 @@ h1 {
 .instagram-browser-actions button:active {
     transform: scale(.97);
 }
-
 
 /* =========================================================
    HOME
@@ -487,14 +393,10 @@ h1 {
 
 .hero-inner {
     width: 100%;
-
     text-align: center;
-
     position: relative;
-
     z-index: 10;
 }
-
 
 /* =========================================================
    HERO ENTRY
@@ -589,13 +491,11 @@ h1 {
     animation: heroSmallEntrance .8s cubic-bezier(.16,1,.3,1) 1.66s both;
 }
 
-
 @keyframes heroSmallEntrance {
 
     0% {
         opacity: 0;
         filter: blur(8px);
-
         transform:
             translateY(20px);
     }
@@ -603,7 +503,6 @@ h1 {
     70% {
         opacity: 1;
         filter: blur(0);
-
         transform:
             translateY(-2px);
     }
@@ -611,13 +510,10 @@ h1 {
     100% {
         opacity: 1;
         filter: blur(0);
-
         transform:
             translateY(0);
     }
-
 }
-
 
 /* =========================================================
    NAME
@@ -625,35 +521,25 @@ h1 {
 
 h1 {
     margin: 0;
-
     font-family:
         "Switzer",
         Arial,
         Helvetica,
         sans-serif;
-
     font-size:14.95vw;
     font-size:min(14.95vw,29.3svh);
-
     line-height: .82;
-
     font-weight: 900;
-
     letter-spacing: -.055em;
-
     text-transform: lowercase;
 }
 
 .name-letter {
     display: inline-block;
-
     position: relative;
-
     cursor: default;
-
     transform-origin:
         center bottom;
-
     transition:
         transform .55s cubic-bezier(.34,1.56,.64,1);
 }
@@ -674,10 +560,8 @@ h1 {
 
 .name-space {
     display: inline-block;
-
     width: .22em;
 }
-
 
 /* =========================================================
    SUBTITLE
@@ -693,34 +577,27 @@ h1 {
     text-wrap:balance;
 }
 
-
 /* =========================================================
    TITLES
    ========================================================= */
 
 .section-title {
     margin: 0;
-
     font-family:
         "Switzer",
         Arial,
         Helvetica,
         sans-serif;
-
     font-size:
         clamp(
             3.7rem,
             6.2vw,
             6rem
         );
-
     line-height: .82;
-
     font-weight: 900;
-
     letter-spacing: -.05em;
 }
-
 
 /* =========================================================
    REVEAL
@@ -728,13 +605,10 @@ h1 {
 
 .js .reveal {
     opacity: 0;
-
     filter: blur(9px);
-
     transform:
         translateY(38px)
         scale(.94);
-
     transition:
         opacity .65s ease,
         filter .72s ease,
@@ -743,14 +617,11 @@ h1 {
 
 .js .reveal.visible {
     opacity: 1;
-
     filter: blur(0);
-
     transform:
         translateY(0)
         scale(1);
 }
-
 
 /* =========================================================
    ABOUT
@@ -798,40 +669,6 @@ h1 {
 }
 
 .about-preview p { margin: 0; text-wrap: pretty; }
-.about-preview .teaser-hello {
-    margin-bottom: .85rem;
-    font-family: "Switzer", Arial, Helvetica, sans-serif;
-    font-weight: 900;
-    font-size: 1.55em;
-    letter-spacing: -.04em;
-    line-height: 1;
-}
-
-.read-more {
-    display: inline-flex;
-    align-items: center;
-    gap: .75rem;
-    padding-block: .6rem;
-    margin-top: 1.3rem;
-    font: .9rem Arial, Helvetica, sans-serif;
-}
-
-#preview-link {
-    text-decoration: underline;
-    text-underline-offset: .28em;
-}
-
-.read-arrow { font-size: 1.5rem; line-height: 1; }
-.read-arrow span {display: inline-block; transform:rotate(-40deg);}
-
-@media (prefers-reduced-motion: no-preference) {
-    .read-arrow {
-        transition: transform .42s cubic-bezier(.34,1.56,.64,1);
-    }
-    .about-preview:is(:hover, :focus-visible) .read-arrow {
-        transform: translate(.24rem,-.24rem) scale(1.18);
-    }
-}
 
 @media (max-width: 850px) {
     .about-preview .section-title { font-size: min(15vw,4.8rem); }
@@ -843,26 +680,19 @@ h1 {
 
 .contact-section {
     min-height: 100vh;
-
     padding:
         8rem
         9%
         0;
-
     display: flex;
-
     flex-direction: column;
 }
 
 .contact-main {
     flex: 1;
-
     display: flex;
-
     align-items: center;
-
     position: relative;
-
     z-index: 10;
 }
 
@@ -876,7 +706,6 @@ h1 {
 
 .contact {
     font-size: 1.08rem;
-
     line-height: 1.9;
 }
 
@@ -889,11 +718,8 @@ h1 {
 
 .contact a {
     color: inherit;
-
     display: inline-block;
-
     white-space: nowrap;
-
     transition:
         transform .45s cubic-bezier(.34,1.56,.64,1),
         opacity .3s ease;
@@ -903,10 +729,8 @@ h1 {
     transform:
         translateX(6px)
         scale(1.04);
-
     opacity: .75;
 }
-
 
 /* =========================================================
    FOOTER
@@ -914,17 +738,12 @@ h1 {
 
 footer {
     position: relative;
-
     width: 100%;
-
     text-align: center;
-
     padding:
         2rem
         1rem;
-
     color: inherit;
-
     font-size: .85rem;
 }
 
@@ -945,7 +764,6 @@ footer {
     color: inherit;
     border: 0;
     background: transparent;
-
     cursor: pointer;
     transition: color .25s ease;
 }
@@ -981,40 +799,26 @@ footer {
     }
 }
 
-
 .footer-copyright {
     display: block;
-
     text-align: center;
 }
 
 .credit-button {
     position: absolute;
-
     right: 0;
     top: 50%;
-
     transform:
         translateY(-50%);
-
     border: 0;
-
     padding: 0;
-
     background: transparent;
-
     color: inherit;
-
     font: inherit;
-
     cursor: pointer;
-
     text-decoration: underline;
-
     text-underline-offset: .18em;
-
     opacity: .5525;
-
     transition:
         opacity .25s ease,
         transform .35s cubic-bezier(.34,1.56,.64,1);
@@ -1022,12 +826,10 @@ footer {
 
 .credit-button:hover {
     opacity: .65;
-
     transform:
         translateY(-50%)
         scale(1.06);
 }
-
 
 /* =========================================================
    CREDIT POPUP
@@ -1035,52 +837,37 @@ footer {
 
 .credit-popup {
     position: fixed;
-
     left: 50%;
     bottom: 2rem;
-
     z-index: 9000;
-
     width:
         min(
             420px,
             calc(100vw - 2rem)
         );
-
     padding:
         1.4rem
         1.5rem;
-
     background:
         rgba(249,243,219,.93);
-
     color: #181A4D;
-
     border:
         1px solid
         rgba(24,26,77,.10);
-
     border-radius: 18px;
-
     box-shadow:
         0
         18px
         55px
         rgba(0,0,0,.18);
-
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
-
     opacity: 0;
-
     visibility: hidden;
-
     pointer-events: none;
-
     transform:
         translate(-50%,24px)
         scale(.965);
-
     transition:
         opacity .35s ease,
         transform .5s cubic-bezier(.16,1,.3,1),
@@ -1089,11 +876,8 @@ footer {
 
 .credit-popup.open {
     opacity: 1;
-
     visibility: visible;
-
     pointer-events: auto;
-
     transform:
         translate(-50%,0)
         scale(1);
@@ -1104,59 +888,40 @@ footer {
         0
         0
         .65rem;
-
     font-family:
         "Switzer",
         Arial,
         Helvetica,
         sans-serif;
-
     font-size: 1.45rem;
-
     font-weight: 900;
-
     letter-spacing: -.035em;
-
     line-height: 1;
 }
 
 .credit-popup-text {
     margin: 0;
-
     padding-right: 2rem;
-
     font-size: .88rem;
-
     line-height: 1.55;
 }
 
 .credit-popup-close {
     position: absolute;
-
     top: .85rem;
     right: .85rem;
-
     width: 34px;
     height: 34px;
-
     display: flex;
-
     align-items: center;
     justify-content: center;
-
     border: 0;
-
     border-radius: 50%;
-
     background:
         rgba(24,26,77,.08);
-
     color: #181A4D;
-
     cursor: pointer;
-
     font-size: 1rem;
-
     transition:
         transform .4s cubic-bezier(.34,1.56,.64,1),
         background .25s ease;
@@ -1166,11 +931,9 @@ footer {
     transform:
         scale(1.1)
         rotate(90deg);
-
     background:
         rgba(24,26,77,.13);
 }
-
 
 /* =========================================================
    MOBILE
@@ -1181,18 +944,14 @@ footer {
     .home-button {
         top: .8rem;
         left: .8rem;
-
         height: 38px;
-
         min-width: 52px;
     }
 
     .language-switch {
         top: .8rem;
         right: .8rem;
-
         height: 38px;
-
         font-size: .68rem;
     }
 
@@ -1202,10 +961,8 @@ footer {
 
     .instagram-browser-notice {
         bottom: .8rem;
-
         width:
             calc(100vw - 1.2rem);
-
         padding: 1.15rem;
     }
 
@@ -1236,35 +993,28 @@ footer {
     .about-layout {
         grid-template-columns:
             1fr;
-
         gap: 2.5rem;
     }
 
     .about-content {
         min-height: 0;
-
         padding-top: 0;
     }
 
     .credit-popup {
         bottom: .8rem;
-
         width:
             calc(100vw - 1.2rem);
-
         padding: 1.25rem;
     }
 
-
 }
-
 
 /* =========================================================
    REDUCED MOTION
    ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
     html {
         scroll-behavior: auto;
     }
@@ -1276,11 +1026,8 @@ footer {
     .entering .hero-name,
     .entering .hero .subtitle {
         opacity: 1;
-
         filter: none;
-
         transform: none;
-
         animation: none;
     }
 
@@ -1299,14 +1046,10 @@ footer {
 
     .js .reveal {
         opacity: 1;
-
         filter: none;
-
         transform: none;
-
         transition: none;
     }
-
 }
 
 /* Three compact strips and an independent footer. */
@@ -1536,7 +1279,6 @@ footer {
     .strip .projects-intro p {line-height:1.48; margin-top:1.1rem;max-width:32rem;}
     .strip .about-preview {padding:0;}
     .strip .about-content {font-size:1.02rem;}
-    .strip .read-more {margin-top:.75rem;}
     .strip .contact {font-size:1rem;}
     .strip .contact a {display:block; width:fit-content;}
     .strip .project-prints {
@@ -1559,7 +1301,6 @@ footer {
         grid-template-rows:minmax(min-content,1fr) auto;
     }
     .strip .projects-frame .projects-intro {align-self:center;}
-
 }
 @media (max-width:640px) {
     .strip .contact-content {
@@ -1624,8 +1365,6 @@ footer {
 
     .strip .about-preview {padding:0;}
     .strip .about-content {font-size:.94rem;line-height:1.32;}
-    .strip .read-more {margin-top:.45rem;padding-block:.2rem;}
-    .strip .teaser-hello {margin-bottom:.55rem;font-size:1.3em;}
     .strip .projects-intro p {line-height:1.32;margin-top:.7rem;}
 }
 
@@ -1676,26 +1415,7 @@ footer {
     .strip-trigger:focus-visible {scale:1.075;}
 }
 .project-print {text-decoration:none;cursor:pointer;}
-.strip-link {
-    display:inline-flex;align-items:center;gap:.45em;
-    font:inherit;line-height:1.28;
-    color:inherit;text-decoration:none;
-}
-.strip-link>span:first-child {
-    text-underline-offset:.25em;
-    text-decoration:underline;
-    text-decoration-thickness:.07em;
-}
-.link-arrow {
-    display:inline-block;
-    font:1.18em/1 Arial,Helvetica,sans-serif;
-    transition:transform .38s cubic-bezier(.21,1.38,.36,1);
-}
-:is(.about-preview,.strip-link,.contact a):is(:hover,:focus-visible) .link-arrow {
-    transform:translate(.16em,-.18em) rotate(8deg) scale(1.13);
-}
 .strip .projects-intro p {font-size:clamp(1.12rem,1.57vw,1.65rem);max-width:22rem;margin-top:1.1rem;}
-#projects-copy .strip-link {min-height:44px;text-decoration:none;}
 /* Photograph and short biography lead to the existing full biography. */
 .strip .about-layout {
     grid-template-columns:minmax(0,.82fr) minmax(0,1.68fr);
@@ -1713,7 +1433,8 @@ footer {
     letter-spacing:-.016em;
     padding:.75rem 0;
 }
-.seb-photo {
+.snapshot {
+    position:relative;
     width:min(100%,14rem,28svh);
     height:auto;
     display:block;
@@ -1726,12 +1447,42 @@ footer {
 }
 .teaser-copy {max-width:29ch;min-width:0;}
 .teaser-copy p {text-wrap:pretty;margin:0;}
-.teaser-copy .read-more {margin-top:.62em;padding:.35em 0;gap:.42em;}
-#preview-link {text-underline-offset:.25em;}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
-    .about-preview:is(:hover,:focus-visible) .seb-photo {transform:rotate(2deg) translateY(-3%) scale(1.05);}
+    .about-preview:is(:hover,:focus-visible) .snapshot {transform:rotate(2deg) translateY(-3%) scale(1.05);}
 }
-/* The contact doodle winks when a visitor hovers over a link. */
+/* Hand-drawn accents, in the same ink as the strip. */
+.seb-photo {width:100%;height:auto;display:block;}
+.rays, .contact-star {
+    fill:none;
+    stroke:currentColor;
+    stroke-linejoin:round;
+    stroke-linecap:round;
+    pointer-events:none;
+}
+.rays {
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    overflow:visible;
+    stroke-width:2.4;
+}
+.contact-star {display:block;width:100%;height:auto;stroke-width:6;}
+@media (prefers-reduced-motion:no-preference) {
+    .about-section.is-open .rays path {
+        animation:flash-out .5s .13s cubic-bezier(.21,1.55,.47,1) backwards;
+    }
+    .rays path {transform-box:fill-box;transform-origin:100% 100%;}
+    .rays path+path {transform-origin:0 0;}
+    @keyframes flash-out {from {transform:scale(.05);opacity:0;}}
+    .contact-section.is-open .contact-star path:first-child {
+        animation:sketch .69s .1s ease-out backwards;
+    }
+    @keyframes sketch {from {stroke-dasharray:1;stroke-dashoffset:1;} to {stroke-dasharray:1;stroke-dashoffset:0;}}
+    .contact-star {transition:transform .52s cubic-bezier(.23,1.68,.37,1);}
+    .contact:has(a:is(:hover,:focus-visible)) .contact-star {transform:rotate(9deg) scale(1.055);}
+}
+
 .strip .contact-content {
     grid-template-columns:minmax(0,.84fr) minmax(0,1.72fr);
     gap:4.6vw;
@@ -1747,19 +1498,17 @@ footer {
     font-size:clamp(1rem,1.35vw,1.55rem);
 }
 .contact-drawing {max-width:21rem;justify-self:center;width:100%;pointer-events:none;}
-#pen-pal {width:100%;height:auto;display:block;}
+
 .contact-links {min-width:0;}
 .strip .contact-label {display:block;font:normal .74em/1.3 Arial,Helvetica,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin:0 0 .45rem;}
 .strip .contact p+p {margin-top:clamp(1.6rem,3.1vw,3rem);}
 .strip .contact a {
-    display:inline-flex;
+    display:inline-block;
     width:auto;
-    align-items:baseline;
     white-space:nowrap;
     max-width:max-content;
     letter-spacing:-.025em;
-    text-underline-offset:.23em;
-    text-decoration-thickness:.055em;
+    text-decoration:none;
     gap:.38em;
     margin:0;
     line-height:1.4;
@@ -1780,7 +1529,9 @@ footer {
         column-gap:clamp(1.35rem,5.25vw,2.65rem);
         font-size:clamp(1rem,3.7vw,1.24rem);
     }
-    .strip .seb-photo {max-width:11rem;justify-self:center;}
+    .strip .snapshot {max-width:11rem;justify-self:center;}
+    .rays path {transform-box:fill-box;transform-origin:100% 100%;scale:.79;}
+    .rays path+path {transform-origin:0 0;}
     .strip .projects-intro p {margin-top:.5rem;}
     .strip .contact-content {grid-template-columns:minmax(0,1fr);gap:clamp(1.9rem,6.6svh,4rem);}
     .strip .contact {grid-template-columns:minmax(0,1fr) max-content;gap:4vw;
@@ -1795,7 +1546,9 @@ footer {
     .strip .contact-drawing {position:absolute;width:clamp(5.2rem,30vw,9rem);top:-26%;right:0;transform:rotate(13deg);}
     .strip .contact-label {margin:0 0 .35rem;}
     .strip .contact p+p {margin-top:1.6rem;}
-    .strip .about-preview {column-gap:5.7vw;line-height:1.38;}
+    .strip .about-preview {column-gap:6.5vw;line-height:1.38;}
+    .strip .snapshot {left:1.6vw;width:93%;}
+    .rays path {scale:.68;}
 }
 @media (max-width:359px) {
     .strip .about-preview {font-size:.93rem;grid-template-columns:32% 1fr;}
@@ -1805,36 +1558,24 @@ footer {
 @media (min-width:641px) and (max-height:560px) {
     .strip .about-layout,.strip .contact-content {grid-template-columns:minmax(0,.72fr) minmax(0,1.62fr);gap:4vw;}
     .strip .about-preview {font-size:.93rem; line-height:1.25;gap:2.15vw;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);}
-    .strip .seb-photo {width:min(100%,31svh);}
+    .strip .snapshot {width:min(100%,31svh);}
     .strip .contact {grid-template-columns:minmax(0,1fr) max-content;font-size:clamp(.85rem,1.7vw,1rem);}
     .strip .contact-drawing {width:min(100%,38svh);}
     .strip .contact p+p {margin-top:.85rem;}
 }
 @media (prefers-reduced-motion:reduce) {
-    .strip-trigger, .strip .contact a,.link-arrow,.seb-photo {transition:none;}
-    .strip .strip-detail .link-arrow {transform:none;}
+    .strip-trigger, .strip .contact a,.snapshot {transition:none;}
 }
-/* Draw a small link arrow even when the device font lacks this character. */
-.link-arrow {
-    width:.73em;height:.73em;flex:none;vertical-align:baseline;
-    background:currentColor;
-    clip-path:polygon(4% 86%,76% 14%,17% 14%,17% 1%,99% 1%,99% 83%,86% 83%,86% 24%,14% 96%);
-}
-.contact a .link-arrow {margin-left:.32em;}
-
 </style>
 
 </head>
 
-
 <body>
 
-
-<a href="#home" class="home-button" aria-label="Home"
-   data-home-label>
-sf.
+<a href="/" class="home-button" aria-label="Home" data-home-label>
+    <span class="monogram" aria-hidden="true">sf.</span>
+    <span class="home-word" aria-hidden="true" data-en="home" data-fr="accueil" data-sv="hem">home</span>
 </a>
-
 
 <div class="language-switch" role="group" aria-label="Language">
 
@@ -1859,7 +1600,6 @@ SV
 </button>
 
 </div>
-
 
 <!-- =========================================================
      INSTAGRAM NOTICE
@@ -1904,7 +1644,6 @@ Continue here
 
 </div>
 
-
 <!-- =========================================================
      HOME
      ========================================================= -->
@@ -1925,7 +1664,6 @@ seb feasey
 
 </div>
 
-
 <div class="subtitle no-orphan"
      data-en="graphic design & editorial design student"
      data-fr="étudiant en graphisme & design éditorial"
@@ -1935,11 +1673,9 @@ graphic design & editorial design student
 
 </div>
 
-
 </div>
 
 </section>
-
 
 <!-- =========================================================
      PROJECTS
@@ -1952,7 +1688,6 @@ graphic design & editorial design student
 
 <div class="projects-layout">
 
-
 <div class="projects-intro">
 
 <h2 class="section-title">
@@ -1963,31 +1698,25 @@ graphic design & editorial design student
     data-sv="projekt">projects</button>
 </h2>
 
-
-<p class="project-intro-copy strip-detail" id="projects-copy">
-    <a class="strip-link" href="projects.html">
-        <span data-en="Check them out!" data-fr="Découvre-les !" data-sv="Kolla in dem!">Check them out!</span>
-        <span aria-hidden="true" class="link-arrow"></span>
-    </a>
-</p>
+<p class="project-intro-copy strip-detail" id="projects-copy"
+   data-en="Check them out!" data-fr="Découvre-les !" data-sv="Kolla in dem!">Check them out!</p>
 </div>
 
 <!-- All three prints lead to the same full portfolio, not to a popup. -->
 <div class="project-prints strip-detail" id="projects-list">
-    <a class="project-print" data-project-link href="projects.html" aria-label="View all projects">
+    <a class="project-print" data-project-link href="/projects/" aria-label="View all projects">
         <span class="print-face"></span>
     </a>
-    <a class="project-print" data-project-link href="projects.html" aria-label="View all projects">
+    <a class="project-print" data-project-link href="/projects/" aria-label="View all projects">
         <span class="print-face"></span>
     </a>
-    <a class="project-print" data-project-link href="projects.html" aria-label="View all projects">
+    <a class="project-print" data-project-link href="/projects/" aria-label="View all projects">
         <span class="print-face"></span>
     </a>
 </div>
 </div>
 </div>
 </section>
-
 
 <!-- =========================================================
      ABOUT
@@ -2004,24 +1733,25 @@ graphic design & editorial design student
     data-sv="om mig">about</button>
 </h2>
 
-        <a class="about-content about-preview strip-detail" id="about-details" href="about.html" draggable="false">
-            <img class="seb-photo" width="1433" height="2047" decoding="async" loading="lazy"
-                 draggable="false" alt="Seb Feasey wearing pink sunglasses" src="seb.svg">
+        <a class="about-content about-preview strip-detail" id="about-details" href="/about/" draggable="false">
+            <span class="snapshot">
+                <img class="seb-photo" width="1433" height="2047" decoding="async" loading="lazy"
+                     draggable="false" alt="Seb Feasey wearing pink sunglasses" src="seb.svg">
+                <svg class="rays" viewBox="0 0 100 143" aria-hidden="true" focusable="false">
+                    <path d="M-8 9 Q-16 7 -27 4 M-5 2 Q-13 -6 -20 -16 M2 -5 Q-2 -18 -1 -26"/>
+                    <path d="M106 119 Q114 122 121 122 M105 129 Q112 135 118 141 M100 144 Q104 150 106 158"/>
+                </svg>
+            </span>
             <div class="teaser-copy">
                 <p class="no-orphan"
-                   data-en="I’m currently completing my bachelor’s degree in graphic design. Wanna know more about me?"
-                   data-fr="Je prépare actuellement mon DN MADE en design graphique. Tu veux en savoir plus sur moi ?"
-                   data-sv="Jag håller på att ta min kandidatexamen i grafisk design. Vill du veta mer om mig?">I’m currently completing my bachelor’s degree in graphic design. Wanna know more about me?</p>
-                <span class="read-more strip-link">
-                    <span id="preview-link" data-en="Click here!" data-fr="Clique ici !" data-sv="Klicka här!">Click here!</span>
-                    <span class="link-arrow" aria-hidden="true"></span>
-                </span>
+                   data-en="I’m currently completing my bachelor’s degree in graphic design. Wanna know more about me? Click here!"
+                   data-fr="Je prépare actuellement mon DN MADE en design graphique. Tu veux en savoir plus sur moi ? Clique ici !"
+                   data-sv="Jag håller på att ta min kandidatexamen i grafisk design. Vill du veta mer om mig? Klicka här!">I’m currently completing my bachelor’s degree in graphic design. Wanna know more about me? Click here!</p>
             </div>
         </a>
     </div>
 </div>
 </section>
-
 
 <!-- =========================================================
      CONTACT
@@ -2035,7 +1765,6 @@ graphic design & editorial design student
 
 <div class="contact-content">
 
-
 <h2 class="section-title">
     <button class="strip-trigger" type="button" id="contact-trigger"
             aria-controls="contact-details" aria-expanded="true"
@@ -2044,28 +1773,36 @@ graphic design & editorial design student
     data-sv="kontakt">contact</button>
 </h2>
 
-
 <div class="contact strip-detail" id="contact-details">
     <div class="contact-drawing" aria-hidden="true">
-        <canvas id="pen-pal" width="616" height="524"></canvas>
+        <svg class="contact-star" viewBox="0 0 300 260" aria-hidden="true" focusable="false">
+            <path pathLength="1" d="M104 85 C120 61 134 34 157 12 Q163 4 164 17
+                C166 38 163 50 167 78 Q212 80 275 58
+                C288 53 294 54 278 66 Q244 96 205 125
+                C213 141 227 155 246 189 Q252 198 242 195
+                Q190 179 143 163 Q113 193 57 246
+                C45 255 53 234 56 226 Q78 160 83 143
+                C67 128 41 112 20 94 Q12 86 23 87
+                C39 90 73 91 107 83 L117 68"/>
+            <path stroke-width="2.8" opacity=".82" d="M103 91 Q133 45 160 9
+                M167 81 Q215 80 273 60 M207 126 Q232 164 247 195
+                M144 163 Q100 211 54 246 M86 143 Q66 123 17 89 M30 90 Q63 96 105 85"/>
+        </svg>
     </div>
     <div class="contact-links">
         <p><span class="contact-label" data-en="Email" data-fr="E-mail" data-sv="Mejl">Email</span>
-           <a href="mailto:feaseysebastien@gmail.com">feaseysebastien@gmail.com<span aria-hidden="true" class="link-arrow"></span></a>
+           <a href="mailto:feaseysebastien@gmail.com">feaseysebastien@gmail.com</a>
         </p>
         <p><span class="contact-label">Instagram</span>
-           <a href="https://instagram.com/sebfeasey" target="_blank" rel="noopener noreferrer">@sebfeasey<span aria-hidden="true" class="link-arrow"></span></a>
+           <a href="https://instagram.com/sebfeasey" target="_blank" rel="noopener noreferrer">@sebfeasey</a>
         </p>
     </div>
 
-
-</div>
-
-
 </div>
 
 </div>
 
+</div>
 
 </div>
 </section>
@@ -2119,7 +1856,6 @@ Switzer is provided by Fontshare and Indian Type Foundry.
 
 </div>
 
-
 <script>
 
 /* =========================================================
@@ -2138,40 +1874,27 @@ word.className = "name-word";
 animatedName.appendChild(word);
 
 [...nameText].forEach(character => {
-
     if (character === " ") {
-
         const space =
         document.createElement("span");
-
         space.className =
         "name-space";
-
         space.innerHTML =
         "&nbsp;";
-
         animatedName.appendChild(space);
         word = document.createElement("span");
         word.className = "name-word";
         animatedName.appendChild(word);
-
     } else {
-
         const letter =
         document.createElement("span");
-
         letter.className =
         "name-letter";
-
         letter.textContent =
         character;
-
         word.appendChild(letter);
-
     }
-
 });
-
 
 /* =========================================================
    INSTAGRAM
@@ -2203,14 +1926,12 @@ const isIOS =
 
 let androidIntentFailed = false;
 
-
 if (
     isInstagramBrowser &&
     sessionStorage.getItem(
         "instagram-browser-notice-dismissed"
     ) !== "true"
 ) {
-
     if (isIOS) {
         instagramOpenButton.textContent =
         "Copy link";
@@ -2220,85 +1941,60 @@ if (
     }
 
     setTimeout(() => {
-
         instagramNotice.classList.add(
             "open"
         );
-
     },850);
-
 }
 
-
 async function copyCurrentURL() {
-
     const currentURL =
     window.location.href;
-
     try {
-
         await navigator.clipboard.writeText(
             currentURL
         );
-
         return true;
-
     } catch (error) {
-
         const temporaryInput =
         document.createElement(
             "textarea"
         );
-
         temporaryInput.value =
         currentURL;
-
         temporaryInput.style.position =
         "fixed";
-
         temporaryInput.style.opacity =
         "0";
-
         document.body.appendChild(
             temporaryInput
         );
-
         temporaryInput.select();
-
         const copied =
         document.execCommand(
             "copy"
         );
-
         temporaryInput.remove();
-
         return copied;
-
     }
-
 }
-
 
 instagramOpenButton.addEventListener(
 "click",
 async () => {
-
     if (
         isAndroid &&
         !androidIntentFailed
     ) {
-
         const url =
         new URL(
             window.location.href
         );
-
         const intentTarget =
         url.host +
         url.pathname +
         url.search +
         url.hash;
-
         window.location.href =
         "intent://" +
         intentTarget +
@@ -2306,71 +2002,48 @@ async () => {
         "scheme=https;" +
         "action=android.intent.action.VIEW;" +
         "end";
-
         setTimeout(() => {
-
             if (
                 document.visibilityState ===
                 "visible"
             ) {
-
                 androidIntentFailed = true;
-
                 instagramBrowserText.textContent =
                 "If Instagram kept you here, tap the ••• menu and choose “Open in browser”.";
-
                 instagramOpenButton.textContent =
                 "Copy link";
-
             }
-
         },1400);
-
         return;
-
     }
-
 
     const copied =
     await copyCurrentURL();
 
-
     if (copied) {
-
         instagramBrowserText.textContent =
         "Link copied! Tap the ••• menu in Instagram and choose “Open in browser”.";
-
         instagramOpenButton.textContent =
         "Copied ✓";
-
     } else {
-
         instagramBrowserText.textContent =
         "Tap the ••• menu in Instagram and choose “Open in browser”.";
-
         instagramOpenButton.textContent =
         "Open menu above";
-
     }
-
 });
-
 
 instagramDismissButton.addEventListener(
 "click",
 () => {
-
     instagramNotice.classList.remove(
         "open"
     );
-
     sessionStorage.setItem(
         "instagram-browser-notice-dismissed",
         "true"
     );
-
 });
-
 
 /* =========================================================
    CREDIT POPUP
@@ -2385,70 +2058,53 @@ document.getElementById("credit-popup");
 const creditPopupClose =
 document.getElementById("credit-popup-close");
 
-
 creditButton.addEventListener(
 "click",
 () => {
-
     creditPopup.classList.toggle(
         "open"
     );
-
 });
-
 
 creditPopupClose.addEventListener(
 "click",
 () => {
-
     creditPopup.classList.remove(
         "open"
     );
-
 });
-
 
 document.addEventListener(
 "click",
 event => {
-
     if (
         creditPopup.classList.contains("open") &&
         !creditPopup.contains(event.target) &&
         !creditButton.contains(event.target)
     ) {
-
         creditPopup.classList.remove(
             "open"
         );
-
     }
-
 });
-
 
 /* =========================================================
    ORPHANS
    ========================================================= */
 
 function preventOrphans() {
-
     document
     .querySelectorAll(
         ".no-orphan"
     )
     .forEach(element => {
-
         const text =
         element.textContent
         .replace(/\u00A0/g," ")
         .trim();
-
         const lastSpace =
         text.lastIndexOf(" ");
-
         if (lastSpace > 0) {
-
             element.textContent =
             text.slice(
                 0,
@@ -2458,15 +2114,10 @@ function preventOrphans() {
             text.slice(
                 lastSpace + 1
             );
-
         }
-
     });
 
-
-
 }
-
 
 /* =========================================================
    LANGUAGE
@@ -2474,7 +2125,6 @@ function preventOrphans() {
 
 let currentLanguage =
 "en";
-
 
 function setLanguage(language) {
     if (!["en", "fr", "sv"].includes(language)) return;
@@ -2511,7 +2161,6 @@ function setLanguage(language) {
     document.querySelectorAll(".strip-trigger").forEach(centreInk);
 }
 
-
 /* =========================================================
    COPY AS PLAIN TEXT
    ========================================================= */
@@ -2519,10 +2168,8 @@ function setLanguage(language) {
 document.addEventListener(
 "copy",
 event => {
-
     const selection =
     window.getSelection();
-
     if (
         !selection ||
         selection.isCollapsed
@@ -2532,23 +2179,18 @@ event => {
 
     const plainText =
     selection.toString();
-
     if (!plainText) {
         return;
     }
 
     event.preventDefault();
-
     event.clipboardData.setData(
         "text/plain",
         plainText
     );
-
 });
 
-
 preventOrphans();
-
 
 /* =========================================================
    COLOURS
@@ -2578,21 +2220,15 @@ const sectionColours = [
 
 ];
 
-
 function shuffle(array) {
-
     const copy =
     [...array];
-
     for (
         let i =
         copy.length - 1;
-
         i > 0;
-
         i--
     ) {
-
         const j =
         Math.floor(
             Math.random() *
@@ -2607,13 +2243,10 @@ function shuffle(array) {
             copy[j],
             copy[i]
         ];
-
     }
 
     return copy;
-
 }
-
 
 /* =========================================================
    SECTION COLOURS
@@ -2624,33 +2257,26 @@ document.querySelectorAll(
     ".colour-section"
 );
 
-
 let previousSectionColours = [];
 
-
 try {
-
     previousSectionColours =
     JSON.parse(
         localStorage.getItem(
             "seb-last-section-colours"
         )
     ) || [];
-
 } catch (error) {
-
     previousSectionColours =
     [];
-
 }
 
-
-// Keep the section colours on a trip back from the full biography.
+// Reuse the same colours on the way home from either page.
 let returnPalette;
 try {
     const saved = JSON.parse(sessionStorage.getItem("seb-return-colours") || "null");
     sessionStorage.removeItem("seb-return-colours");
-    if (location.hash && Array.isArray(saved) && saved.length === sectionColours.length &&
+    if (Array.isArray(saved) && saved.length === sectionColours.length &&
         new Set(saved).size === saved.length &&
         saved.every(code => sectionColours.some(c => c.background === code))) {
         returnPalette = saved.map(code => sectionColours.find(c => c.background === code));
@@ -2659,13 +2285,9 @@ try {
 
 let shuffledColours = returnPalette || shuffle(sectionColours);
 
-
 if (!returnPalette && previousSectionColours.length === sectionColours.length) {
-
     let attempts = 0;
-
     const maximumAttempts = 100;
-
 
     while (
         shuffledColours.some(
@@ -2676,16 +2298,12 @@ if (!returnPalette && previousSectionColours.length === sectionColours.length) {
         attempts <
         maximumAttempts
     ) {
-
         shuffledColours =
         shuffle(
             sectionColours
         );
-
         attempts++;
-
     }
-
 
     if (
         shuffledColours.some(
@@ -2694,39 +2312,30 @@ if (!returnPalette && previousSectionColours.length === sectionColours.length) {
                 previousSectionColours[index]
         )
     ) {
-
         const previousObjects =
         previousSectionColours
         .map(colourCode => {
-
             return sectionColours.find(
                 colour =>
                     colour.background ===
                     colourCode
             );
-
         })
         .filter(Boolean);
-
 
         if (
             previousObjects.length ===
             sectionColours.length
         ) {
-
             shuffledColours = [
                 previousObjects[1],
                 previousObjects[2],
                 previousObjects[3],
                 previousObjects[0]
             ];
-
         }
-
     }
-
 }
-
 
 try {
     localStorage.setItem(
@@ -2737,28 +2346,21 @@ try {
     // The site can still load when storage is disabled.
 }
 
-
 sections.forEach(
 (section,index) => {
-
     const colour =
     shuffledColours[index];
-
     section.style.setProperty(
         "--section-bg",
         colour.background
     );
-
     section.style.setProperty(
         "--section-text",
         colour.text
     );
-
     section.dataset.textColour =
     colour.text;
-
 });
-
 
 // The footer is independent of hover and shares the Contact background.
 const strips = document.querySelector(".strips");
@@ -2775,23 +2377,19 @@ prints.forEach((card,i) => {
    ========================================================= */
 
 function updateUIColour(section) {
-
     document.documentElement
     .style
     .setProperty(
         "--ui-colour",
         section.dataset.textColour
     );
-
 }
-
 
 updateUIColour(
     document.querySelector(
         "#home"
     )
 );
-
 
 /* A dry crayon: follow a pencil path with small broken grains of wax. */
 function drawCrayon(canvas, width, height, ink, top, bottom, left, right, instant=false) {
@@ -2806,7 +2404,6 @@ function drawCrayon(canvas, width, height, ink, top, bottom, left, right, instan
     const size = Math.min(width, height * 1.24);
     const brush = Math.max(3, Math.min(10, size * .009));
     const paths = [];
-
     function stroke(points, start, duration, weight) {
         const samples = [];
         for (let i = 0; i < points.length - 1; i++) {
@@ -2984,7 +2581,6 @@ async function playNameIntro() {
         left = Math.min(left, destX - box.width*factor/2);
         right = Math.max(right, destX + box.width*factor/2);
     });
-
     root.classList.replace("entering","play-intro");
     const ink = getComputedStyle(home).color;
     bottom = Math.max(bottom, home.querySelector(".subtitle").getBoundingClientRect().bottom-rect.top+5);
@@ -2993,26 +2589,19 @@ async function playNameIntro() {
     home.querySelector(".subtitle").addEventListener("animationend", finish, {once:true});
 }
 
-
 const sectionObserver =
 new IntersectionObserver(
 
 entries => {
-
     entries.forEach(entry => {
-
         if (
             entry.isIntersecting
         ) {
-
             updateUIColour(
                 entry.target
             );
-
         }
-
     });
-
 },
 
 {
@@ -3021,18 +2610,13 @@ entries => {
 
     threshold: 0
 }
-
 );
 
-
 sections.forEach(section => {
-
     sectionObserver.observe(
         section
     );
-
 });
-
 
 /* =========================================================
    REVEALS
@@ -3043,36 +2627,27 @@ document.querySelectorAll(
     ".reveal"
 );
 
-
 const revealObserver =
 new IntersectionObserver(
 
 entries => {
-
     entries.forEach(entry => {
-
         if (
             entry.isIntersecting
         ) {
-
             entry.target
             .classList
             .add(
                 "visible"
             );
-
         } else {
-
             entry.target
             .classList
             .remove(
                 "visible"
             );
-
         }
-
     });
-
 },
 
 {
@@ -3081,78 +2656,17 @@ entries => {
     rootMargin:
         "0px 0px -5% 0px"
 }
-
 );
 
-
 revealElements.forEach(element => {
-
     revealObserver.observe(
         element
     );
-
 });
-
 
 document.addEventListener("keydown",event => {
     if (event.key === "Escape") creditPopup.classList.remove("open");
 });
-
-// A real refresh, back at the beginning, even after following #contact.
-// A hand-lettered little pen pal, with one eye on the contact links.
-(() => {
-    const card = document.querySelector("#contact-details");
-    const canvas = card.querySelector("#pen-pal");
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    let seed;
-    const random = () => {seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
-    function ink(path, size, fill=false) {
-        const shape=new Path2D(path);
-        for(let i=0;i<15;i++) {
-            ctx.save();
-            ctx.globalAlpha=.16+random()*.23;
-            ctx.translate((random()-.5)*size*.7,(random()-.5)*size*.65);
-            ctx.lineWidth=size*(.52+random()*.40);
-            if (fill) ctx.fill(shape);
-            else ctx.stroke(shape);
-            ctx.restore();
-        }
-    }
-    function draw(wink=false) {
-        ctx.setTransform(2,0,0,2,0,0);
-        ctx.clearRect(0,0,308,262);
-        seed=42;
-        ctx.lineJoin=ctx.lineCap="round";
-        ctx.strokeStyle=ctx.fillStyle=getComputedStyle(card).color;
-        ctx.save();
-        ctx.translate(112,127);
-        ctx.rotate(-.25);
-        // Uneven scallops, two long eyes and a lopsided grin.
-        ink("M-15 -72 C-22 -118 31 -119 31 -71 C62 -109 100 -70 64 -38 C117 -46 120 11 73 10 C115 41 83 78 47 54 C65 105 13 113 6 69 C-14 123 -64 94 -41 57 C-93 91 -108 35 -66 24 C-121 19 -113 -29 -69 -23 C-115 -50 -76 -91 -44 -56 C-60 -103 -14 -111 -15 -72 Z",5.5);
-        ink("M-19 -34 C-12 -37 -11 -4 -19 -3 C-25 0 -26 -30 -19 -34 Z",5,true);
-        if (!wink) ink("M14 -35 C21 -38 22 -6 15 -5 C8 -3 8 -30 14 -35 Z",5,true);
-        else ink("M7 -13 Q13 -22 25 -17",4.4);
-        ink("M-40 8 C-27 56 33 51 39 5 M-48 12 Q-40 5 -33 5 M32 3 Q42 3 45 10",5.3);
-        ctx.restore();
-        ink("M202 43 L210 23 M218 55 L241 38 M229 70 L249 66",5);
-        ink("M166 199 C187 219 221 221 244 206 C267 190 265 164 247 165 C217 167 237 225 295 173 M269 177 L296 171 L290 197",4.6);
-    }
-    draw();
-    let winking=false;
-    const noMotion=matchMedia("(prefers-reduced-motion: reduce)");
-    const change=on=>{
-        if(winking===on) return;
-        winking=on;
-        draw(on && !noMotion.matches);
-    };
-    card.addEventListener("pointerover",e=>change(!!e.target.closest("a")));
-    card.addEventListener("pointerleave",()=>change(false));
-    card.addEventListener("focusin",()=>change(true));
-    card.addEventListener("focusout",()=>change(false));
-})();
-
-const shuffleButton = document.getElementById("shuffle-button");
 
 document.querySelector(".about-preview").addEventListener("click", () => {
     try {
@@ -3304,8 +2818,7 @@ restoreLanguage();
         open(null,"");
     },true);
 
-    // Direct links open the requested panel before scrolling, including returns
-    // from the separate About page. Don't activate strips passed on the way.
+    // Open the target strip without triggering panels on the way down.
     function navigate(row, instant=false) {
         travel = true;
         clearTimeout(travelEnd);
@@ -3320,29 +2833,29 @@ restoreLanguage();
         window.scrollTo({top,behavior:instant||motionOff.matches?"instant":"smooth"});
         travelEnd = setTimeout(() => {travel=false;},instant || motionOff.matches ? 50 : 700);
     }
-    document.querySelectorAll(".home-button").forEach(link => {
-        link.addEventListener("click", event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-            event.preventDefault();
-            if (location.hash !== link.hash) history.pushState(null,"",link.hash);
-            const row = fromHash();
-            navigate(row);
-            if (row && event.detail===0) trigger(row).focus({preventScroll:true});
-        });
+    document.querySelector(".home-button").addEventListener("click", event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        event.preventDefault();
+        history.replaceState(null, "", "/");
+        navigate(null);
     });
-    document.querySelectorAll('a[href="projects.html"]').forEach(link => {
-        link.addEventListener("click", event => {
-            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+
+    // Remember which strip to restore on Back, without putting its ID in the URL.
+    stack.addEventListener("click", event => {
+        const link = event.target.closest("a[data-project-link], a.about-preview");
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+        const strip = link.closest(".strip").id;
+        history.replaceState({ ...history.state, strip }, "");
+        if (link.hasAttribute("data-project-link")) {
             try {
                 sessionStorage.setItem("seb-project-colours",JSON.stringify(shuffledColours.map(c => c.background)));
             } catch (_) {}
-            if (location.hash !== "#projects") history.replaceState(history.state,"","#projects");
-        });
+        }
     });
-    document.querySelector(".about-preview").addEventListener("click", event => {
-        if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && location.hash!=="#about")
-            history.replaceState(history.state,"","#about");
-    });
+    if (performance.getEntriesByType("navigation")[0]?.type === "back_forward") {
+        const previous = rows.find(row => row.id === history.state?.strip);
+        if (previous) navigate(previous, true);
+    }
     window.addEventListener("hashchange",() => navigate(fromHash()));
     if (fromHash()) navigate(fromHash(),true);
 })();
@@ -3356,9 +2869,9 @@ playNameIntro().catch(() => {
     document.querySelector(".intro-crayon")?.getAnimations().forEach(animation => animation.cancel());
 });
 
-shuffleButton.addEventListener("click", () => {
+document.getElementById("shuffle-button").addEventListener("click", () => {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-    if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+    history.replaceState(null, "", "/");
     window.scrollTo({top: 0, left: 0, behavior: "instant"});
     window.location.reload();
 });
