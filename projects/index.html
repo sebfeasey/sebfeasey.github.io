@@ -204,15 +204,33 @@ main {
     margin:auto;
     padding:clamp(5.5rem,10svh,8rem) 0;
 }
-/* The page title is available to screen readers without printing on the gallery. */
-h1 {
-    position:absolute;
-    width:1px;
-    height:1px;
-    margin:-1px;
-    overflow:hidden;
-    clip-path:inset(50%);
+/* Short introduction above the three covers. */
+.gallery-heading {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:4vw;
+    margin:0 0 clamp(2.4rem,5vw,5.25rem);
 }
+#gallery-title {
+    margin:0;
+    font:900 clamp(4rem,10vw,11rem)/.98 "Switzer",Arial,Helvetica,sans-serif;
+    letter-spacing:-.055em;
+}
+#coming-soon {
+    margin:0;
+    max-width:24ch;
+    font-size:clamp(1.05rem,1.54vw,1.55rem);
+    letter-spacing:-.018em;
+    line-height:1.38;
+    text-wrap:balance;
+}
+#coming-soon a {
+    color:inherit;
+    text-underline-offset:.18em;
+    text-decoration-thickness:.07em;
+}
+#coming-soon a:hover {text-decoration-thickness:.13em;}
 .gallery {
     display:grid;
     grid-template-columns:repeat(3,minmax(0,1fr));
@@ -231,7 +249,7 @@ figure:nth-child(3n+3) {background:var(--print2,#FF340C);}
 figure img {display:block;width:100%;height:100%;object-fit:cover;}
 a:focus-visible, button:focus-visible {outline:2px solid currentColor;outline-offset:5px;}
 @media (prefers-reduced-motion:no-preference) {
-    figure {animation:lift .62s cubic-bezier(.16,1.22,.28,1) backwards;}
+    .gallery-heading,figure {animation:lift .62s cubic-bezier(.16,1.22,.28,1) backwards;}
     figure:nth-child(2) {animation-delay:.07s;}
     figure:nth-child(3) {animation-delay:.14s;}
     @keyframes lift {from {opacity:0; transform:translateY(1.3rem);}}
@@ -240,10 +258,15 @@ a:focus-visible, button:focus-visible {outline:2px solid currentColor;outline-of
     .home-button {top:.8rem;left:.8rem;height:38px;min-width:52px;}
     .language-switch {top:.8rem;right:.8rem;height:38px;}
     .language-switch, .language-switch button {font-size:.68rem;}
+    .gallery-heading {display:block;}
+    #gallery-title {font-size:15vw;}
+    #coming-soon {margin-top:1.3rem;max-width:33ch;}
 }
 @media (max-width:600px) {
-    main {width:min(78%,21rem);padding:6rem 0 2.8rem;}
-    .gallery {grid-template-columns:1fr;gap:1.55rem;}
+    main {width:84%;padding:6rem 0 2.8rem;}
+    #gallery-title {font-size:min(18.5vw,6.6rem);}
+    #coming-soon {max-width:26ch;margin-top:1rem;}
+    .gallery {grid-template-columns:1fr;gap:1.55rem;width:min(93%,21rem);margin-inline:auto;}
 }
 @media (prefers-reduced-motion:reduce) {*{transition:none!important;}}
 </style>
@@ -280,7 +303,18 @@ SV
 </div>
 
 <main aria-labelledby="gallery-title">
-    <h1 id="gallery-title" data-en="Projects" data-fr="Projets" data-sv="Projekt">Projects</h1>
+    <header class="gallery-heading">
+        <h1 id="gallery-title" data-en="projects" data-fr="projets" data-sv="projekt">projects</h1>
+        <p id="coming-soon">
+            <span data-en="They’re not here yet, but"
+                  data-fr="Ils ne sont pas encore là, mais en attendant,"
+                  data-sv="De är inte här än, men">They’re not here yet, but</span>
+            <a href="https://instagram.com/sebfeasey" target="_blank" rel="noopener noreferrer"
+               data-en="check out my Insta!"
+               data-fr="fais un tour sur mon Insta !"
+               data-sv="kika på min Insta så länge!">check out my Insta!</a>
+        </p>
+    </header>
     <div class="gallery">
         <!-- For a new project: <figure><img src="cover.webp" alt="Project name"></figure> -->
         <figure aria-hidden="true"></figure>
