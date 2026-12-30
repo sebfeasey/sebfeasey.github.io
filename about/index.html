@@ -467,15 +467,43 @@ html:not(:lang(en)) .signature canvas {width: 89%;}
 }
 
 
-/* One white triangle. The top left point is the click position.
-   Keep the system cursor on touch devices and in high-contrast mode. */
+
+/* One round point, centred on the actual click. The two layers swap the
+   ink and paper colours only where the dot crosses a letter. */
+#seb-dot {display:none;}
 @media (any-pointer:fine) and (forced-colors:none) {
-    html, body, body *, body .name-letter {
-        cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='30' viewBox='0 0 28 30'%3E%3Cpath fill='white' d='M1 1L26 19L6 29Z'/%3E%3C/svg%3E") 1 1, auto;
+    html.dot-ready, html.dot-ready body, html.dot-ready body * {
+        cursor:none !important;
     }
-    :is(a,button,summary,[role="button"],.strips-ready .strip:not(.is-open)),
-    :is(a,button,summary,[role="button"],.strips-ready .strip:not(.is-open)) * {
-        cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='white' d='M1 1L30 19L7 31Z'/%3E%3C/svg%3E") 1 1, pointer;
+    .dot-ready #seb-dot {
+        display:contents;
+        pointer-events:none;
+    }
+    #seb-dot::before, #seb-dot::after {
+        content:"";
+        position:fixed;
+        z-index:2147483646;
+        top:-9px;
+        left:-9px;
+        width:18px;
+        height:18px;
+        border-radius:50%;
+        pointer-events:none;
+        translate:var(--x) var(--y);
+        scale:var(--size,1);
+        background:var(--high);
+        mix-blend-mode:difference;
+    }
+    #seb-dot::after {
+        z-index:2147483647;
+        background:var(--low);
+        mix-blend-mode:plus-lighter;
+    }
+    #seb-dot.action {--size:1.22;}
+    #seb-dot.photo::before {mix-blend-mode:normal;background:var(--cream,#F9F3DB);}
+    #seb-dot.photo::after {display:none;}
+    @media (prefers-reduced-motion:no-preference) {
+        #seb-dot::before,#seb-dot::after {transition:scale .16s ease;}
     }
 }
 </style>
@@ -819,6 +847,82 @@ function signName(canvas) {
 }
 signName(document.getElementById("underline"));
 
+</script>
+
+<script>
+/* Never hide the system cursor unless the dot is ready to draw. */
+(() => {
+    const fine = matchMedia("(any-pointer:fine) and (forced-colors:none)");
+    if (!CSS.supports("translate","1px 1px") || !CSS.supports("mix-blend-mode","plus-lighter") ||
+        !CSS.supports("mix-blend-mode","difference") || !document.elementsFromPoint) return;
+
+    const root = document.documentElement;
+    const dot = document.createElement("span");
+    dot.id = "seb-dot";
+    dot.setAttribute("aria-hidden","true");
+    document.body.append(dot);
+
+    const papers = ".colour-section, .strips, .print-face, figure, .credit-popup, .instagram-browser-notice";
+    const controls = 'a, button, summary, [role="button"], .strips-ready .strip:not(.is-open)';
+    const cream = [249,243,219]; // #F9F3DB
+    let x, y, frame=0, previous="", movingUntil=0;
+
+    function clearDot() {
+        cancelAnimationFrame(frame);
+        frame=0;
+        x=y=undefined;
+        root.classList.remove("dot-ready");
+    }
+    function draw() {
+        frame=0;
+        if (!fine.matches || x===undefined) return clearDot();
+        // Look through transparent links, including the fixed language switch.
+        const stack = document.elementsFromPoint(x,y);
+        const sheet = stack.find(el => el.matches(papers)) || document.body;
+        const colour = sheet.matches(".credit-popup,.instagram-browser-notice")
+            ? "rgb(24,26,77)" : getComputedStyle(sheet).backgroundColor;
+        if (previous !== colour) {
+            const rgb = colour.match(/[0-9.]+/g).slice(0,3).map(Number);
+            // For each channel, |max(a,b) - pixel| + min(a,b) swaps a and b.
+            // Unlike regular inversion, this keeps Seb's actual palette.
+            const tone = fn => "rgb(" + rgb.map((c,i) => fn(c,cream[i])).join(",") + ")";
+            dot.style.setProperty("--high",tone(Math.max));
+            dot.style.setProperty("--low",tone(Math.min));
+            previous=colour;
+        }
+        dot.style.setProperty("--x",x+"px");
+        dot.style.setProperty("--y",y+"px");
+        dot.classList.toggle("action",!!stack[0]?.closest(controls));
+        dot.classList.toggle("photo",!!stack[0]?.closest("img, .snapshot, .portrait"));
+        root.classList.add("dot-ready");
+        if (performance.now()<movingUntil) schedule();
+    }
+    function schedule() {
+        if (x!==undefined && !frame) frame=requestAnimationFrame(draw);
+    }
+    function move(event) {
+        if (event.pointerType==="touch" || !fine.matches) return clearDot();
+        x=event.clientX; y=event.clientY;
+        schedule();
+    }
+    document.addEventListener("pointermove",move,{passive:true});
+    document.addEventListener("pointerover",move,{passive:true});
+    document.addEventListener("pointerdown",move,{passive:true});
+    document.addEventListener("pointerout",e=>{if (!e.relatedTarget) clearDot();});
+    window.addEventListener("blur",clearDot);
+    window.addEventListener("pagehide",clearDot);
+    document.addEventListener("visibilitychange",clearDot);
+    window.addEventListener("scroll",schedule,{passive:true});
+    window.addEventListener("resize",schedule,{passive:true});
+    fine.addEventListener("change",clearDot);
+    // Also check when a folder slides under a stationary mouse.
+    document.addEventListener("transitionrun",e=>{
+        if (e.propertyName==="height" && e.target.matches(".strip")) {
+            movingUntil=performance.now()+570;
+            schedule();
+        }
+    });
+})();
 </script>
 </body>
 </html>
