@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-en="Projects — Seb Feasey" data-fr="Projets — Seb Feasey" data-sv="Projekt — Seb Feasey">Projects — Seb Feasey</title>
+<link rel="canonical" href="https://sebfeasey.fr/projects/">
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+
+<script data-goatcounter="https://sebfeasey.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+if (location.pathname.endsWith("/index.html")) {
+    history.replaceState(history.state, "", "./" + location.search + location.hash);
+}
+const sectionColours = [
+
+    {
+        background: "#FF340C",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#F03172",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#0F4A42",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#273287",
+        text: "#F9F3DB"
+    }
+
+];
+let palette;
+try {
+    const saved = JSON.parse(sessionStorage.getItem("seb-project-colours") ||
+        localStorage.getItem("seb-last-section-colours") || "null");
+    if (Array.isArray(saved) && saved.length === sectionColours.length &&
+            new Set(saved).size === saved.length &&
+            saved.every(code => sectionColours.some(c => c.background === code))) {
+        palette = saved;
+    }
+} catch (error) {}
+document.documentElement.style.setProperty("--paper",
+    palette ? palette[1] : sectionColours[1].background);
+
+if (!palette) palette = sectionColours.map(el => el.background);
+[2,3,0].forEach((colour,index) => {
+    document.documentElement.style.setProperty("--print" + index, palette[colour]);
+});
+document.addEventListener("click", event => {
+    if (!palette || !event.target.closest("a[data-return]")) return;
+    try {
+        sessionStorage.setItem("seb-return-colours",JSON.stringify(palette));
+    } catch (error) {}
+});
+</script>
+<style>
+@font-face {
+    font-family: "Switzer";
+    src: url("/Switzer-Black.woff2") format("woff2");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================================
+   VARIABLES
+   ========================================================= */
+
+:root {
+    --cream: #F9F3DB;
+    --navy: #181A4D;
+    --ui-colour: #F9F3DB;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--ui-colour)
+        rgba(24,26,77,.16);
+}
+
+body {
+    margin: 0;
+    background: #181A4D;
+    color: #F9F3DB;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.home-button {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 72px;
+    height: 42px;
+    padding: 0 1rem;
+    color: var(--ui-colour);
+    border: 0;
+    background: transparent;
+    text-decoration: none;
+    font-family:
+        "Switzer",
+        Arial,
+        Helvetica,
+        sans-serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: -.055em;
+    transition:
+        color .4s ease,
+        transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Two labels, one link. Keep a steady click target as the name changes. */
+.home-button {line-height:1;}
+.home-button span { display:block; transition:transform .32s cubic-bezier(.27,1.42,.39,1), opacity .17s; }
+.home-button .home-word { position:absolute; opacity:0; transform:translateY(.42em) scale(.8); transform-origin:left; }
+.home-button:is(:hover,:focus-visible) .monogram { opacity:0; transform:translateY(-.46em) rotate(-8deg) scale(.65); }
+.home-button:is(:hover,:focus-visible) .home-word { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) {
+    .home-button span {transition:none;}
+}
+
+/* =========================================================
+   LANGUAGE SWITCH
+   ========================================================= */
+
+.language-switch {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 .85rem;
+    color: var(--ui-colour);
+    border: 0;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: .76rem;
+    letter-spacing: .1em;
+    transition: color .4s ease;
+}
+
+.language-switch button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    opacity: .72;
+    padding: .35rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: .76rem;
+    letter-spacing: .1em;
+    transition:
+        opacity .25s ease,
+        transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+
+.language-switch button:hover {
+    opacity: 1;
+    transform: scale(1.13);
+}
+
+.language-switch button.active {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+body {background:var(--paper,#273287);color:var(--cream);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;}
+main {
+    width:min(84%,85rem);
+    margin:auto;
+    padding:clamp(5.5rem,10svh,8rem) 0;
+}
+/* The page title is available to screen readers without printing on the gallery. */
+h1 {
+    position:absolute;
+    width:1px;
+    height:1px;
+    margin:-1px;
+    overflow:hidden;
+    clip-path:inset(50%);
+}
+.gallery {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(1.25rem,3vw,3.8rem);
+    align-items:start;
+}
+figure {
+    aspect-ratio:4/4.85;
+    margin:0;
+    overflow:hidden;
+    box-shadow:0 .55rem 1rem #181A4D20;
+}
+figure:nth-child(3n+1) {background:var(--print0,#0F4A42);}
+figure:nth-child(3n+2) {background:var(--print1,#273287);}
+figure:nth-child(3n+3) {background:var(--print2,#FF340C);}
+figure img {display:block;width:100%;height:100%;object-fit:cover;}
+a:focus-visible, button:focus-visible {outline:2px solid currentColor;outline-offset:5px;}
+@media (prefers-reduced-motion:no-preference) {
+    figure {animation:lift .62s cubic-bezier(.16,1.22,.28,1) backwards;}
+    figure:nth-child(2) {animation-delay:.07s;}
+    figure:nth-child(3) {animation-delay:.14s;}
+    @keyframes lift {from {opacity:0; transform:translateY(1.3rem);}}
+}
+@media (max-width:850px) {
+    .home-button {top:.8rem;left:.8rem;height:38px;min-width:52px;}
+    .language-switch {top:.8rem;right:.8rem;height:38px;}
+    .language-switch, .language-switch button {font-size:.68rem;}
+}
+@media (max-width:600px) {
+    main {width:min(78%,21rem);padding:6rem 0 2.8rem;}
+    .gallery {grid-template-columns:1fr;gap:1.55rem;}
+}
+@media (prefers-reduced-motion:reduce) {*{transition:none!important;}}
+</style>
+</head>
+<body>
+
+<a href="/" class="home-button" aria-label="Home" data-home-label data-return>
+    <span class="monogram" aria-hidden="true">sf.</span>
+    <span class="home-word" aria-hidden="true" data-en="home" data-fr="accueil" data-sv="hem">home</span>
+</a>
+
+<div class="language-switch" role="group" aria-label="Language">
+
+<button onclick="setLanguage('en')"
+        id="btn-en"
+        class="active">
+EN
+</button>
+
+/
+
+<button onclick="setLanguage('fr')"
+        id="btn-fr">
+FR
+</button>
+
+/
+
+<button onclick="setLanguage('sv')"
+        id="btn-sv">
+SV
+</button>
+
+</div>
+
+<main aria-labelledby="gallery-title">
+    <h1 id="gallery-title" data-en="Projects" data-fr="Projets" data-sv="Projekt">Projects</h1>
+    <div class="gallery">
+        <!-- For a new project: <figure><img src="cover.webp" alt="Project name"></figure> -->
+        <figure aria-hidden="true"></figure>
+        <figure aria-hidden="true"></figure>
+        <figure aria-hidden="true"></figure>
+    </div>
+</main>
+
+<script>
+let currentLanguage="en";
+function setLanguage(language) {
+    if (!["en", "fr", "sv"].includes(language)) return;
+    currentLanguage = language;
+    document.documentElement.lang = language;
+    try { sessionStorage.setItem("seb-language", language); } catch (e) {}
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+        const value = el.getAttribute("data-" + language);
+        if (value) el.textContent = value;
+    });
+    document.querySelectorAll(".language-switch button").forEach(button => {
+        const active = button.id === "btn-" + language;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelector("[data-home-label]").setAttribute("aria-label", {
+        en: "Home", fr: "Accueil", sv: "Hem"
+    }[language]);
+    document.querySelector(".language-switch").setAttribute("aria-label", {
+        en: "Language", fr: "Langue", sv: "Språk"
+    }[language]);
+}
+function restoreLanguage() {
+    let choice = currentLanguage;
+    try { choice = sessionStorage.getItem("seb-language") || choice; } catch (e) {}
+    setLanguage(choice);
+}
+restoreLanguage();
+window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreLanguage();
+});
+
+</script>
+</body>
+</html>
