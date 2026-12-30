@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title data-en="404 — Page not found · Seb Feasey" data-fr="404 — Page introuvable · Seb Feasey" data-sv="404 — Sidan hittades inte · Seb Feasey">404 — Page not found · Seb Feasey</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+
+<script data-goatcounter="https://sebfeasey.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+const sectionColours = [
+
+    {
+        background: "#FF340C",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#F03172",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#0F4A42",
+        text: "#F9F3DB"
+    },
+
+    {
+        background: "#273287",
+        text: "#F9F3DB"
+    }
+
+];
+// Give a lost page its own colour, without disturbing the shuffle.
+const papers = sectionColours;
+document.documentElement.style.setProperty("--paper", papers[Math.floor(Math.random()*papers.length)].background);
+</script>
+<style>
+@font-face {
+    font-family: "Switzer";
+    src: url("/assets/fonts/Switzer-Black.woff2") format("woff2");
+    font-weight: 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* =========================================================
+   VARIABLES
+   ========================================================= */
+
+:root {
+    --cream: #F9F3DB;
+    --navy: #181A4D;
+    --ui-colour: #F9F3DB;
+}
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color:
+        var(--ui-colour)
+        rgba(24,26,77,.16);
+}
+
+body {
+    margin: 0;
+    background: #181A4D;
+    color: #F9F3DB;
+    font-family: Arial, Helvetica, sans-serif;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.home-button {
+    position: fixed;
+    top: 1.5rem;
+    left: 1.5rem;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 72px;
+    height: 42px;
+    padding: 0 1rem;
+    color: var(--ui-colour);
+    border: 0;
+    background: transparent;
+    text-decoration: none;
+    font-family:
+        "Switzer",
+        Arial,
+        Helvetica,
+        sans-serif;
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: -.055em;
+    transition:
+        color .4s ease,
+        transform .45s cubic-bezier(.34,1.56,.64,1);
+}
+
+/* Two labels, one link. Keep a steady click target as the name changes. */
+.home-button {line-height:1;}
+.home-button span { display:block; transition:transform .32s cubic-bezier(.27,1.42,.39,1), opacity .17s; }
+.home-button .home-word { position:absolute; opacity:0; transform:translateY(.42em) scale(.8); transform-origin:left; }
+.home-button:is(:hover,:focus-visible) .monogram { opacity:0; transform:translateY(-.46em) rotate(-8deg) scale(.65); }
+.home-button:is(:hover,:focus-visible) .home-word { opacity:1; transform:none; }
+@media (prefers-reduced-motion:reduce) {
+    .home-button span {transition:none;}
+}
+
+/* =========================================================
+   LANGUAGE SWITCH
+   ========================================================= */
+
+.language-switch {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    height: 42px;
+    padding: 0 .85rem;
+    color: var(--ui-colour);
+    border: 0;
+    background: transparent;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: .76rem;
+    letter-spacing: .1em;
+    transition: color .4s ease;
+}
+
+.language-switch button {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    opacity: .72;
+    padding: .35rem;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 400;
+    font-size: .76rem;
+    letter-spacing: .1em;
+    transition:
+        opacity .25s ease,
+        transform .4s cubic-bezier(.34,1.56,.64,1);
+}
+
+.language-switch button:hover {
+    opacity: 1;
+    transform: scale(1.13);
+}
+
+.language-switch button.active {
+    opacity: 1;
+    text-decoration: underline;
+}
+
+
+body {
+    min-height:100vh;
+    min-height:100svh;
+    display:grid;
+    place-items:center;
+    padding:clamp(5rem,11svh,8rem) 6vw;
+    color:var(--cream);
+    background:var(--paper,#273287);
+}
+main {text-align:center;max-width:100%;}
+h1 {margin:0;}
+.error-mark {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:.16em;
+    font:900 min(22vw,34svh,23rem)/.97 "Switzer",Arial,Helvetica,sans-serif;
+    letter-spacing:-.026em;
+    padding-right:.04em;
+}
+.face {
+    display:inline-flex;
+    align-items:center;
+    gap:.02em;
+    font-size:.84em;
+    letter-spacing:0;
+    transform:rotate(9deg);
+}
+.mouth {display:inline-block;transform-origin:50% 50%;}
+.message {display:block;margin:1.75rem auto .7rem;
+    font:900 clamp(2.1rem,5.25vw,5.25rem)/1.01 "Switzer",Arial,Helvetica,sans-serif;
+    letter-spacing:-.05em;text-wrap:balance;}
+p, .return {font-size:clamp(1rem,1.58vw,1.5rem);line-height:1.4;letter-spacing:-.02em;}
+p {text-wrap:balance;margin:.8rem auto 1.65rem;max-width:38ch;}
+.return {display:inline-block;padding:.5rem .1rem;color:inherit;text-underline-offset:.2em;}
+.return:is(:hover,:focus-visible) {text-decoration-thickness:.12em;}
+a:focus-visible, button:focus-visible {outline:2px solid currentColor;outline-offset:5px;}
+/* A way home turns the frown upside down. */
+main:has(.return:is(:hover,:focus-visible)) .mouth {transform:scaleX(-1);}
+main:has(.return:is(:hover,:focus-visible)) .face {transform:rotate(-8deg) scale(1.09);}
+@media (max-width:850px) {
+    .home-button {top:.8rem;left:.8rem;height:38px;min-width:52px;}
+    .language-switch {top:.8rem;right:.8rem;height:38px;}
+    .language-switch, .language-switch button {font-size:.68rem;}
+}
+@media (max-width:540px) {
+    .message {font-size:9.6vw;margin-top:1.55rem;}
+    p {max-width:29ch;}
+    .error-mark {font-size:22.3vw;}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .face,.mouth,.return {transition:transform .39s cubic-bezier(.22,1.4,.33,1);}
+    .error-mark {animation:oops .75s cubic-bezier(.21,1.38,.33,1) both;}
+    @keyframes oops {
+        from {opacity:0;transform:translateY(35%) scale(.8) rotate(-5deg);}
+        to {opacity:1;transform:none;}
+    }
+}
+@media (prefers-reduced-motion:reduce) {*{transition:none!important;}}
+
+/* One white triangle. The top left point is the click position.
+   Keep the system cursor on touch devices and in high-contrast mode. */
+@media (any-pointer:fine) and (forced-colors:none) {
+    html, body, body *, body .name-letter {
+        cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='30' viewBox='0 0 28 30'%3E%3Cpath fill='white' d='M1 1L26 19L6 29Z'/%3E%3C/svg%3E") 1 1, auto;
+    }
+    :is(a,button,summary,[role="button"],.strips-ready .strip:not(.is-open)),
+    :is(a,button,summary,[role="button"],.strips-ready .strip:not(.is-open)) * {
+        cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='white' d='M1 1L30 19L7 31Z'/%3E%3C/svg%3E") 1 1, pointer;
+    }
+}
+</style>
+</head>
+<body>
+
+<a href="/" class="home-button" aria-label="Home" data-home-label data-return>
+    <span class="monogram" aria-hidden="true">sf.</span>
+    <span class="home-word" aria-hidden="true" data-en="home" data-fr="accueil" data-sv="hem">home</span>
+</a>
+
+<div class="language-switch" role="group" aria-label="Language">
+
+<button onclick="setLanguage('en')"
+        id="btn-en"
+        class="active">
+EN
+</button>
+
+/
+
+<button onclick="setLanguage('fr')"
+        id="btn-fr">
+FR
+</button>
+
+/
+
+<button onclick="setLanguage('sv')"
+        id="btn-sv">
+SV
+</button>
+
+</div>
+
+<main>
+    <h1>
+        <span class="error-mark">404 <span class="face" aria-hidden="true">:<span class="mouth">(</span></span></span>
+        <span class="message" data-en="page not found" data-fr="page introuvable" data-sv="sidan hittades inte">page not found</span>
+    </h1>
+    <p data-en="I checked every folder. Even “final_FINAL_v3”."
+       data-fr="J’ai fouillé tous mes dossiers. Même « final_FINAL_v3 »."
+       data-sv="Jag har letat i alla mappar. Till och med i ”final_FINAL_v3”.">I checked every folder. Even “final_FINAL_v3”.</p>
+    <a class="return" href="/" data-en="back home" data-fr="retour à l’accueil" data-sv="till startsidan">back home</a>
+</main>
+
+<script>
+let currentLanguage="en";
+function setLanguage(language) {
+    if (!["en", "fr", "sv"].includes(language)) return;
+    currentLanguage = language;
+    document.documentElement.lang = language;
+    try { sessionStorage.setItem("seb-language", language); } catch (e) {}
+
+    document.querySelectorAll("[data-en]").forEach(el => {
+        const value = el.getAttribute("data-" + language);
+        if (value) el.textContent = value;
+    });
+    document.querySelectorAll(".language-switch button").forEach(button => {
+        const active = button.id === "btn-" + language;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
+    document.querySelector("[data-home-label]").setAttribute("aria-label", {
+        en: "Home", fr: "Accueil", sv: "Hem"
+    }[language]);
+    document.querySelector(".language-switch").setAttribute("aria-label", {
+        en: "Language", fr: "Langue", sv: "Språk"
+    }[language]);
+}
+function restoreLanguage() {
+    let choice = currentLanguage;
+    try { choice = sessionStorage.getItem("seb-language") || choice; } catch (e) {}
+    setLanguage(choice);
+}
+restoreLanguage();
+window.addEventListener("pageshow", event => {
+    if (event.persisted) restoreLanguage();
+});
+
+</script>
+</body>
+</html>
