@@ -117,7 +117,6 @@ body {
 }
 
 .section-title,
-.project-modal-title,
 h1 {
     text-wrap: balance;
 }
@@ -633,8 +632,8 @@ h1 {
         Helvetica,
         sans-serif;
 
-    font-size:16.5vw;
-    font-size:min(16.5vw,32svh);
+    font-size:14.95vw;
+    font-size:min(14.95vw,29.3svh);
 
     line-height: .82;
 
@@ -1174,193 +1173,6 @@ footer {
 
 
 /* =========================================================
-   PROJECT MODAL BACKDROP
-   ========================================================= */
-
-.project-modal-backdrop {
-    position: fixed;
-
-    inset: 0;
-
-    z-index: 4900;
-
-    background:
-        rgba(13,13,28,.16);
-
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    pointer-events: none;
-
-    transition:
-        opacity .32s ease,
-        visibility .32s;
-}
-
-.project-modal-backdrop.open {
-    opacity: 1;
-
-    visibility: visible;
-
-    pointer-events: auto;
-}
-
-
-/* =========================================================
-   PROJECT MODAL
-   ========================================================= */
-
-.project-modal {
-    position: fixed;
-
-    top: 50%;
-    left: 50%;
-
-    width:
-        min(
-            860px,
-            calc(100vw - 4cm)
-        );
-
-    height:
-        min(
-            620px,
-            calc(100vh - 4cm)
-        );
-
-    min-height: 340px;
-
-    z-index: 5000;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    padding:
-        clamp(
-            2.5rem,
-            7vw,
-            6rem
-        );
-
-    background:
-        rgba(249,243,219,.985);
-
-    color: #181A4D;
-
-    border:
-        1px solid
-        rgba(24,26,77,.09);
-
-    border-radius: 12px;
-
-    box-shadow:
-        0
-        24px
-        70px
-        rgba(0,0,0,.20);
-
-    opacity: 0;
-
-    visibility: hidden;
-
-    pointer-events: none;
-
-    transform:
-        translate(-50%,-47%)
-        scale(.965);
-
-    will-change:
-        transform,
-        opacity;
-
-    transition:
-        opacity .3s ease,
-        transform .42s cubic-bezier(.16,1,.3,1),
-        visibility .42s;
-}
-
-.project-modal.open {
-    opacity: 1;
-
-    visibility: visible;
-
-    pointer-events: auto;
-
-    transform:
-        translate(-50%,-50%)
-        scale(1);
-}
-
-.project-modal-title {
-    margin: 0;
-
-    width: 100%;
-
-    text-align: center;
-
-    font-family:
-        "Switzer",
-        Arial,
-        Helvetica,
-        sans-serif;
-
-    font-size:
-        clamp(
-            2.3rem,
-            5vw,
-            4.4rem
-        );
-
-    line-height: .9;
-
-    font-weight: 900;
-
-    letter-spacing: -.045em;
-}
-
-.project-modal-close {
-    position: absolute;
-
-    top: 1.4rem;
-    right: 1.4rem;
-
-    width: 42px;
-    height: 42px;
-
-    border: 0;
-
-    border-radius: 50%;
-
-    background: #181A4D;
-
-    color: #F9F3DB;
-
-    cursor: pointer;
-
-    font-size: 1.35rem;
-
-    transition:
-        transform .45s cubic-bezier(.34,1.56,.64,1);
-}
-
-.project-modal-close:hover {
-    transform:
-        scale(1.13)
-        rotate(90deg);
-}
-
-body.modal-open {
-    overflow: hidden;
-}
-
-
-/* =========================================================
    MOBILE
    ========================================================= */
 
@@ -1402,7 +1214,7 @@ body.modal-open {
     }
 
     .hero {padding:3.4rem 3.5vw;}
-    h1 {font-size:17.5vw; font-size:min(17.5vw,32svh);}
+    h1 {font-size:16.3vw; font-size:min(16.3vw,29.3svh);}
     .name-letter:hover {transform:none;}
     .subtitle {
         margin-top:clamp(1.65rem,6.9vw,2.85rem);
@@ -1443,39 +1255,6 @@ body.modal-open {
         padding: 1.25rem;
     }
 
-    .project-modal {
-        width:
-            calc(100vw - 2rem);
-
-        height:
-            calc(100vh - 2rem);
-
-        min-height: 0;
-
-        padding:
-            4.5rem
-            1.5rem
-            2rem;
-
-        border-radius: 10px;
-    }
-
-    .project-modal-title {
-        font-size:
-            clamp(
-                2.2rem,
-                11vw,
-                3.5rem
-            );
-    }
-
-    .project-modal-backdrop {
-        backdrop-filter: blur(4px);
-        -webkit-backdrop-filter: blur(4px);
-
-        background:
-            rgba(13,13,28,.14);
-    }
 
 }
 
@@ -1505,12 +1284,10 @@ body.modal-open {
         animation: none;
     }
 
-    .intro-crayon { display: none; }
+    /* With reduced motion the crayon marks are drawn in a single pass. */
     .shuffle-button, .shuffle-arrow { transition: none; }
 
     .name-letter,
-    .project-modal,
-    .project-modal-backdrop,
     .instagram-browser-notice,
     .credit-popup {
         transition: none;
@@ -1666,7 +1443,8 @@ body.modal-open {
     padding:0;
     border:0;
     color:inherit;
-    cursor:zoom-in;
+    cursor:pointer;
+    text-decoration:none;
     -webkit-tap-highlight-color:transparent;
     transform:translateY(var(--lift)) rotate(var(--angle));
     transition:transform .53s var(--ease);
@@ -1814,30 +1592,6 @@ body.modal-open {
     .project-print:is(:hover,:focus-visible,:active) .print-face {transform:none;}
 }
 .strips.placing .strip, .strips.placing .section-title {transition:none;}
-/* A clicked print can already be viewed at a larger size. */
-.project-modal {
-    width:min(88vw,37rem,76vh);
-    height:min(86vh,47rem);
-    height:min(86svh,47rem);
-    min-height:0;
-    padding:clamp(1.05rem,3vh,1.9rem);
-    display:flex;
-    flex-direction:column;
-    justify-content:center;
-    gap:clamp(.65rem,1.6vh,1.3rem);
-}
-.project-modal .print-zoom {
-    width:100%;
-    flex:1;
-    min-height:0;
-    overflow:hidden;
-}
-.print-zoom img {display:block;width:100%;height:100%;object-fit:contain;background:var(--cream);}
-.project-modal .project-modal-title {
-    font-size:clamp(1.65rem,min(7.5vw,5.25svh),3rem);
-    overflow-wrap:anywhere;
-}
-.project-modal .project-modal-close {z-index:5;right:.7rem;top:.7rem;}
 @media (max-width:850px) {
     .strip .strip-frame {padding-block:3.85rem 2rem;}
 }
@@ -1889,7 +1643,7 @@ body.modal-open {
 }
 @media (max-height:510px) {
     .hero {padding:3.1rem 4vw 1.45rem;}
-    .hero h1 {font-size:min(16.5vw,29svh);}
+    .hero h1 {font-size:min(14.95vw,27svh);}
     .hero .subtitle {font-size:clamp(.7rem,2.95svh,1rem);margin-top:5.6svh;}
 }
 @media (max-width:850px) and (min-height:561px), (max-width:700px) {
@@ -1910,6 +1664,164 @@ body.modal-open {
     .project-print:nth-child(1) {--lift:11%;}
     .project-print:nth-child(3) {--lift:7%;}
 }
+/* A little stretch without moving the rail or remeasuring its baseline. */
+.strip-trigger {
+    transform-origin:0 50%;
+    transition:scale .43s cubic-bezier(.27,1.52,.47,1);
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .strip.is-open:hover .strip-trigger {scale:1.088;}
+}
+@media (prefers-reduced-motion:no-preference) {
+    .strip-trigger:focus-visible {scale:1.075;}
+}
+.project-print {text-decoration:none;cursor:pointer;}
+.strip-link {
+    display:inline-flex;align-items:center;gap:.45em;
+    font:inherit;line-height:1.28;
+    color:inherit;text-decoration:none;
+}
+.strip-link>span:first-child {
+    text-underline-offset:.25em;
+    text-decoration:underline;
+    text-decoration-thickness:.07em;
+}
+.link-arrow {
+    display:inline-block;
+    font:1.18em/1 Arial,Helvetica,sans-serif;
+    transition:transform .38s cubic-bezier(.21,1.38,.36,1);
+}
+:is(.about-preview,.strip-link,.contact a):is(:hover,:focus-visible) .link-arrow {
+    transform:translate(.16em,-.18em) rotate(8deg) scale(1.13);
+}
+.strip .projects-intro p {font-size:clamp(1.12rem,1.57vw,1.65rem);max-width:22rem;margin-top:1.1rem;}
+#projects-copy .strip-link {min-height:44px;text-decoration:none;}
+/* Photograph and short biography lead to the existing full biography. */
+.strip .about-layout {
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.68fr);
+    gap:6vw;
+}
+.strip .about-preview {
+    width:100%;
+    max-width:49rem;
+    display:grid;
+    grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);
+    align-items:center;
+    gap:clamp(1.35rem,3.8vw,4.6rem);
+    font-size:clamp(1.05rem,1.55vw,1.65rem);
+    line-height:1.4;
+    letter-spacing:-.016em;
+    padding:.75rem 0;
+}
+.seb-photo {
+    width:min(100%,14rem,28svh);
+    height:auto;
+    display:block;
+    justify-self:end;
+    aspect-ratio:1433/2047;
+    transform:rotate(-5deg);
+    box-shadow:0 .7em 1.2em -.7em rgba(12,13,48,.26);
+    transition:transform .55s cubic-bezier(.24,1.36,.41,1);
+    user-select:none;
+}
+.teaser-copy {max-width:29ch;min-width:0;}
+.teaser-copy p {text-wrap:pretty;margin:0;}
+.teaser-copy .read-more {margin-top:.62em;padding:.35em 0;gap:.42em;}
+#preview-link {text-underline-offset:.25em;}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+    .about-preview:is(:hover,:focus-visible) .seb-photo {transform:rotate(2deg) translateY(-3%) scale(1.05);}
+}
+/* The contact doodle winks when a visitor hovers over a link. */
+.strip .contact-content {
+    grid-template-columns:minmax(0,.84fr) minmax(0,1.72fr);
+    gap:4.6vw;
+}
+.strip .contact {
+    width:100%;
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,1.47fr);
+    gap:2.6vw;
+    justify-self:stretch;
+    align-items:center;
+    text-align:left;
+    font-size:clamp(1rem,1.35vw,1.55rem);
+}
+.contact-drawing {max-width:21rem;justify-self:center;width:100%;pointer-events:none;}
+#pen-pal {width:100%;height:auto;display:block;}
+.contact-links {min-width:0;}
+.strip .contact-label {display:block;font:normal .74em/1.3 Arial,Helvetica,sans-serif;letter-spacing:.13em;text-transform:uppercase;margin:0 0 .45rem;}
+.strip .contact p+p {margin-top:clamp(1.6rem,3.1vw,3rem);}
+.strip .contact a {
+    display:inline-flex;
+    width:auto;
+    align-items:baseline;
+    white-space:nowrap;
+    max-width:max-content;
+    letter-spacing:-.025em;
+    text-underline-offset:.23em;
+    text-decoration-thickness:.055em;
+    gap:.38em;
+    margin:0;
+    line-height:1.4;
+}
+.strip .contact a:hover {opacity:1;transform:none;}
+.strip .contact a:focus-visible {outline:2px solid currentColor;outline-offset:6px;}
+#contact .contact-content .section-title {margin:0;}
+@media (max-width:1050px) and (min-width:851px) {
+    .strip .contact {grid-template-columns:1fr max-content;}
+    .strip .about-preview {gap:2.5vw;}
+}
+@media (max-width:850px) {
+    .strip .about-layout {grid-template-columns:minmax(0,1fr);gap:clamp(1.45rem,4svh,2.4rem);}
+    .strip .about-preview {
+        max-width:38rem;
+        padding:0;
+        grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);
+        column-gap:clamp(1.35rem,5.25vw,2.65rem);
+        font-size:clamp(1rem,3.7vw,1.24rem);
+    }
+    .strip .seb-photo {max-width:11rem;justify-self:center;}
+    .strip .projects-intro p {margin-top:.5rem;}
+    .strip .contact-content {grid-template-columns:minmax(0,1fr);gap:clamp(1.9rem,6.6svh,4rem);}
+    .strip .contact {grid-template-columns:minmax(0,1fr) max-content;gap:4vw;
+        font-size:clamp(.97rem,3.95vw,1.28rem);width:min(100%,38rem);}
+    .strip .contact-drawing {max-width:13rem;}
+    .strip .contact-label {font-size:.74em;letter-spacing:.09em;margin-bottom:.3rem;}
+}
+@media (max-width:490px) {
+    .strip .contact-content {gap:1.4rem;}
+    .strip .contact {position:relative;grid-template-columns:minmax(0,1fr);gap:0;font-size:clamp(1rem,4.4vw,1.36rem);}
+    .contact-links {padding-top:2rem;justify-self:end;}
+    .strip .contact-drawing {position:absolute;width:clamp(5.2rem,30vw,9rem);top:-26%;right:0;transform:rotate(13deg);}
+    .strip .contact-label {margin:0 0 .35rem;}
+    .strip .contact p+p {margin-top:1.6rem;}
+    .strip .about-preview {column-gap:5.7vw;line-height:1.38;}
+}
+@media (max-width:359px) {
+    .strip .about-preview {font-size:.93rem;grid-template-columns:32% 1fr;}
+    .strip .contact-drawing {width:24vw;top:-23%;}
+    .strip .contact a {font-size:min(.98rem,4.85vw);}
+}
+@media (min-width:641px) and (max-height:560px) {
+    .strip .about-layout,.strip .contact-content {grid-template-columns:minmax(0,.72fr) minmax(0,1.62fr);gap:4vw;}
+    .strip .about-preview {font-size:.93rem; line-height:1.25;gap:2.15vw;grid-template-columns:minmax(0,.73fr) minmax(0,1.27fr);}
+    .strip .seb-photo {width:min(100%,31svh);}
+    .strip .contact {grid-template-columns:minmax(0,1fr) max-content;font-size:clamp(.85rem,1.7vw,1rem);}
+    .strip .contact-drawing {width:min(100%,38svh);}
+    .strip .contact p+p {margin-top:.85rem;}
+}
+@media (prefers-reduced-motion:reduce) {
+    .strip-trigger, .strip .contact a,.link-arrow,.seb-photo {transition:none;}
+    .strip .strip-detail .link-arrow {transform:none;}
+}
+/* Draw a small link arrow even when the device font lacks this character. */
+.link-arrow {
+    width:.73em;height:.73em;flex:none;vertical-align:baseline;
+    background:currentColor;
+    clip-path:polygon(4% 86%,76% 14%,17% 14%,17% 1%,99% 1%,99% 83%,86% 83%,86% 24%,14% 96%);
+}
+.contact a .link-arrow {margin-left:.32em;}
+
 </style>
 
 </head>
@@ -2052,33 +1964,25 @@ graphic design & editorial design student
 </h2>
 
 
-<p class="project-intro-copy strip-detail" id="projects-copy"
-data-en="They're not here yet, still working on that! But come back soon to discover my work :)"
-data-fr="Ils ne sont pas encore là, j’y travaille toujours ! Mais revenez bientôt pour découvrir mon travail :)"
-data-sv="De är inte här än, jag jobbar fortfarande på det! Men kom tillbaka snart för att upptäcka mitt arbete :)">
-
-They're not here yet, still working on that! But come back soon to discover my work :)
-
+<p class="project-intro-copy strip-detail" id="projects-copy">
+    <a class="strip-link" href="projects.html">
+        <span data-en="Check them out!" data-fr="Découvre-les !" data-sv="Kolla in dem!">Check them out!</span>
+        <span aria-hidden="true" class="link-arrow"></span>
+    </a>
 </p>
-
 </div>
 
-
-<!-- These are placeholder prints. To use actual pictures, place an
-     <img src="your-image.webp" alt=""> INSIDE each .print-face span. -->
+<!-- All three prints lead to the same full portfolio, not to a popup. -->
 <div class="project-prints strip-detail" id="projects-list">
-    <button class="project-print" type="button" data-project="editorial"
-            aria-label="Editorial" aria-haspopup="dialog">
+    <a class="project-print" data-project-link href="projects.html" aria-label="View all projects">
         <span class="print-face"></span>
-    </button>
-    <button class="project-print" type="button" data-project="photo"
-            aria-label="Photo" aria-haspopup="dialog">
+    </a>
+    <a class="project-print" data-project-link href="projects.html" aria-label="View all projects">
         <span class="print-face"></span>
-    </button>
-    <button class="project-print" type="button" data-project="posters"
-            aria-label="Posters" aria-haspopup="dialog">
+    </a>
+    <a class="project-print" data-project-link href="projects.html" aria-label="View all projects">
         <span class="print-face"></span>
-    </button>
+    </a>
 </div>
 </div>
 </div>
@@ -2100,17 +2004,19 @@ They're not here yet, still working on that! But come back soon to discover my w
     data-sv="om mig">about</button>
 </h2>
 
-        <a class="about-content about-preview strip-detail" id="about-details" href="about.html" draggable="false" aria-labelledby="about-trigger preview-link">
-            <p class="teaser-hello" data-en="Hi, I’m Seb!" data-fr="Salut, moi c’est Seb !" data-sv="Hej, jag heter Seb!">Hi, I’m Seb!</p>
-            <p class="no-orphan"
-               data-en="I study graphic design in Metz, France. I’ve got a soft spot for bold colours, funky type and editorial design."
-               data-fr="J’étudie le design graphique à Metz. J’ai un faible pour les couleurs qui claquent, les typos funky et le design éditorial."
-               data-sv="Jag pluggar grafisk design i Metz i Frankrike. Jag är svag för starka färger, lekfull typografi och redaktionell design.">I study graphic design in Metz, France. I’ve got a soft spot for bold colours, funky type and editorial design.</p>
-            <span class="read-more">
-                <span id="preview-link" data-en="More about me" data-fr="En savoir plus sur moi"
-                      data-sv="Mer om mig">More about me</span>
-                <span aria-hidden="true" class="read-arrow"><span>→</span></span>
-            </span>
+        <a class="about-content about-preview strip-detail" id="about-details" href="about.html" draggable="false">
+            <img class="seb-photo" width="1433" height="2047" decoding="async" loading="lazy"
+                 draggable="false" alt="Seb Feasey wearing pink sunglasses" src="seb.svg">
+            <div class="teaser-copy">
+                <p class="no-orphan"
+                   data-en="I’m currently completing my bachelor’s degree in graphic design. Wanna know more about me?"
+                   data-fr="Je prépare actuellement mon DN MADE en design graphique. Tu veux en savoir plus sur moi ?"
+                   data-sv="Jag håller på att ta min kandidatexamen i grafisk design. Vill du veta mer om mig?">I’m currently completing my bachelor’s degree in graphic design. Wanna know more about me?</p>
+                <span class="read-more strip-link">
+                    <span id="preview-link" data-en="Click here!" data-fr="Clique ici !" data-sv="Klicka här!">Click here!</span>
+                    <span class="link-arrow" aria-hidden="true"></span>
+                </span>
+            </div>
         </a>
     </div>
 </div>
@@ -2140,27 +2046,18 @@ They're not here yet, still working on that! But come back soon to discover my w
 
 
 <div class="contact strip-detail" id="contact-details">
+    <div class="contact-drawing" aria-hidden="true">
+        <canvas id="pen-pal" width="616" height="524"></canvas>
+    </div>
+    <div class="contact-links">
+        <p><span class="contact-label" data-en="Email" data-fr="E-mail" data-sv="Mejl">Email</span>
+           <a href="mailto:feaseysebastien@gmail.com">feaseysebastien@gmail.com<span aria-hidden="true" class="link-arrow"></span></a>
+        </p>
+        <p><span class="contact-label">Instagram</span>
+           <a href="https://instagram.com/sebfeasey" target="_blank" rel="noopener noreferrer">@sebfeasey<span aria-hidden="true" class="link-arrow"></span></a>
+        </p>
+    </div>
 
-<p>
-<span class="contact-label">Email:</span>
-
-<a href="mailto:feaseysebastien@gmail.com">
-feaseysebastien@gmail.com
-</a>
-
-</p>
-
-
-<p>
-<span class="contact-label">Instagram:</span>
-
-<a href="https://instagram.com/sebfeasey"
-   target="_blank"
-   rel="noopener noreferrer">
-@sebfeasey
-</a>
-
-</p>
 
 </div>
 
@@ -2221,36 +2118,6 @@ Switzer is provided by Fontshare and Indian Type Foundry.
 </p>
 
 </div>
-
-
-<!-- =========================================================
-     PROJECT MODAL
-     ========================================================= -->
-
-<div class="project-modal-backdrop"
-     id="project-modal-backdrop">
-</div>
-
-
-<aside class="project-modal" aria-labelledby="project-modal-title"
-       id="project-modal"
-       aria-hidden="true"
-       role="dialog"
-       aria-modal="true">
-
-<button class="project-modal-close"
-        id="project-modal-close"
-        aria-label="Close project">
-×
-</button>
-
-<div class="print-zoom" aria-hidden="true"></div>
-<h3 class="project-modal-title"
-    id="project-modal-title">
-Editorial
-</h3>
-
-</aside>
 
 
 <script>
@@ -2597,35 +2464,6 @@ function preventOrphans() {
     });
 
 
-    document
-    .querySelectorAll(
-        ".project-intro-copy"
-    )
-    .forEach(element => {
-
-        const text =
-        element.textContent
-        .replace(/\u00A0/g," ")
-        .trim();
-
-        const words =
-        text.split(/\s+/);
-
-        if (words.length >= 3) {
-
-            const ending =
-            words
-            .splice(-3)
-            .join("\u00A0");
-
-            element.textContent =
-            words.join(" ") +
-            "\u00A0" +
-            ending;
-
-        }
-
-    });
 
 }
 
@@ -2660,13 +2498,16 @@ function setLanguage(language) {
         en: "Language", fr: "Langue", sv: "Språk"
     }[language]);
     preventOrphans();
-    for (const card of prints) {
-        card.setAttribute("aria-label",projectInfo[card.dataset.project].title[language]);
-    }
-    projectModalClose.setAttribute("aria-label",{
-        en:"Close project",fr:"Fermer le projet",sv:"Stäng projektet"
-    }[language]);
-    if (currentOpenProject) projectModalTitle.textContent = projectInfo[currentOpenProject].title[language];
+    document.querySelectorAll("[data-project-link]").forEach(link => {
+        link.setAttribute("aria-label",{
+            en:"View all projects",fr:"Voir tous mes projets",sv:"Visa alla projekt"
+        }[language]);
+    });
+    document.querySelector(".seb-photo").alt = {
+        en:"Seb Feasey wearing pink sunglasses",
+        fr:"Seb Feasey avec des lunettes de soleil roses",
+        sv:"Seb Feasey i rosa solglasögon"
+    }[language];
     document.querySelectorAll(".strip-trigger").forEach(centreInk);
 }
 
@@ -2953,7 +2794,7 @@ updateUIColour(
 
 
 /* A dry crayon: follow a pencil path with small broken grains of wax. */
-function drawCrayon(canvas, width, height, ink, top, bottom, left, right) {
+function drawCrayon(canvas, width, height, ink, top, bottom, left, right, instant=false) {
     const ctx = canvas.getContext("2d");
     if (!ctx) return () => {};
     const dpr = Math.min(2, window.devicePixelRatio || 1, 2300 / Math.max(width,height));
@@ -3037,13 +2878,11 @@ function drawCrayon(canvas, width, height, ink, top, bottom, left, right) {
         if (ms < 1510) frame = requestAnimationFrame(t => draw(t - begin));
     }
     const begin = performance.now();
-    frame = requestAnimationFrame(t => draw(t - begin));
-    canvas.animate([{opacity:1,offset:0},{opacity:1,offset:.81},{opacity:0}], {
-        duration:1490, fill:"forwards"
-    });
+    if (instant) draw(1600);
+    else frame = requestAnimationFrame(t => draw(t - begin));
     return () => {
         cancelAnimationFrame(frame);
-        canvas.remove();
+        draw(1600); // Complete any unfinished marks, including if the intro was skipped.
     };
 }
 
@@ -3054,13 +2893,33 @@ async function playNameIntro() {
     const canvas = home.querySelector(".intro-crayon");
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let done = false;
-    let stopDrawing, endTimer;
+    let stopDrawing, endTimer, repaint;
+    let widthAtPaint = 0, heightAtPaint = 0;
+    function stillLife() {
+        if (!done || !canvas.isConnected) return;
+        const w = home.clientWidth, h = home.clientHeight;
+        if (!w || !h || (w === widthAtPaint && h === heightAtPaint)) return;
+        widthAtPaint=w; heightAtPaint=h;
+        const font = parseFloat(getComputedStyle(animatedName).fontSize);
+        const upright = h > w * 1.08 && w < 970;
+        const half = upright ? Math.min(h*.098,w*.185) : 0;
+        const size = upright ? Math.min(.26*h,.28*w) : Math.min(.19*w,.39*h);
+        const top = h*.5-half*1.1-size*.50;
+        const bottom = Math.max(h*.50+half*.90+size*.60,home.querySelector(".subtitle").getBoundingClientRect().bottom-home.getBoundingClientRect().top+4);
+        const side = Math.max(w*.045,(w-font*6.1)/2);
+        drawCrayon(canvas,w,h,getComputedStyle(home).color,top,bottom,side,w-side,true);
+    }
     function finish() {
         if (done) return;
         done = true;
         clearTimeout(endTimer);
         if (stopDrawing) stopDrawing();
         root.classList.remove("entering", "play-intro");
+        stillLife();
+        if ("ResizeObserver" in window) {
+            repaint = new ResizeObserver(stillLife);
+            repaint.observe(home);
+        } else window.addEventListener("resize",stillLife,{passive:true});
         window.removeEventListener("scroll", skipOnScroll);
         window.removeEventListener("resize", resize);
         document.removeEventListener("keydown", finish);
@@ -3128,10 +2987,9 @@ async function playNameIntro() {
 
     root.classList.replace("entering","play-intro");
     const ink = getComputedStyle(home).color;
+    bottom = Math.max(bottom, home.querySelector(".subtitle").getBoundingClientRect().bottom-rect.top+5);
     stopDrawing = drawCrayon(canvas, W, H, ink, top, bottom, left, right);
-    words[1].addEventListener("animationend", () => {
-        if (stopDrawing) stopDrawing();
-    }, {once:true});
+    widthAtPaint=W; heightAtPaint=H;
     home.querySelector(".subtitle").addEventListener("animationend", finish, {once:true});
 }
 
@@ -3236,128 +3094,64 @@ revealElements.forEach(element => {
 });
 
 
-/* =========================================================
-   PROJECT INFO
-   ========================================================= */
-
-const projectInfo = {
-
-    editorial: {
-
-        title: {
-
-            en: "Editorial",
-            fr: "Éditorial",
-            sv: "Redaktionellt"
-
-        }
-
-    },
-
-
-    photo: {
-
-        title: {
-
-            en: "Photo",
-            fr: "Photo",
-            sv: "Foto"
-
-        }
-
-    },
-
-
-    posters: {
-
-        title: {
-
-            en: "Posters",
-            fr: "Affiches",
-            sv: "Affischer"
-
-        }
-
-    },
-
-
-};
-
-
-/* =========================================================
-   PROJECT MODAL
-   ========================================================= */
-
-const projectModal =
-document.getElementById(
-    "project-modal"
-);
-
-
-const projectModalBackdrop =
-document.getElementById(
-    "project-modal-backdrop"
-);
-
-
-const projectModalClose =
-document.getElementById(
-    "project-modal-close"
-);
-
-
-const projectModalTitle =
-document.getElementById(
-    "project-modal-title"
-);
-
-
-let currentOpenProject =
-null;
-
-
-let lastPrint = null;
-const zoom = projectModal.querySelector(".print-zoom");
-for (const card of prints) {
-    card.addEventListener("click", () => {
-        lastPrint = card;
-        currentOpenProject = card.dataset.project;
-        projectModalTitle.textContent = projectInfo[currentOpenProject].title[currentLanguage];
-        const face = card.querySelector(".print-face");
-        const image = face.querySelector("img");
-        zoom.style.backgroundColor = getComputedStyle(face).backgroundColor;
-        zoom.replaceChildren();
-        if (image) zoom.appendChild(image.cloneNode(true));
-        projectModalBackdrop.classList.add("open");
-        projectModal.classList.add("open");
-        projectModal.setAttribute("aria-hidden","false");
-        document.body.classList.add("modal-open");
-        projectModalClose.focus({preventScroll:true});
-    });
-}
-function closeProjectModal() {
-    if (!projectModal.classList.contains("open")) return;
-    projectModal.classList.remove("open");
-    projectModalBackdrop.classList.remove("open");
-    document.body.classList.remove("modal-open");
-    lastPrint?.focus({preventScroll:true});
-    projectModal.setAttribute("aria-hidden","true");
-    currentOpenProject = null;
-    lastPrint = null;
-}
-projectModalClose.addEventListener("click",closeProjectModal);
-projectModalBackdrop.addEventListener("click",closeProjectModal);
 document.addEventListener("keydown",event => {
-    if (event.key === "Escape") {
-        closeProjectModal();
-        creditPopup.classList.remove("open");
-    } else if (event.key==="Tab" && currentOpenProject) {
-        event.preventDefault();
-        projectModalClose.focus({preventScroll:true});
-    }
+    if (event.key === "Escape") creditPopup.classList.remove("open");
 });
 
 // A real refresh, back at the beginning, even after following #contact.
+// A hand-lettered little pen pal, with one eye on the contact links.
+(() => {
+    const card = document.querySelector("#contact-details");
+    const canvas = card.querySelector("#pen-pal");
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    let seed;
+    const random = () => {seed=(1664525*seed+1013904223)>>>0;return seed/4294967296;};
+    function ink(path, size, fill=false) {
+        const shape=new Path2D(path);
+        for(let i=0;i<15;i++) {
+            ctx.save();
+            ctx.globalAlpha=.16+random()*.23;
+            ctx.translate((random()-.5)*size*.7,(random()-.5)*size*.65);
+            ctx.lineWidth=size*(.52+random()*.40);
+            if (fill) ctx.fill(shape);
+            else ctx.stroke(shape);
+            ctx.restore();
+        }
+    }
+    function draw(wink=false) {
+        ctx.setTransform(2,0,0,2,0,0);
+        ctx.clearRect(0,0,308,262);
+        seed=42;
+        ctx.lineJoin=ctx.lineCap="round";
+        ctx.strokeStyle=ctx.fillStyle=getComputedStyle(card).color;
+        ctx.save();
+        ctx.translate(112,127);
+        ctx.rotate(-.25);
+        // Uneven scallops, two long eyes and a lopsided grin.
+        ink("M-15 -72 C-22 -118 31 -119 31 -71 C62 -109 100 -70 64 -38 C117 -46 120 11 73 10 C115 41 83 78 47 54 C65 105 13 113 6 69 C-14 123 -64 94 -41 57 C-93 91 -108 35 -66 24 C-121 19 -113 -29 -69 -23 C-115 -50 -76 -91 -44 -56 C-60 -103 -14 -111 -15 -72 Z",5.5);
+        ink("M-19 -34 C-12 -37 -11 -4 -19 -3 C-25 0 -26 -30 -19 -34 Z",5,true);
+        if (!wink) ink("M14 -35 C21 -38 22 -6 15 -5 C8 -3 8 -30 14 -35 Z",5,true);
+        else ink("M7 -13 Q13 -22 25 -17",4.4);
+        ink("M-40 8 C-27 56 33 51 39 5 M-48 12 Q-40 5 -33 5 M32 3 Q42 3 45 10",5.3);
+        ctx.restore();
+        ink("M202 43 L210 23 M218 55 L241 38 M229 70 L249 66",5);
+        ink("M166 199 C187 219 221 221 244 206 C267 190 265 164 247 165 C217 167 237 225 295 173 M269 177 L296 171 L290 197",4.6);
+    }
+    draw();
+    let winking=false;
+    const noMotion=matchMedia("(prefers-reduced-motion: reduce)");
+    const change=on=>{
+        if(winking===on) return;
+        winking=on;
+        draw(on && !noMotion.matches);
+    };
+    card.addEventListener("pointerover",e=>change(!!e.target.closest("a")));
+    card.addEventListener("pointerleave",()=>change(false));
+    card.addEventListener("focusin",()=>change(true));
+    card.addEventListener("focusout",()=>change(false));
+})();
+
 const shuffleButton = document.getElementById("shuffle-button");
 
 document.querySelector(".about-preview").addEventListener("click", () => {
@@ -3381,10 +3175,11 @@ function centreInk(button) {
     mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
     button.appendChild(mark);
     const rect = button.getBoundingClientRect();
-    const baseline = mark.getBoundingClientRect().top - rect.top;
+    const scaleY = rect.height / (parseFloat(style.lineHeight) || rect.height) || 1;
+    const baseline = (mark.getBoundingClientRect().top - rect.top) / scaleY;
     mark.remove();
     const middle = baseline + (ink.actualBoundingBoxDescent - ink.actualBoundingBoxAscent) / 2;
-    button.style.setProperty("--optical", (rect.height/2-middle).toFixed(2)+"px");
+    button.style.setProperty("--optical", (rect.height/(2*scaleY)-middle).toFixed(2)+"px");
 }
 
 function restoreLanguage() {
@@ -3457,8 +3252,7 @@ restoreLanguage();
             for (const detail of item.querySelectorAll(".strip-detail")) detail.inert = !on;
         }
     }
-    const overlay = () => document.body.classList.contains("modal-open") ||
-        creditPopup.classList.contains("open");
+    const overlay = () => creditPopup.classList.contains("open");
     function cancelHover() {
         clearTimeout(hoverTimer);
         pending = null;
@@ -3536,6 +3330,15 @@ restoreLanguage();
             if (row && event.detail===0) trigger(row).focus({preventScroll:true});
         });
     });
+    document.querySelectorAll('a[href="projects.html"]').forEach(link => {
+        link.addEventListener("click", event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
+            try {
+                sessionStorage.setItem("seb-project-colours",JSON.stringify(shuffledColours.map(c => c.background)));
+            } catch (_) {}
+            if (location.hash !== "#projects") history.replaceState(history.state,"","#projects");
+        });
+    });
     document.querySelector(".about-preview").addEventListener("click", event => {
         if (!event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey && location.hash!=="#about")
             history.replaceState(history.state,"","#about");
@@ -3550,7 +3353,7 @@ window.addEventListener("pageshow", event => {
 
 playNameIntro().catch(() => {
     document.documentElement.classList.remove("entering","play-intro");
-    document.querySelector(".intro-crayon")?.remove();
+    document.querySelector(".intro-crayon")?.getAnimations().forEach(animation => animation.cancel());
 });
 
 shuffleButton.addEventListener("click", () => {
