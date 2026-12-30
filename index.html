@@ -118,7 +118,6 @@ body {
 }
 
 .section-title,
-.project-title,
 .project-modal-title,
 h1 {
     text-wrap: balance;
@@ -482,18 +481,13 @@ h1 {
    ========================================================= */
 
 .hero {
-    height: 100vh;
-    min-height: 100vh;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    padding:
-        7rem
-        3rem
-        5rem;
+    height:75vh;
+    height:75svh;
+    min-height:17.5rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:3.75rem 3rem 3.25rem;
 }
 
 .hero-inner {
@@ -535,8 +529,7 @@ h1 {
 }
 
 .entering .hero-name,
-.entering .hero .subtitle,
-.entering .hero nav {
+.entering .hero .subtitle {
     opacity: 0;
     animation: none;
     pointer-events: none;
@@ -597,14 +590,10 @@ h1 {
     100% { opacity: 1; transform: none; }
 }
 
-.play-intro .hero .subtitle,
-.play-intro .hero nav {
+.play-intro .hero .subtitle {
     animation: heroSmallEntrance .8s cubic-bezier(.16,1,.3,1) 1.66s both;
 }
 
-.play-intro .hero nav {
-    animation-delay: 1.81s;
-}
 
 @keyframes heroSmallEntrance {
 
@@ -706,50 +695,13 @@ h1 {
 .subtitle {
     margin-top: 2.2rem;
 
-    margin-bottom: 5rem;
+    margin-bottom: 0;
 
     text-transform: uppercase;
 
     letter-spacing: .3em;
 
     font-size: .9rem;
-}
-
-
-/* =========================================================
-   NAV
-   ========================================================= */
-
-nav {
-    display: flex;
-
-    justify-content: center;
-
-    gap: 2rem;
-}
-
-nav a {
-    color: inherit;
-
-    text-decoration: none;
-
-    text-transform: uppercase;
-
-    letter-spacing: .15em;
-
-    display: inline-block;
-
-    transition:
-        opacity .25s ease,
-        transform .45s cubic-bezier(.34,1.56,.64,1);
-}
-
-nav a:hover {
-    opacity: .75;
-
-    transform:
-        scale(1.12)
-        translateY(-3px);
 }
 
 
@@ -808,296 +760,6 @@ nav a:hover {
     transform:
         translateY(0)
         scale(1);
-}
-
-
-/* =========================================================
-   PROJECTS
-   ========================================================= */
-
-.projects-section {
-    height: 100vh;
-    min-height: 100vh;
-
-    padding:
-        8rem
-        6%;
-
-    display: flex;
-
-    align-items: center;
-}
-
-.projects-layout {
-    width: 100%;
-
-    display: grid;
-
-    grid-template-columns:
-        minmax(240px,.52fr)
-        minmax(0,1.85fr);
-
-    gap: 7vw;
-
-    position: relative;
-
-    z-index: 10;
-
-    align-items: center;
-}
-
-.projects-intro .section-title {
-    margin-bottom: 1.8rem;
-}
-
-.projects-intro p {
-    max-width: 310px;
-
-    min-height: 90px;
-
-    line-height: 1.6;
-
-    font-size: .95rem;
-}
-
-
-/* =========================================================
-   CAROUSEL
-   ========================================================= */
-
-.projects-carousel-wrapper {
-    position: relative;
-
-    min-width: 0;
-
-    margin-left: 1.3rem;
-
-    padding:
-        1.6rem
-        0;
-}
-
-.projects-carousel {
-    display: flex;
-
-    gap: 1.25rem;
-
-    overflow-x: auto;
-    overflow-y: hidden;
-
-    scroll-behavior: smooth;
-
-    scroll-snap-type:
-        x proximity;
-
-    scrollbar-width: none;
-
-    padding:
-        1.7rem
-        4rem
-        2rem;
-
-    -webkit-mask-image:
-        linear-gradient(
-            to right,
-            transparent 0%,
-            rgba(0,0,0,.25) 3%,
-            black 9%,
-            black 91%,
-            rgba(0,0,0,.25) 97%,
-            transparent 100%
-        );
-
-    mask-image:
-        linear-gradient(
-            to right,
-            transparent 0%,
-            rgba(0,0,0,.25) 3%,
-            black 9%,
-            black 91%,
-            rgba(0,0,0,.25) 97%,
-            transparent 100%
-        );
-}
-
-.projects-carousel::-webkit-scrollbar {
-    display: none;
-}
-
-
-/* =========================================================
-   PROJECT CARD
-   ========================================================= */
-
-.project-card {
-    flex:
-        0 0 min(370px,72%);
-
-    aspect-ratio:
-        4 / 3;
-
-    position: relative;
-
-    overflow: hidden;
-
-    border:
-        1px solid
-        currentColor;
-
-    border-radius: 0;
-
-    padding: 0;
-
-    scroll-snap-align: start;
-
-    cursor: pointer;
-
-    background:
-        rgba(249,243,219,.055);
-
-    color: inherit;
-
-    text-align: left;
-
-    font-family: inherit;
-
-    transition:
-        transform .5s cubic-bezier(.34,1.56,.64,1),
-        background .3s ease,
-        border-radius .4s cubic-bezier(.34,1.56,.64,1);
-}
-
-.project-card:hover {
-    transform:
-        translateY(-8px)
-        scale(1.04);
-
-    background:
-        rgba(249,243,219,.105);
-
-    border-radius: 8px;
-}
-
-.project-card:active {
-    transform: scale(.98);
-}
-
-.project-card-inner {
-    position: absolute;
-
-    inset: 0;
-
-    padding: 1.5rem;
-
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: space-between;
-}
-
-.project-number {
-    font-size: .7rem;
-
-    letter-spacing: .16em;
-}
-
-.project-title {
-    font-family:
-        "Switzer",
-        Arial,
-        Helvetica,
-        sans-serif;
-
-    font-size: 2.15rem;
-
-    line-height: .9;
-
-    font-weight: 900;
-
-    letter-spacing: -.04em;
-
-    overflow-wrap: normal;
-
-    word-break: normal;
-
-    white-space: nowrap;
-}
-
-
-/* =========================================================
-   CAROUSEL ARROWS
-   ========================================================= */
-
-.carousel-arrow {
-    position: absolute;
-
-    top: 50%;
-
-    width: 34px;
-    height: 34px;
-
-    border:
-        1px solid
-        rgba(249,243,219,.22);
-
-    border-radius: 50%;
-
-    cursor: pointer;
-
-    z-index: 30;
-
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    font-size: .9rem;
-
-    line-height: 1;
-
-    background:
-        rgba(249,243,219,.08);
-
-    color: inherit;
-
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-
-    opacity: .72;
-
-    transform:
-        translateY(-50%);
-
-    transition:
-        transform .42s cubic-bezier(.34,1.56,.64,1),
-        opacity .25s ease,
-        background .25s ease;
-}
-
-.carousel-arrow:hover {
-    opacity: 1;
-
-    background:
-        rgba(249,243,219,.15);
-
-    transform:
-        translateY(-50%)
-        scale(1.08);
-}
-
-.carousel-arrow:active {
-    transform:
-        translateY(-50%)
-        scale(.96);
-}
-
-.carousel-arrow.left {
-    left: .4rem;
-}
-
-.carousel-arrow.right {
-    right: .4rem;
 }
 
 
@@ -1330,33 +992,6 @@ footer {
     }
 }
 
-@media (max-width: 700px) {
-    .contact-section footer {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: center;
-        row-gap: 1.25rem;
-        padding-inline: 0;
-        padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
-    }
-
-    footer .footer-copyright { grid-column: 2; }
-    footer .credit-button {
-        position: static;
-        transform: none;
-        grid-column: 3;
-        justify-self: end;
-    }
-    footer .credit-button:hover { transform: scale(1.06); }
-    footer .shuffle-button {
-        position: static;
-        grid-column: 1 / -1;
-        grid-row: 2;
-        justify-self: center;
-        transform: none;
-        min-height: 44px;
-    }
-}
 
 .footer-copyright {
     display: block;
@@ -1776,15 +1411,7 @@ body.modal-open {
         font-size: 1.45rem;
     }
 
-    .hero {
-        height: 100vh;
-        min-height: 100vh;
-
-        padding:
-            6rem
-            1.5rem
-            4rem;
-    }
+    .hero {padding:3.6rem 1.5rem 2.8rem;}
 
     h1 {
         font-size:
@@ -1802,8 +1429,7 @@ body.modal-open {
 
         letter-spacing: .18em;
 
-        margin-bottom: 3rem;
-
+        margin-bottom: 0;
         padding:
             0
             1rem;
@@ -1816,16 +1442,6 @@ body.modal-open {
         line-height: 1.55;
     }
 
-    nav {
-        gap: 1rem;
-
-        flex-wrap: wrap;
-    }
-
-    nav a {
-        font-size: .76rem;
-    }
-
     .section-title {
         font-size:
             clamp(
@@ -1833,93 +1449,6 @@ body.modal-open {
                 16vw,
                 4.8rem
             );
-    }
-
-    .projects-section,
-    .about-section {
-        height: auto;
-
-        min-height: 100vh;
-    }
-
-    .projects-section {
-        padding:
-            7rem
-            7%;
-    }
-
-    .projects-layout {
-        grid-template-columns:
-            1fr;
-
-        gap: 3rem;
-    }
-
-    .projects-intro p {
-        min-height: 0;
-
-        max-width: 92%;
-    }
-
-    .projects-carousel-wrapper {
-        margin-left: 0;
-
-        padding:
-            1rem
-            0;
-    }
-
-    .projects-carousel {
-        padding:
-            1.4rem
-            3rem
-            1.7rem;
-
-        -webkit-mask-image:
-            linear-gradient(
-                to right,
-                transparent 0%,
-                black 11%,
-                black 89%,
-                transparent 100%
-            );
-
-        mask-image:
-            linear-gradient(
-                to right,
-                transparent 0%,
-                black 11%,
-                black 89%,
-                transparent 100%
-            );
-    }
-
-    .project-card {
-        flex:
-            0
-            0
-            82%;
-
-        min-width: 0;
-    }
-
-    .project-title {
-        font-size: 1.55rem;
-
-        line-height: .9;
-
-        white-space: nowrap;
-    }
-
-    .carousel-arrow {
-        width: 32px;
-        height: 32px;
-    }
-
-    .about-section {
-        padding:
-            7rem
-            8%;
     }
 
     .about-layout {
@@ -1933,25 +1462,6 @@ body.modal-open {
         min-height: 0;
 
         padding-top: 0;
-    }
-
-    .contact-section {
-        min-height: 100vh;
-
-        padding:
-            7rem
-            8%
-            0;
-    }
-
-    footer {
-        padding:
-            1.7rem
-            1rem;
-    }
-
-    .credit-button {
-        right: 0;
     }
 
     .credit-popup {
@@ -2013,13 +1523,10 @@ body.modal-open {
 
     .hero-name,
     .hero .subtitle,
-    .hero nav,
     .play-intro .hero .subtitle,
-    .play-intro .hero nav,
     .play-intro .name-word,
     .entering .hero-name,
-    .entering .hero .subtitle,
-    .entering .hero nav {
+    .entering .hero .subtitle {
         opacity: 1;
 
         filter: none;
@@ -2033,9 +1540,6 @@ body.modal-open {
     .shuffle-button, .shuffle-arrow { transition: none; }
 
     .name-letter,
-    .project-card,
-    .carousel-arrow,
-    nav a,
     .project-modal,
     .project-modal-backdrop,
     .instagram-browser-notice,
@@ -2059,16 +1563,23 @@ body.modal-open {
 
 }
 
-/* Folding sections, below the full-height opening slide */
+/* Three compact strips and an independent footer. */
 .strips {
-    --rail:clamp(7rem,16.66667vh,12rem);
+    --rail:clamp(5.5rem,12.5vh,12rem);
+    --foot:max(4.5rem,8.33333vh);
     --open:66.66667vh;
     --ease:cubic-bezier(.22,.74,.18,1);
     --gutter:8%;
     overflow-anchor:none;
+    background:var(--end-bg);
+    color:var(--end-text);
 }
 @supports (height:1svh) {
-    .strips {--rail:clamp(7rem,16.66667svh,12rem);--open:66.66667svh;}
+    .strips {
+        --rail:clamp(5.5rem,12.5svh,12rem);
+        --foot:max(4.5rem,8.33333svh);
+        --open:min(66.66667svh,100svh - 2 * var(--rail) - var(--foot));
+    }
 }
 .strips .strip {
     height:auto;
@@ -2103,7 +1614,8 @@ body.modal-open {
     width:fit-content;
     max-width:100%;
     margin:0;
-    line-height:1;
+    font:900 clamp(2.75rem,4.65vw,4.5rem)/1 "Switzer",Arial,Helvetica,sans-serif;
+    letter-spacing:-.05em;
     transition:transform .52s var(--ease);
 }
 .strips-ready .strip:not(.is-open) .section-title {
@@ -2122,9 +1634,13 @@ body.modal-open {
     border:0;
     cursor:pointer;
     -webkit-tap-highlight-color:transparent;
+    text-transform:lowercase;
+    white-space:nowrap;
+    transform:translateY(var(--optical,0px));
 }
 .strip-trigger:focus-visible,
-.strip-detail :focus-visible {
+.strip-detail :focus-visible, .about-preview:focus-visible,
+#site-footer button:focus-visible {
     outline:2px solid currentColor;
     outline-offset:5px;
 }
@@ -2143,77 +1659,227 @@ body.modal-open {
     transition:opacity .16s ease, transform .3s ease, visibility 0s linear .16s;
 }
 .strip .projects-layout {
-    grid-template-columns:minmax(0, .85fr) minmax(0, 1.65fr);
+    display:grid;
+    grid-template-columns:minmax(0,.82fr) minmax(0,1.68fr);
     gap:4vw;
+    align-items:center;
 }
 .strip .projects-intro p {
     margin:1.55rem 0 0;
-    min-height:0;
+    max-width:19rem;
+    line-height:1.55;
+    font-size:1rem;
     text-wrap:pretty;
 }
-.strip .projects-carousel-wrapper { margin:0; }
-.strip .projects-carousel {scroll-snap-type:x proximity;}
-.strip .project-card {flex-basis:min(370px,72%,45svh);}
-.strip .about-layout {align-items:center;}
+/* Three temporary colour prints, in the same proportions as the portrait. */
+.project-prints {
+    width:min(100%,99vh);
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    align-items:center;
+    padding:5% 2%;
+    margin-inline:auto;
+    isolation:isolate;
+}
+.project-print {
+    position:relative;
+    display:block;
+    background:none;
+    aspect-ratio:1651/2048;
+    width:100%;
+    padding:0;
+    border:0;
+    color:inherit;
+    cursor:zoom-in;
+    -webkit-tap-highlight-color:transparent;
+    transform:translateY(var(--lift)) rotate(var(--angle));
+    transition:transform .53s var(--ease);
+}
+.project-print:nth-child(1) {--angle:-6deg;--lift:4%;--delay:.09s;}
+.project-print:nth-child(2) {--angle:2.8deg;--lift:-4%;--delay:.15s;z-index:1;}
+.project-print:nth-child(3) {--angle:7deg;--lift:3%;--delay:.21s;}
+.print-face {
+    display:block;
+    width:100%;
+    height:100%;
+    overflow:hidden;
+    background:var(--paper);
+    box-shadow:0 .9rem 1.65rem -.6rem rgba(19,13,52,.23);
+    transition:transform .48s cubic-bezier(.21,1.42,.4,1),box-shadow .45s ease;
+}
+.print-face img {display:block;width:100%;height:100%;object-fit:cover;}
+.project-print:focus-visible,.project-print:active {z-index:3;}
+.project-print:focus-visible .print-face,
+.project-print:active .print-face {
+    transform:translateY(-6%) scale(1.075);
+}
+@media (hover:hover) and (pointer:fine) {
+    .project-print:hover {
+        transform:translateY(-5%) rotate(0);
+        z-index:3;
+    }
+    .project-print:hover .print-face {
+        transform:translateY(-4%) scale(1.09);
+        box-shadow:0 1.55rem 2rem -.6rem rgba(19,13,52,.23);
+    }
+}
+@media (prefers-reduced-motion:no-preference) {
+    .strips-ready .is-open .print-face {
+        animation:unpack .58s cubic-bezier(.18,.95,.32,1.28) var(--delay) backwards;
+    }
+    @keyframes unpack {
+        from {opacity:0; transform:translateY(12%) scale(.8);}
+        to {opacity:1; transform:none;}
+    }
+}
+.strip .about-layout,.strip .contact-content {
+    display:grid;
+    grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+    gap:7vw;
+    align-items:center;
+}
 .strip .about-preview {display:block; text-decoration:none;}
 .strip .about-content {user-select:text; -webkit-user-select:text;}
-.strip .contact-frame {
-    justify-content:space-between;
-    padding-block:0;
+.strip .contact {
+    font-size:clamp(1rem,1.42vw,1.4rem);
+    line-height:1.55;
+    min-width:0;
 }
-.strip .contact-main {padding:4.7rem 0 1.5rem;}
-.strip .contact {margin-top:1.65rem;}
-.strip .contact a {max-width:100%; overflow-wrap:anywhere;white-space:normal;}
-.strip .contact p {line-height:1.55;}
-.strip footer {margin-top:0;}
+.strip .contact p {margin:0;}
+.strip .contact p+p {margin-top:1.2rem;}
+.strip .contact a {max-width:100%;overflow-wrap:anywhere;white-space:normal;}
+.strip .contact-label {display:inline-block;margin-inline-end:.4rem;}
+/* The footer lives outside the panel, so folding doesn't hide its controls. */
+#site-footer {
+    display:grid;
+    grid-template-columns:1fr auto 1fr;
+    align-items:center;
+    width:100%;
+    min-height:var(--foot);
+    padding:.3rem var(--gutter) max(.3rem,env(safe-area-inset-bottom));
+    gap:.4rem;
+    margin:0;
+    text-align:center;
+}
+#site-footer .shuffle-button, #site-footer .credit-button {
+    position:static;
+    min-height:44px;
+    transform:none;
+    padding:.35rem 0;
+    font-size:inherit;
+}
+#site-footer .shuffle-button {grid-column:1;grid-row:1;justify-self:start;text-align:left;}
+#site-footer .footer-copyright {grid-column:2;grid-row:1;}
+#site-footer .credit-button {grid-column:3;grid-row:1;justify-self:end;}
+#site-footer .credit-button:hover {transform:scale(1.06);}
 @media (max-width:850px) {
-    .strips {--gutter:7%;}
-    .strip.about-section .section-title {font-size:min(15vw,4.8rem);}
+    .strips {--gutter:7%;--open:calc(100svh - 2 * var(--rail) - var(--foot) - 3.45rem);}
+    .strip .section-title {font-size:clamp(2.25rem,10.8vw,3rem);}
     .strip .projects-layout, .strip .about-layout {
         grid-template-columns:minmax(0,1fr);
-        gap:clamp(1.05rem,3svh,2rem);
+        gap:clamp(1.25rem,3.8svh,2.4rem);
     }
     .strip .projects-intro p {line-height:1.48; margin-top:1.1rem;max-width:32rem;}
-    .strip .projects-carousel-wrapper {padding:0;}
-    .strip .project-card {flex-basis:82%; max-width:22rem;}
     .strip .about-preview {padding:0;}
     .strip .about-content {font-size:1.02rem;}
     .strip .read-more {margin-top:.75rem;}
     .strip .contact {font-size:1rem;}
-    .strip .contact p {margin-bottom:1.1rem;}
-}
-@media (max-width:480px) {
     .strip .contact a {display:block; width:fit-content;}
-    .strip .project-card-inner {padding:1rem .7rem;}
-    .strip .project-title {font-size:clamp(1.1rem,5.75vw,1.55rem);}
-    .strip .projects-carousel {padding-inline:2.55rem;}
-    .strip .carousel-arrow.left {left:0;}
-    .strip .carousel-arrow.right {right:0;}
+    .strip .project-prints {width:min(100%,72svh,34rem);}
+}
+@media (max-width:640px) {
+    .strip .contact-content {
+        grid-template-columns:minmax(0,1fr);
+        gap:1.9rem;
+    }
+    .strip .contact {justify-self:end; text-align:right;}
+    .strip .contact a {margin-left:auto;}
+    .strip .contact-label {margin:0;}
+    .strip .contact a:hover {transform:none;}
+    #site-footer {font-size:clamp(.65rem,2.55vw,.8rem);column-gap:.6rem;}
+    #site-footer .shuffle-button {gap:.26rem;}
+    #site-footer .shuffle-arrow {font-size:1.1rem;}
+}
+@media (max-width:432px) {
+    #site-footer {grid-template-columns:1.35fr auto .7fr;}
+    #site-footer .shuffle-button {line-height:1.2;}
 }
 @media (max-height:560px) and (min-width:701px) {
     .strip .projects-layout,.strip .about-layout {
         grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
         gap:4vw;
     }
-    .strip .project-card {flex-basis:72%;}
+    .strip .project-prints {width:100%;}
 }
 @media (prefers-reduced-motion:reduce) {
     .strips-ready .strip, .strip .section-title, .strip .strip-detail,
-    .strips-ready .strip:not(.is-open) .strip-detail {transition:none;}
+    .strips-ready .strip:not(.is-open) .strip-detail,
+    .project-print,.print-face {transition:none;}
+    .project-print:is(:hover,:focus-visible,:active) .print-face {transform:none;}
 }
 .strips.placing .strip, .strips.placing .section-title {transition:none;}
-/* Fit long translations without shrinking the section headings. */
-.strip .project-card {container-type:inline-size;}
-@supports (font-size:1cqi) {
-    .strip .project-title {font-size:min(2.15rem, 14cqi);}
-    @media (max-width:850px) {
-        .strip .project-title {font-size:min(1.55rem, 14cqi);}
-    }
-    html:lang(sv) .strip .project-title {font-size:min(2.15rem,12cqi);}
+/* A clicked print can already be viewed at a larger size. */
+.project-modal {
+    width:min(88vw,37rem,76vh);
+    height:min(86vh,47rem);
+    height:min(86svh,47rem);
+    min-height:0;
+    padding:clamp(1.05rem,3vh,1.9rem);
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    gap:clamp(.65rem,1.6vh,1.3rem);
 }
-.strip .strip-trigger {white-space:nowrap;}
-@media (max-height:680px) and (max-width:850px) {
-    .strip .projects-frame {padding-block:3.85rem 1.2rem;}
+.project-modal .print-zoom {
+    width:100%;
+    flex:1;
+    min-height:0;
+    overflow:hidden;
+}
+.print-zoom img {display:block;width:100%;height:100%;object-fit:contain;background:var(--cream);}
+.project-modal .project-modal-title {
+    font-size:clamp(1.65rem,min(7.5vw,5.25svh),3rem);
+    overflow-wrap:anywhere;
+}
+.project-modal .project-modal-close {z-index:5;right:.7rem;top:.7rem;}
+@media (max-width:850px) {
+    .strip .strip-frame {padding-block:3.85rem 2rem;}
+}
+@media (max-width:640px) {
+    .strip .contact {font-size:clamp(1rem,4.2vw,1.15rem);}
+    .strip .contact-label {font-size:.84rem;}
+}
+@media (max-width:850px) and (max-height:680px) {
+    .strip .projects-frame {padding-block:3.85rem 1.65rem;}
+}
+@media (max-height:530px) {
+    .strip .strip-frame {padding-block:3.6rem 1.6rem;}
+    .strip .projects-intro p {font-size:.92rem;margin-top:.85rem;line-height:1.45;}
+    .strip .contact p+p {margin-top:.7rem;}
+}
+/* Keep the links beside the heading on phones, without splitting the address. */
+@media (min-width:375px) and (max-width:640px) {
+    .strip .contact-content {
+        grid-template-columns:max-content minmax(0,1fr);
+        gap:3vw;
+    }
+    .strip .contact {font-size:clamp(.8125rem,3.43vw,1.05rem);letter-spacing:-.012em;}
+    .strip .contact-label {font-size:.94em;}
+}
+@media (min-width:641px) and (max-height:510px) {
+    .strips {
+        --rail:clamp(3.2rem,15svh,4.2rem);
+        --foot:3.4rem;
+        --open:max(10rem,100svh - 2 * var(--rail) - var(--foot) - 3.25rem);
+    }
+    .strip .strip-frame,.strip .projects-frame {padding-block:.8rem;}
+    .strip .section-title {font-size:clamp(2rem,4.5vw,2.65rem);}
+    .strip .project-prints {width:min(100%,80svh);padding:3% 2%;}
+    .strip .about-preview {padding:0;}
+    .strip .about-content {font-size:.94rem;line-height:1.32;}
+    .strip .read-more {margin-top:.45rem;padding-block:.2rem;}
+    .strip .teaser-hello {margin-bottom:.55rem;font-size:1.3em;}
+    .strip .projects-intro p {line-height:1.32;margin-top:.7rem;}
 }
 
 </style>
@@ -2330,31 +1996,6 @@ graphic design & editorial design student
 </div>
 
 
-<nav>
-
-<a href="#projects"
-   data-en="projects"
-   data-fr="projets"
-   data-sv="projekt">
-projects
-</a>
-
-<a href="#about"
-   data-en="about"
-   data-fr="à propos"
-   data-sv="om mig">
-about
-</a>
-
-<a href="#contact"
-   data-en="contact"
-   data-fr="contact"
-   data-sv="kontakt">
-contact
-</a>
-
-</nav>
-
 </div>
 
 </section>
@@ -2377,11 +2018,9 @@ contact
 <h2 class="section-title">
     <button class="strip-trigger" type="button" id="projects-trigger"
             aria-controls="projects-copy projects-list" aria-expanded="true"
-            data-en="Projects"
-    data-fr="Projets"
-    data-sv="Projekt">
-
-Projects</button>
+            data-en="projects"
+    data-fr="projets"
+    data-sv="projekt">projects</button>
 </h2>
 
 
@@ -2397,118 +2036,23 @@ They're not here yet, still working on that! But come back soon to discover my w
 </div>
 
 
-<div class="projects-carousel-wrapper strip-detail" id="projects-list">
-
-
-<button class="carousel-arrow left"
-        id="projects-left"
-        aria-label="Previous project">
-‹
-</button>
-
-
-<div class="projects-carousel"
-     id="projects-carousel">
-
-
-<button class="project-card"
-        data-project="editorial">
-
-<div class="project-card-inner">
-
-<span class="project-number">
-01
-</span>
-
-<span class="project-title"
-      data-en="Editorial"
-      data-fr="Éditorial"
-      data-sv="Redaktionellt">
-Editorial
-</span>
-
+<!-- These are placeholder prints. To use actual pictures, place an
+     <img src="your-image.webp" alt=""> INSIDE each .print-face span. -->
+<div class="project-prints strip-detail" id="projects-list">
+    <button class="project-print" type="button" data-project="editorial"
+            aria-label="Editorial" aria-haspopup="dialog">
+        <span class="print-face"></span>
+    </button>
+    <button class="project-print" type="button" data-project="photo"
+            aria-label="Photo" aria-haspopup="dialog">
+        <span class="print-face"></span>
+    </button>
+    <button class="project-print" type="button" data-project="posters"
+            aria-label="Posters" aria-haspopup="dialog">
+        <span class="print-face"></span>
+    </button>
 </div>
-
-</button>
-
-
-<button class="project-card"
-        data-project="photo">
-
-<div class="project-card-inner">
-
-<span class="project-number">
-02
-</span>
-
-<span class="project-title"
-      data-en="Photo"
-      data-fr="Photo"
-      data-sv="Foto">
-Photo
-</span>
-
 </div>
-
-</button>
-
-
-<button class="project-card"
-        data-project="posters">
-
-<div class="project-card-inner">
-
-<span class="project-number">
-03
-</span>
-
-<span class="project-title"
-      data-en="Posters"
-      data-fr="Affiches"
-      data-sv="Affischer">
-Posters
-</span>
-
-</div>
-
-</button>
-
-
-<button class="project-card"
-        data-project="typo">
-
-<div class="project-card-inner">
-
-<span class="project-number">
-04
-</span>
-
-<span class="project-title"
-      data-en="Typo"
-      data-fr="Typo"
-      data-sv="Typo">
-Typo
-</span>
-
-</div>
-
-</button>
-
-
-</div>
-
-
-<button class="carousel-arrow right"
-        id="projects-right"
-        aria-label="Next project">
-›
-</button>
-
-
-</div>
-
-</div>
-
 </div>
 </section>
 
@@ -2523,11 +2067,9 @@ Typo
         <h2 class="section-title">
     <button class="strip-trigger" type="button" id="about-trigger"
             aria-controls="about-details" aria-expanded="true"
-            data-en="About"
-    data-fr="À propos"
-    data-sv="Om mig">
-
-About</button>
+            data-en="about"
+    data-fr="à propos"
+    data-sv="om mig">about</button>
 </h2>
 
         <a class="about-content about-preview strip-detail" id="about-details" href="about.html" draggable="false" aria-labelledby="about-trigger preview-link">
@@ -2562,19 +2104,17 @@ About</button>
 
 <h2 class="section-title">
     <button class="strip-trigger" type="button" id="contact-trigger"
-            aria-controls="contact-details site-footer" aria-expanded="true"
-            data-en="Contact"
-    data-fr="Contact"
-    data-sv="Kontakt">
-
-Contact</button>
+            aria-controls="contact-details" aria-expanded="true"
+            data-en="contact"
+    data-fr="contact"
+    data-sv="kontakt">contact</button>
 </h2>
 
 
 <div class="contact strip-detail" id="contact-details">
 
 <p>
-Email:
+<span class="contact-label">Email:</span>
 
 <a href="mailto:feaseysebastien@gmail.com">
 feaseysebastien@gmail.com
@@ -2584,7 +2124,7 @@ feaseysebastien@gmail.com
 
 
 <p>
-Instagram:
+<span class="contact-label">Instagram:</span>
 
 <a href="https://instagram.com/sebfeasey"
    target="_blank"
@@ -2602,7 +2142,10 @@ Instagram:
 </div>
 
 
-<footer class="strip-detail" id="site-footer">
+</div>
+</section>
+
+<footer id="site-footer">
 
 <button class="shuffle-button" id="shuffle-button" type="button">
     <span class="shuffle-arrow" aria-hidden="true">↻</span>
@@ -2621,9 +2164,6 @@ Credit
 </button>
 
 </footer>
-
-</div>
-</section>
 </div>
 
 <!-- =========================================================
@@ -2664,7 +2204,7 @@ Switzer is provided by Fontshare and Indian Type Foundry.
 </div>
 
 
-<aside class="project-modal"
+<aside class="project-modal" aria-labelledby="project-modal-title"
        id="project-modal"
        aria-hidden="true"
        role="dialog"
@@ -2676,6 +2216,7 @@ Switzer is provided by Fontshare and Indian Type Foundry.
 ×
 </button>
 
+<div class="print-zoom" aria-hidden="true"></div>
 <h3 class="project-modal-title"
     id="project-modal-title">
 Editorial
@@ -3091,23 +2632,14 @@ function setLanguage(language) {
         en: "Language", fr: "Langue", sv: "Språk"
     }[language]);
     preventOrphans();
-
-    if (
-        projectModal.classList.contains(
-            "open"
-        ) &&
-        currentOpenProject
-    ) {
-
-        projectModalTitle.textContent =
-        projectInfo[
-            currentOpenProject
-        ].title[
-            currentLanguage
-        ];
-
+    for (const card of prints) {
+        card.setAttribute("aria-label",projectInfo[card.dataset.project].title[language]);
     }
-
+    projectModalClose.setAttribute("aria-label",{
+        en:"Close project",fr:"Fermer le projet",sv:"Stäng projektet"
+    }[language]);
+    if (currentOpenProject) projectModalTitle.textContent = projectInfo[currentOpenProject].title[language];
+    document.querySelectorAll(".strip-trigger").forEach(centreInk);
 }
 
 
@@ -3359,6 +2891,16 @@ sections.forEach(
 });
 
 
+// The footer is independent of hover and shares the Contact background.
+const strips = document.querySelector(".strips");
+const contactSection = document.getElementById("contact");
+strips.style.setProperty("--end-bg",contactSection.style.getPropertyValue("--section-bg"));
+strips.style.setProperty("--end-text",contactSection.style.getPropertyValue("--section-text"));
+const prints = [...document.querySelectorAll(".project-print")];
+prints.forEach((card,i) => {
+    card.style.setProperty("--paper",shuffledColours[[2,3,0][i]].background);
+});
+
 /* =========================================================
    UI COLOUR
    ========================================================= */
@@ -3562,10 +3104,8 @@ async function playNameIntro() {
     words[1].addEventListener("animationend", () => {
         if (stopDrawing) stopDrawing();
     }, {once:true});
-    home.querySelector("nav").addEventListener("animationend", finish, {once:true});
+    home.querySelector(".subtitle").addEventListener("animationend", finish, {once:true});
 }
-
-
 
 
 const sectionObserver =
@@ -3669,301 +3209,6 @@ revealElements.forEach(element => {
 
 
 /* =========================================================
-   CAROUSEL
-   ========================================================= */
-
-const carousel =
-document.getElementById(
-    "projects-carousel"
-);
-
-
-const leftArrow =
-document.getElementById(
-    "projects-left"
-);
-
-
-const rightArrow =
-document.getElementById(
-    "projects-right"
-);
-
-
-const originalCards =
-Array.from(
-    carousel.querySelectorAll(
-        ".project-card"
-    )
-);
-
-
-const templates =
-originalCards.map(
-card =>
-    card.cloneNode(true)
-);
-
-
-function appendProjectSet() {
-
-    templates.forEach(template => {
-
-        carousel.appendChild(
-            template.cloneNode(true)
-        );
-
-    });
-
-}
-
-
-function prependProjectSet() {
-
-    const previousWidth =
-    carousel.scrollWidth;
-
-    [...templates]
-    .reverse()
-    .forEach(template => {
-
-        carousel.insertBefore(
-            template.cloneNode(true),
-            carousel.firstChild
-        );
-
-    });
-
-
-    const addedWidth =
-    carousel.scrollWidth -
-    previousWidth;
-
-    carousel.scrollLeft +=
-    addedWidth;
-
-}
-
-
-appendProjectSet();
-appendProjectSet();
-appendProjectSet();
-
-prependProjectSet();
-prependProjectSet();
-
-
-function nearestCard() {
-
-    const cards =
-    Array.from(
-        carousel.querySelectorAll(
-            ".project-card"
-        )
-    );
-
-
-    const carouselBox =
-    carousel.getBoundingClientRect();
-
-
-    const target =
-    carouselBox.left +
-    85;
-
-
-    let closest =
-    cards[0];
-
-
-    let closestDistance =
-    Infinity;
-
-
-    cards.forEach(card => {
-
-        const box =
-        card.getBoundingClientRect();
-
-        const distance =
-        Math.abs(
-            box.left -
-            target
-        );
-
-
-        if (
-            distance <
-            closestDistance
-        ) {
-
-            closestDistance =
-            distance;
-
-            closest =
-            card;
-
-        }
-
-    });
-
-
-    return closest;
-
-}
-
-
-function moveCarousel(direction) {
-
-    const card =
-    nearestCard();
-
-    if (!card) {
-        return;
-    }
-
-
-    const cards =
-    Array.from(
-        carousel.querySelectorAll(
-            ".project-card"
-        )
-    );
-
-
-    let index =
-    cards.indexOf(card);
-
-    index +=
-    direction;
-
-
-    if (index < 0) {
-
-        prependProjectSet();
-
-        return moveCarousel(
-            direction
-        );
-
-    }
-
-
-    if (
-        index >=
-        cards.length
-    ) {
-
-        appendProjectSet();
-
-        return moveCarousel(
-            direction
-        );
-
-    }
-
-
-    const nextCard =
-    cards[index];
-
-
-    carousel.scrollTo({
-
-        left:
-            nextCard.offsetLeft -
-            65,
-
-        behavior:
-            "smooth"
-
-    });
-
-}
-
-
-rightArrow.addEventListener(
-"click",
-() => {
-
-    if (
-        carousel.scrollWidth -
-        carousel.scrollLeft -
-        carousel.clientWidth <
-        carousel.clientWidth * 3
-    ) {
-
-        appendProjectSet();
-
-    }
-
-    moveCarousel(1);
-
-});
-
-
-leftArrow.addEventListener(
-"click",
-() => {
-
-    if (
-        carousel.scrollLeft <
-        carousel.clientWidth * 2
-    ) {
-
-        prependProjectSet();
-
-    }
-
-    moveCarousel(-1);
-
-});
-
-
-let carouselScrollTimer;
-
-
-carousel.addEventListener(
-"scroll",
-() => {
-
-    clearTimeout(
-        carouselScrollTimer
-    );
-
-
-    carouselScrollTimer =
-    setTimeout(
-    () => {
-
-        if (
-            carousel.scrollWidth -
-            carousel.scrollLeft -
-            carousel.clientWidth <
-            carousel.clientWidth * 2
-        ) {
-
-            appendProjectSet();
-
-        }
-
-
-        if (
-            carousel.scrollLeft <
-            carousel.clientWidth
-        ) {
-
-            prependProjectSet();
-
-        }
-
-    },
-    80
-    );
-
-});
-
-
-/* =========================================================
    PROJECT INFO
    ========================================================= */
 
@@ -4008,18 +3253,6 @@ const projectInfo = {
     },
 
 
-    typo: {
-
-        title: {
-
-            en: "Typo",
-            fr: "Typo",
-            sv: "Typo"
-
-        }
-
-    }
-
 };
 
 
@@ -4055,159 +3288,45 @@ let currentOpenProject =
 null;
 
 
-carousel.addEventListener(
-"click",
-event => {
-
-    const card =
-    event.target.closest(
-        ".project-card"
-    );
-
-
-    if (!card) {
-        return;
-    }
-
-
-    const key =
-    card.dataset.project;
-
-
-    const project =
-    projectInfo[key];
-
-
-    if (!project) {
-        return;
-    }
-
-
-    currentOpenProject =
-    key;
-
-
-    projectModalTitle.textContent =
-    project.title[
-        currentLanguage
-    ];
-
-
-    requestAnimationFrame(
-    () => {
-
-        projectModalBackdrop
-        .classList
-        .add(
-            "open"
-        );
-
-
-        projectModal
-        .classList
-        .add(
-            "open"
-        );
-
+let lastPrint = null;
+const zoom = projectModal.querySelector(".print-zoom");
+for (const card of prints) {
+    card.addEventListener("click", () => {
+        lastPrint = card;
+        currentOpenProject = card.dataset.project;
+        projectModalTitle.textContent = projectInfo[currentOpenProject].title[currentLanguage];
+        const face = card.querySelector(".print-face");
+        const image = face.querySelector("img");
+        zoom.style.backgroundColor = getComputedStyle(face).backgroundColor;
+        zoom.replaceChildren();
+        if (image) zoom.appendChild(image.cloneNode(true));
+        projectModalBackdrop.classList.add("open");
+        projectModal.classList.add("open");
+        projectModal.setAttribute("aria-hidden","false");
+        document.body.classList.add("modal-open");
+        projectModalClose.focus({preventScroll:true});
     });
-
-
-    projectModal.setAttribute(
-        "aria-hidden",
-        "false"
-    );
-
-
-    document.body
-    .classList
-    .add(
-        "modal-open"
-    );
-
-});
-
-
-function closeProjectModal() {
-
-    projectModal
-    .classList
-    .remove(
-        "open"
-    );
-
-
-    projectModalBackdrop
-    .classList
-    .remove(
-        "open"
-    );
-
-
-    projectModal.setAttribute(
-        "aria-hidden",
-        "true"
-    );
-
-
-    document.body
-    .classList
-    .remove(
-        "modal-open"
-    );
-
-
-    setTimeout(
-    () => {
-
-        if (
-            !projectModal
-            .classList
-            .contains(
-                "open"
-            )
-        ) {
-
-            currentOpenProject =
-            null;
-
-        }
-
-    },
-    450
-    );
-
 }
-
-
-projectModalClose.addEventListener(
-    "click",
-    closeProjectModal
-);
-
-
-projectModalBackdrop.addEventListener(
-    "click",
-    closeProjectModal
-);
-
-
-document.addEventListener(
-"keydown",
-event => {
-
-    if (
-        event.key ===
-        "Escape"
-    ) {
-
+function closeProjectModal() {
+    if (!projectModal.classList.contains("open")) return;
+    projectModal.classList.remove("open");
+    projectModalBackdrop.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    lastPrint?.focus({preventScroll:true});
+    projectModal.setAttribute("aria-hidden","true");
+    currentOpenProject = null;
+    lastPrint = null;
+}
+projectModalClose.addEventListener("click",closeProjectModal);
+projectModalBackdrop.addEventListener("click",closeProjectModal);
+document.addEventListener("keydown",event => {
+    if (event.key === "Escape") {
         closeProjectModal();
-
-        creditPopup.classList.remove(
-            "open"
-        );
-
+        creditPopup.classList.remove("open");
+    } else if (event.key==="Tab" && currentOpenProject) {
+        event.preventDefault();
+        projectModalClose.focus({preventScroll:true});
     }
-
 });
 
 // A real refresh, back at the beginning, even after following #contact.
@@ -4219,6 +3338,27 @@ document.querySelector(".about-preview").addEventListener("click", () => {
             JSON.stringify(shuffledColours.map(colour => colour.background)));
     } catch (error) {}
 });
+/* Centre the actual letter shapes, including the tails in projects/projets.
+   A zero-height marker gives us the font's real baseline in each button. */
+const inkMeter = document.createElement("canvas").getContext("2d");
+function centreInk(button) {
+    if (!inkMeter) return;
+    const style = getComputedStyle(button);
+    const word = button.textContent.trim().toLowerCase();
+    inkMeter.font = style.fontWeight+" "+style.fontSize+" "+style.fontFamily;
+    const ink = inkMeter.measureText(word);
+    if (!Number.isFinite(ink.actualBoundingBoxDescent)) return;
+    const mark = document.createElement("span");
+    mark.setAttribute("aria-hidden","true");
+    mark.style.cssText = "display:inline-block;width:0;height:0;vertical-align:baseline";
+    button.appendChild(mark);
+    const rect = button.getBoundingClientRect();
+    const baseline = mark.getBoundingClientRect().top - rect.top;
+    mark.remove();
+    const middle = baseline + (ink.actualBoundingBoxDescent - ink.actualBoundingBoxAscent) / 2;
+    button.style.setProperty("--optical", (rect.height/2-middle).toFixed(2)+"px");
+}
+
 function restoreLanguage() {
     let choice = currentLanguage;
     try { choice = sessionStorage.getItem("seb-language") || choice; } catch (e) {}
@@ -4239,6 +3379,7 @@ restoreLanguage();
     // The full-size content stays laid out even when clipped. Measure again when
     // the font, language, phone orientation or text size changes.
     function measure(row) {
+        centreInk(trigger(row));
         const panel = row.querySelector(".strip-frame");
         const title = row.querySelector("h2");
         const box = panel.getBoundingClientRect();
@@ -4259,6 +3400,8 @@ restoreLanguage();
         for (const detail of row.querySelectorAll(".strip-detail")) detail.inert = true;
         trigger(row).setAttribute("aria-expanded", "false");
     });
+    document.fonts?.ready.then(() => rows.forEach(measure));
+    document.fonts?.addEventListener("loadingdone",() => rows.forEach(measure));
     stack.classList.add("strips-ready","placing");
     // Establish the initial collapsed layout without a closing animation.
     stack.getBoundingClientRect();
@@ -4343,6 +3486,8 @@ restoreLanguage();
             mode = "keyboard";
         });
     }
+    // The footer is a permanent row, not part of the Contact trigger.
+    // Moving among its links should not cause the controls to move.
     stack.addEventListener("pointerleave",event => {
         cancelHover();
         if (event.relatedTarget?.closest?.(".language-switch, .home-button")) return;
@@ -4373,7 +3518,7 @@ restoreLanguage();
         window.scrollTo({top,behavior:instant||motionOff.matches?"instant":"smooth"});
         travelEnd = setTimeout(() => {travel=false;},instant || motionOff.matches ? 50 : 700);
     }
-    document.querySelectorAll(".hero nav a, .home-button").forEach(link => {
+    document.querySelectorAll(".home-button").forEach(link => {
         link.addEventListener("click", event => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
             event.preventDefault();
