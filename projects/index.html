@@ -269,6 +269,18 @@ a:focus-visible, button:focus-visible {outline:2px solid currentColor;outline-of
     .gallery {grid-template-columns:1fr;gap:1.55rem;width:min(93%,21rem);margin-inline:auto;}
 }
 @media (prefers-reduced-motion:reduce) {*{transition:none!important;}}
+
+/* One white triangle. The top left point is the click position.
+   Keep the system cursor on touch devices and in high-contrast mode. */
+@media (any-pointer:fine) and (forced-colors:none) {
+    html, body, body *, body .name-letter {
+        cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='30' viewBox='0 0 28 30'%3E%3Cpath fill='white' d='M1 1L26 19L6 29Z'/%3E%3C/svg%3E") 1 1, auto;
+    }
+    :is(a,button,summary,[role="button"],.strips-ready .strip:not(.is-open)),
+    :is(a,button,summary,[role="button"],.strips-ready .strip:not(.is-open)) * {
+        cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath fill='white' d='M1 1L30 19L7 31Z'/%3E%3C/svg%3E") 1 1, pointer;
+    }
+}
 </style>
 </head>
 <body>
